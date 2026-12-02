@@ -71,7 +71,7 @@ internal fun CommandBuilder<CommandSender>.giveRandomBookCommand() = subcommand(
             .build()
 
         // The console runs off the player's region on Folia.
-        player.runOwned {
+        player.runOwned(plugin) {
             DropQueue(player)
                 .addItem(item)
                 .giveDirectly()

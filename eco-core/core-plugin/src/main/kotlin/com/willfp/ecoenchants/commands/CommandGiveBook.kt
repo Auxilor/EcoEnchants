@@ -36,7 +36,7 @@ internal fun CommandBuilder<CommandSender>.giveBookCommand() = subcommand(name =
             enchantments.forEach { (enchantment, level) -> addStoredEnchantment(enchantment, level) }
         }.build()
 
-        player.runOwned {
+        player.runOwned(plugin) {
             DropQueue(player)
                 .addItems(List(amount) { item.clone() })
                 .giveDirectly()

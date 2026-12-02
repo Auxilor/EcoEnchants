@@ -12,7 +12,7 @@ internal fun CommandBuilder<CommandSender>.reloadCommand() = subcommand(name = "
     executes {
         // On Folia, players run commands on their own region; reloading rebuilds shared
         // registries, so it belongs on the global region.
-        Bukkit.getServer().runGlobal {
+        Bukkit.getServer().runGlobal(plugin) {
             sender.sendMessage(
                 plugin.langYml.getMessage("reloaded", StringUtils.FormatOption.WITHOUT_PLACEHOLDERS)
                     .replace("%time%", plugin.reloadWithTime().toNiceString())

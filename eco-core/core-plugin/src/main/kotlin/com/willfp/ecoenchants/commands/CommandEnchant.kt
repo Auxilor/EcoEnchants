@@ -30,7 +30,7 @@ internal fun EcoEnchantsPlugin.enchantCommand() = command(name = "enchant", perm
         val level = enchantArgs.getOrNull(1)?.toIntOrNull() ?: 1
 
         // The console runs off the player's region on Folia.
-        player.runOwned {
+        player.runOwned(plugin) {
             val item = player.inventory.itemInMainHand
 
             val meta = item.itemMeta
