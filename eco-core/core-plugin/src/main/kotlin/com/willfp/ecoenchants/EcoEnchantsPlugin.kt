@@ -19,6 +19,7 @@ import com.willfp.ecoenchants.enchant.LoreConversion
 import com.willfp.ecoenchants.enchant.VanillaEnchantmentOverridesYml
 import com.willfp.ecoenchants.integrations.plugins.CMIIntegration
 import com.willfp.ecoenchants.integrations.plugins.EssentialsIntegration
+import com.willfp.ecoenchants.libreforge.ConditionHasEnchantType
 import com.willfp.ecoenchants.libreforge.EffectApplyRandomEnchant
 import com.willfp.ecoenchants.libreforge.EffectRemoveThisEnchant
 import com.willfp.ecoenchants.mechanics.AnvilRequirementSupport
@@ -43,6 +44,7 @@ import wiki.ecohub.modules.recipe.anvil.AnvilHandlers
 import wiki.ecohub.modules.recipe.anvil.AnvilSettings
 import wiki.ecohub.provider.ExternalProviderLoader
 import wiki.ecohub.provider.metrics.EcoMetricsChart
+import wiki.ecohub.rules.condition.Conditions
 import wiki.ecohub.rules.effect.Effects
 import wiki.ecohub.rules.holder.registerHolderPlaceholderProvider
 import wiki.ecohub.rules.holder.registerHolderProvider
@@ -75,6 +77,7 @@ class EcoEnchantsPlugin : EcoPlugin() {
     override fun handleEnable() {
         Effects.register(EffectApplyRandomEnchant)
         Effects.register(EffectRemoveThisEnchant)
+        Conditions.register(ConditionHasEnchantType)
 
         registerHolderProvider(EnchantHolderProvider)
 
