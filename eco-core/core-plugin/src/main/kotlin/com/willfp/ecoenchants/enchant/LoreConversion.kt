@@ -1,6 +1,7 @@
 package com.willfp.ecoenchants.enchant
 
 import com.willfp.ecoenchants.plugin
+import org.bukkit.ChatColor
 import org.bukkit.enchantments.Enchantment
 import org.bukkit.event.EventHandler
 import org.bukkit.event.Listener
@@ -56,7 +57,7 @@ object LoreConversion : Listener {
 
         for (line in lore.toList()) {
             @Suppress("DEPRECATION")
-            val uncolored = org.bukkit.ChatColor.stripColor(line) ?: continue
+            val uncolored = ChatColor.stripColor(line) ?: continue
 
             var enchant: EcoEnchant?
             var level: Int
