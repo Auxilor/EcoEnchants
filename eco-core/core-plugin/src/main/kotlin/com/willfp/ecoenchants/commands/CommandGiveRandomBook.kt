@@ -22,19 +22,7 @@ private const val INCLUDE_VANILLA_INDEX = 4
 
 internal fun CommandBuilder<CommandSender>.giveRandomBookCommand() = subcommand(name = "giverandombook", permission = "ecoenchants.command.giverandombook") {
     executes {
-        val playerName = args.getOrNull(0)
-
-        if (playerName == null) {
-            sender.sendMessage(plugin.langYml.getMessage("requires-player"))
-            return@executes
-        }
-
-        val player = Bukkit.getPlayer(playerName)
-
-        if (player == null) {
-            sender.sendMessage(plugin.langYml.getMessage("invalid-player"))
-            return@executes
-        }
+        val player = player(0, "requires-player")
 
         val filterName = args.getOrNull(1)
 
@@ -42,12 +30,11 @@ internal fun CommandBuilder<CommandSender>.giveRandomBookCommand() = subcommand(
             EnchantmentTypes[filterName] ?: EnchantmentRarities[filterName]
         } else null
 
-        val minLevel = args.getOrNull(2)?.toIntOrNull() ?: 1
+        val minLevel = intOrDefault(2, 1)
         val maxLevel = args.getOrNull(3)?.toIntOrNull() ?: Int.MAX_VALUE
 
         if (minLevel > maxLevel) {
-            sender.sendMessage(plugin.langYml.getMessage("invalid-levels"))
-            return@executes
+            fail("invalid-levels")
         }
 
         val enchantment = getEnchantmentPool(args)
@@ -59,10 +46,7 @@ internal fun CommandBuilder<CommandSender>.giveRandomBookCommand() = subcommand(
                 } && it.maximumLevel >= minLevel
             }
             .randomOrNull()
-            ?: run {
-                sender.sendMessage(plugin.langYml.getMessage("no-enchantments-found"))
-                return@executes
-            }
+            ?: fail("no-enchantments-found")
 
         val level = NumberUtils.randInt(minLevel, maxLevel.coerceAtMost(enchantment.maximumLevel))
 

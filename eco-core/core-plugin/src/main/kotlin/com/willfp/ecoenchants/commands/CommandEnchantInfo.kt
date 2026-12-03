@@ -11,8 +11,7 @@ import wiki.ecohub.core.command.playerCommand
 internal fun EcoEnchantsPlugin.enchantInfoCommand() = playerCommand(name = "enchantinfo", permission = "ecoenchants.command.enchantinfo") {
     executes {
         if (args.isEmpty()) {
-            sender.sendMessage(plugin.langYml.getMessage("missing-enchant"))
-            return@executes
+            fail("missing-enchant")
         }
 
         val level = if (args.size > 1) args.last().toIntOrNull() else null
@@ -22,8 +21,7 @@ internal fun EcoEnchantsPlugin.enchantInfoCommand() = playerCommand(name = "ench
         val enchantment = GuiEnchantments.getByName(searchName)
 
         if (enchantment == null || (enchantment.isHiddenFromGui && !sender.hasPermission("ecoenchants.seehidden"))) {
-            val message = plugin.langYml.getMessage("not-found").replace("%name%", searchName)
-            sender.sendMessage(message)
+            reply("not-found", "name" to searchName)
             return@executes
         }
 
