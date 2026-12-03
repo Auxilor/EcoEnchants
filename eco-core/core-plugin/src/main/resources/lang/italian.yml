@@ -128,7 +128,7 @@ configs:
       name: "Protezione dal fuoco"
       description: "Riduce i danni da fuoco subiti del &a%damage%%&r e la durata delle fiamme del &a%time%%"
     feather_falling:
-      name: "Caduta piumata"
+      name: "Atterraggio morbido"
       description: "Riduce i danni da caduta del &a%placeholder%%"
     blast_protection:
       name: "Protezione dalle esplosioni"
@@ -140,16 +140,16 @@ configs:
       name: "Respirazione"
       description: "Prolunga il respiro sott'acqua di &a%seconds%&r secondi e dà il &a%chance%%&r di probabilità di ignorare i danni da annegamento"
     aqua_affinity:
-      name: "Affinità acquatica"
+      name: "Affinità all'acqua"
       description: "Rimuove la penalità alla velocità di scavo sott'acqua"
     thorns:
       name: "Spine"
       description: "Dà il &a%placeholder%%&r di probabilità di rimandare parte dei danni subiti all'attaccante"
     depth_strider:
-      name: "Passo profondo"
+      name: "Passo anfibio"
       description: "Riduce il rallentamento sott'acqua del &a%placeholder%%"
     frost_walker:
-      name: "Passo gelido"
+      name: "Passo gelato"
       description: "Trasforma in ghiaccio l'acqua entro un raggio di &a%placeholder%&r blocchi dal giocatore"
     binding_curse:
       name: "Maledizione del legame"
@@ -158,7 +158,7 @@ configs:
       name: "Affilatezza"
       description: "Infligge &a%placeholder%&r danni corpo a corpo aggiuntivi"
     smite:
-      name: "Castigo"
+      name: "Anatema"
       description: "Dà &a%placeholder%&r danni corpo a corpo aggiuntivi contro i non morti"
     bane_of_arthropods:
       name: "Flagello degli artropodi"
@@ -173,10 +173,10 @@ configs:
       name: "Saccheggio"
       description: "Aumenta i drop comuni massimi di &a%common%&r e la probabilità di drop rari del &a%rare%%"
     sweeping:
-      name: "Filo radente"
+      name: "Lama sferzante"
       description: "Aumenta i danni degli attacchi radenti del &a%placeholder%%"
     sweeping_edge:
-      name: "Filo radente"
+      name: "Lama sferzante"
       description: "Aumenta i danni degli attacchi radenti del &a%placeholder%%"
     efficiency:
       name: "Efficienza"
@@ -203,25 +203,25 @@ configs:
       name: "Infinità"
       description: "Le frecce normali non vengono consumate quando scocchi"
     luck_of_the_sea:
-      name: "Fortuna marina"
+      name: "Fortuna del mare"
       description: "Aumenta la probabilità di pescare tesori del &a%placeholder%%"
     lure:
       name: "Esca"
       description: "Riduce il tempo di attesa nella pesca di &a%placeholder%&r secondi"
     loyalty:
-      name: "Fedeltà"
+      name: "Lealtà"
       description: "Il tridente ritorna dopo essere stato lanciato"
     impaling:
       name: "Impalamento"
       description: "Infligge &a%placeholder%&r danni aggiuntivi ai mob marini"
     riptide:
-      name: "Corrente"
+      name: "Risacca"
       description: "Il tridente spinge il giocatore se lanciato in acqua o sotto la pioggia"
     channeling:
-      name: "Conduttività"
+      name: "Canalizzazione"
       description: "Evoca un fulmine dove atterra il tridente durante i temporali"
     multishot:
-      name: "Multicolpo"
+      name: "Tiro multiplo"
       description: "Scocca 3 frecce invece di 1"
     quick_charge:
       name: "Carica rapida"
@@ -230,16 +230,16 @@ configs:
       name: "Perforazione"
       description: "Le frecce trapassano &a%placeholder%&r entità"
     mending:
-      name: "Riparazione"
+      name: "Ripristino"
       description: "Ripara l'oggetto raccogliendo sfere di esperienza"
     vanishing_curse:
       name: "Maledizione della scomparsa"
       description: "L'oggetto viene distrutto alla morte"
     soul_speed:
-      name: "Velocità d'anima"
+      name: "Velocità delle anime"
       description: "Aumenta la velocità di camminata su sabbia e terra delle anime del &a%placeholder%%"
     swift_sneak:
-      name: "Furtività rapida"
+      name: "Passo felpato"
       description: "Riduce il rallentamento da accovacciato del &a%placeholder%%"
     density:
       name: "Densità"
@@ -248,7 +248,7 @@ configs:
       name: "Breccia"
       description: "Riduce l'efficacia dell'armatura del bersaglio del &a%placeholder%%"
     wind_burst:
-      name: "Raffica di vento"
+      name: "Colpo di vento"
       description: "Moltiplica il contraccolpo verso l'alto degli attacchi schiaccianti per &a%placeholder%"
     lunge:
       name: "Affondo"

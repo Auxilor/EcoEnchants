@@ -197,13 +197,13 @@ configs:
       name: "Откидывание"
       description: "Увеличивает отбрасывание стрелами на &a%placeholder%&r блоков"
     flame:
-      name: "Горящая стрела"
+      name: "Воспламенение"
       description: "Стрелы поджигают цель, нанося &a5&r урона от огня"
     infinity:
       name: "Бесконечность"
       description: "Обычные стрелы не тратятся при выстреле"
     luck_of_the_sea:
-      name: "Морская удача"
+      name: "Везучий рыбак"
       description: "Увеличивает шанс выловить сокровище на &a%placeholder%%"
     lure:
       name: "Приманка"
@@ -251,5 +251,5 @@ configs:
       name: "Порыв ветра"
       description: "Умножает отбрасывание вверх при сокрушительных атаках на &a%placeholder%"
     lunge:
-      name: "Выпад"
+      name: "Рывок"
       description: "Бросает тебя вперёд на &a%placeholder%&r блоков в секунду при колющих атаках"

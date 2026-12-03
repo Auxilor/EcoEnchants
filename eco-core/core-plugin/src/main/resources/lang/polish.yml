@@ -128,10 +128,10 @@ configs:
       name: "Ochrona przed ogniem"
       description: "Zmniejsza otrzymywane obrażenia od ognia o &a%damage%%&r i czas palenia się o &a%time%%"
     feather_falling:
-      name: "Powolne opadanie"
+      name: "Łagodny upadek"
       description: "Zmniejsza obrażenia od upadku o &a%placeholder%%"
     blast_protection:
-      name: "Ochrona przed wybuchami"
+      name: "Ochrona przed wybuchem"
       description: "Zmniejsza otrzymywane obrażenia od wybuchów o &a%damage%%&r i odrzut od wybuchów o &a%knockback%%"
     projectile_protection:
       name: "Ochrona przed pociskami"
@@ -140,7 +140,7 @@ configs:
       name: "Oddychanie"
       description: "Wydłuża czas oddychania pod wodą o &a%seconds%&r s i daje &a%chance%%&r szansy na zignorowanie obrażeń od tonięcia"
     aqua_affinity:
-      name: "Podwodna praca"
+      name: "Wydajność pod wodą"
       description: "Usuwa spowolnienie kopania pod wodą"
     thorns:
       name: "Ciernie"
@@ -218,13 +218,13 @@ configs:
       name: "Torpeda"
       description: "Trójząb wyrzuca gracza, gdy rzuci nim w wodzie lub w deszczu"
     channeling:
-      name: "Przekaźnik"
+      name: "Porażenie"
       description: "Przywołuje piorun w miejscu upadku trójzębu podczas burzy"
     multishot:
       name: "Wielostrzał"
       description: "Wystrzeliwuje 3 strzały zamiast 1"
     quick_charge:
-      name: "Szybkie przeładowanie"
+      name: "Szybkie ładowanie"
       description: "Skraca czas napinania kuszy o &a%placeholder%&r s"
     piercing:
       name: "Przeszycie"
@@ -239,17 +239,17 @@ configs:
       name: "Prędkość dusz"
       description: "Zwiększa szybkość chodzenia po piasku i ziemi dusz o &a%placeholder%%"
     swift_sneak:
-      name: "Szybkie skradanie"
+      name: "Przemykanie"
       description: "Zmniejsza spowolnienie podczas skradania o &a%placeholder%%"
     density:
-      name: "Gęstość"
+      name: "Masywność"
       description: "Zadaje &a%placeholder%&r dodatkowych obrażeń za każdy blok spadania"
     breach:
-      name: "Wyłom"
+      name: "Przedarcie"
       description: "Zmniejsza skuteczność zbroi celu o &a%placeholder%%"
     wind_burst:
-      name: "Podmuch wiatru"
+      name: "Wicher"
       description: "Mnoży odrzut w górę przy atakach z wyskoku o &a%placeholder%"
     lunge:
-      name: "Wypad"
+      name: "Pchnięcie"
       description: "Wyrzuca cię do przodu o &a%placeholder%&r bloków na sekundę przy pchnięciach"

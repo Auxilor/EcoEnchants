@@ -251,5 +251,5 @@ configs:
       name: "Rafale de vent"
       description: "Multiplie le recul vers le haut des attaques écrasantes par &a%placeholder%"
     lunge:
-      name: "Fente"
+      name: "Élan"
       description: "Te propulse en avant de &a%placeholder%&r blocs par seconde lors des estocades"

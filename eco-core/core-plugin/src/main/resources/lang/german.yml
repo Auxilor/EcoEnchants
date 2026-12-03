@@ -134,7 +134,7 @@ configs:
       name: "Explosionsschutz"
       description: "Verringert erlittenen Explosionsschaden um &a%damage%%&r und den Explosionsrückstoß um &a%knockback%%"
     projectile_protection:
-      name: "Schusssicher"
+      name: "Schussschutz"
       description: "Verringert erlittenen Projektilschaden um &a%placeholder%%"
     respiration:
       name: "Atmung"
@@ -245,7 +245,7 @@ configs:
       name: "Dichte"
       description: "Verursacht &a%placeholder%&r zusätzlichen Schaden pro gefallenem Block"
     breach:
-      name: "Bresche"
+      name: "Durchbruch"
       description: "Verringert die Wirksamkeit der Rüstung des Ziels um &a%placeholder%%"
     wind_burst:
       name: "Windstoß"

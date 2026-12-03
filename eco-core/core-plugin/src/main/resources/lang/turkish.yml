@@ -128,31 +128,31 @@ configs:
       name: "Ateş Koruması"
       description: "Alınan ateş hasarını &a%damage%%&r, yanma süresini &a%time%%&r azaltır"
     feather_falling:
-      name: "Tüy Gibi Düşüş"
+      name: "Tüy Düşüşü"
       description: "Düşme hasarını &a%placeholder%%&r azaltır"
     blast_protection:
       name: "Patlama Koruması"
       description: "Alınan patlama hasarını &a%damage%%&r, patlama geri tepmesini &a%knockback%%&r azaltır"
     projectile_protection:
-      name: "Mermi Koruması"
+      name: "Uzun Menzil Koruması"
       description: "Alınan mermi hasarını &a%placeholder%%&r azaltır"
     respiration:
-      name: "Solunum"
+      name: "Solungaç"
       description: "Su altında nefes süresini &a%seconds%&r saniye uzatır ve boğulma hasarını yok sayma şansı &a%chance%%&r verir"
     aqua_affinity:
-      name: "Su Yakınlığı"
+      name: "Su Adaptasyonu"
       description: "Su altında kazma hızı cezasını kaldırır"
     thorns:
-      name: "Dikenler"
+      name: "Dikenli"
       description: "Alınan hasarın bir kısmını saldırgana yansıtma şansı &a%placeholder%%&r verir"
     depth_strider:
-      name: "Derinlik Yürüyüşçüsü"
+      name: "Derin Koşucu"
       description: "Su altında hareket yavaşlamasını &a%placeholder%%&r azaltır"
     frost_walker:
-      name: "Buz Yürüyüşçüsü"
+      name: "Dondurucu Yürüyüş"
       description: "Oyuncunun &a%placeholder%&r blok yarıçapındaki suyu buza çevirir"
     binding_curse:
-      name: "Bağlılık Laneti"
+      name: "Bağlanma Laneti"
       description: "Eşyalar zırh yuvalarından çıkarılamaz"
     sharpness:
       name: "Keskinlik"
@@ -161,13 +161,13 @@ configs:
       name: "Çarpma"
       description: "Ölümsüz moblara karşı &a%placeholder%&r ek yakın dövüş hasarı verir"
     bane_of_arthropods:
-      name: "Eklem Bacaklıların Belası"
+      name: "Eklembacaklıların Kıyameti"
       description: "Eklem bacaklılara karşı &a%damage%&r ek yakın dövüş hasarı ve &a%seconds%&r saniyeye kadar Yavaşlık IV verir"
     knockback:
-      name: "Geri Tepme"
+      name: "Savurma"
       description: "Saldırı geri tepmesini &a%placeholder%%&r artırır"
     fire_aspect:
-      name: "Ateş Etkisi"
+      name: "Alevden Çehre"
       description: "Rakipleri &a4&r saniye tutuşturur, her ateş tikinde &a%placeholder%&r hasar verir"
     looting:
       name: "Ganimet"
@@ -194,7 +194,7 @@ configs:
       name: "Güç"
       description: "Ok hasarına &a%placeholder%%&r bonus verir"
     punch:
-      name: "Yumruk"
+      name: "İtme"
       description: "Ok geri tepmesini &a%placeholder%&r blok artırır"
     flame:
       name: "Alev"
@@ -203,10 +203,10 @@ configs:
       name: "Sonsuzluk"
       description: "Normal oklar atışta harcanmaz"
     luck_of_the_sea:
-      name: "Denizin Şansı"
+      name: "Deniz Şansı"
       description: "Hazine yakalama şansını &a%placeholder%%&r artırır"
     lure:
-      name: "Cazibe"
+      name: "Yemleme"
       description: "Balık bekleme süresini &a%placeholder%&r saniye azaltır"
     loyalty:
       name: "Sadakat"
@@ -215,41 +215,41 @@ configs:
       name: "Saplama"
       description: "Deniz moblarına &a%placeholder%&r ek hasar verir"
     riptide:
-      name: "Akıntı"
+      name: "Girdap"
       description: "Suda veya yağmurda fırlatıldığında üç dişli mızrak oyuncuyu ileri atar"
     channeling:
-      name: "Kanalize Etme"
+      name: "Yıldırım Yönlendirmesi"
       description: "Fırtınada üç dişli mızrağın düştüğü yere yıldırım düşürür"
     multishot:
       name: "Çoklu Atış"
       description: "1 yerine 3 ok atar"
     quick_charge:
-      name: "Hızlı Doldurma"
+      name: "Hızlı Çekiş"
       description: "Arbalet doldurma süresini &a%placeholder%&r saniye azaltır"
     piercing:
-      name: "Delici"
+      name: "Delme"
       description: "Oklar &a%placeholder%&r varlığı delip geçer"
     mending:
       name: "Onarım"
       description: "Deneyim küreleri toplarken eşyayı onarır"
     vanishing_curse:
-      name: "Yok Olma Laneti"
+      name: "Kaybolma Laneti"
       description: "Eşya ölünce yok olur"
     soul_speed:
       name: "Ruh Hızı"
       description: "Ruh kumu ve ruh toprağı üzerinde yürüme hızını &a%placeholder%%&r artırır"
     swift_sneak:
-      name: "Hızlı Sinsilik"
+      name: "Çevik Gizlilik"
       description: "Eğilirken hareket yavaşlamasını &a%placeholder%%&r azaltır"
     density:
       name: "Yoğunluk"
       description: "Düşülen her blok başına &a%placeholder%&r ek hasar verir"
     breach:
-      name: "Gedik"
+      name: "Aşma"
       description: "Hedefin zırh etkinliğini &a%placeholder%%&r azaltır"
     wind_burst:
       name: "Rüzgâr Patlaması"
       description: "Ezme saldırılarında yukarı geri tepmeyi &a%placeholder%&r katına çıkarır"
     lunge:
-      name: "Hamle"
+      name: "Atılma"
       description: "Dürtme saldırılarında seni saniyede &a%placeholder%&r blok ileri fırlatır"

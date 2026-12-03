@@ -158,7 +158,7 @@ configs:
       name: "Filo"
       description: "Inflige &a%placeholder%&r de daño cuerpo a cuerpo adicional"
     smite:
-      name: "Castigo"
+      name: "Golpeo"
       description: "Da &a%placeholder%&r de daño cuerpo a cuerpo adicional contra criaturas no muertas"
     bane_of_arthropods:
       name: "Perdición de los artrópodos"
@@ -173,10 +173,10 @@ configs:
       name: "Botín"
       description: "Aumenta el botín común máximo en &a%common%&r y la probabilidad de botín raro un &a%rare%%"
     sweeping:
-      name: "Filo arrasador"
+      name: "Barrido"
       description: "Aumenta el daño de los ataques de barrido un &a%placeholder%%"
     sweeping_edge:
-      name: "Filo arrasador"
+      name: "Barrido"
       description: "Aumenta el daño de los ataques de barrido un &a%placeholder%%"
     efficiency:
       name: "Eficiencia"
@@ -236,20 +236,20 @@ configs:
       name: "Maldición de desaparición"
       description: "El objeto se destruye al morir"
     soul_speed:
-      name: "Velocidad de alma"
+      name: "Velocidad del alma"
       description: "Aumenta la velocidad al caminar sobre arena y tierra de almas un &a%placeholder%%"
     swift_sneak:
-      name: "Sigilo rápido"
+      name: "Sigilo veloz"
       description: "Reduce la ralentización al agacharse un &a%placeholder%%"
     density:
       name: "Densidad"
       description: "Inflige &a%placeholder%&r de daño adicional por cada bloque de caída"
     breach:
-      name: "Brecha"
+      name: "Fisura"
       description: "Reduce la eficacia de la armadura del objetivo un &a%placeholder%%"
     wind_burst:
-      name: "Ráfaga de viento"
+      name: "Aeroimpulso"
       description: "Multiplica el empuje hacia arriba de los ataques aplastantes por &a%placeholder%"
     lunge:
-      name: "Embestida"
+      name: "Estocada"
       description: "Te impulsa hacia delante &a%placeholder%&r bloques por segundo con las estocadas"

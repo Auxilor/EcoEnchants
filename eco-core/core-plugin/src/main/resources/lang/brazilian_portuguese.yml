@@ -125,34 +125,34 @@ configs:
       name: "Proteção"
       description: "Reduz o dano recebido em &a%placeholder%%"
     fire_protection:
-      name: "Proteção contra fogo"
+      name: "Proteção contra Fogo"
       description: "Reduz o dano de fogo recebido em &a%damage%%&r e o tempo em chamas em &a%time%%"
     feather_falling:
-      name: "Peso-pena"
+      name: "Peso-Pena"
       description: "Reduz o dano de queda em &a%placeholder%%"
     blast_protection:
-      name: "Proteção contra explosões"
+      name: "Proteção contra Explosões"
       description: "Reduz o dano de explosões recebido em &a%damage%%&r e a repulsão de explosões em &a%knockback%%"
     projectile_protection:
-      name: "Proteção contra projéteis"
+      name: "Proteção contra Projéteis"
       description: "Reduz o dano de projéteis recebido em &a%placeholder%%"
     respiration:
       name: "Respiração"
       description: "Aumenta o tempo de respiração debaixo d'água em &a%seconds%&r segundos e dá &a%chance%%&r de chance de ignorar o dano por afogamento"
     aqua_affinity:
-      name: "Afinidade aquática"
+      name: "Afinidade Aquática"
       description: "Remove a penalidade de velocidade de mineração debaixo d'água"
     thorns:
       name: "Espinhos"
       description: "Dá &a%placeholder%%&r de chance de refletir parte do dano recebido no atacante"
     depth_strider:
-      name: "Passos profundos"
+      name: "Passos Profundos"
       description: "Reduz a lentidão de movimento debaixo d'água em &a%placeholder%%"
     frost_walker:
-      name: "Passos gelados"
+      name: "Passos Gelados"
       description: "Transforma em gelo a água num raio de &a%placeholder%&r blocos ao redor do jogador"
     binding_curse:
-      name: "Maldição do ligamento"
+      name: "Maldição do Ligamento"
       description: "Os itens não podem ser removidos dos slots de armadura"
     sharpness:
       name: "Afiação"
@@ -161,28 +161,28 @@ configs:
       name: "Julgamento"
       description: "Dá &a%placeholder%&r de dano corpo a corpo extra contra mortos-vivos"
     bane_of_arthropods:
-      name: "Ruína dos artrópodes"
+      name: "Ruína dos Artrópodes"
       description: "Dá &a%damage%&r de dano corpo a corpo extra contra artrópodes e até &a%seconds%&r segundos de Lentidão IV"
     knockback:
       name: "Repulsão"
       description: "Aumenta a repulsão dos ataques em &a%placeholder%%"
     fire_aspect:
-      name: "Aspecto flamejante"
+      name: "Aspecto Flamejante"
       description: "Incendeia os inimigos por &a4&r segundos, causando &a%placeholder%&r de dano por tick de fogo"
     looting:
-      name: "Pilhagem"
+      name: "Saque"
       description: "Aumenta os drops comuns máximos em &a%common%&r e a chance de drops raros em &a%rare%%"
     sweeping:
-      name: "Lâmina de varredura"
+      name: "Alcance"
       description: "Aumenta o dano dos ataques de varredura em &a%placeholder%%"
     sweeping_edge:
-      name: "Lâmina de varredura"
+      name: "Alcance"
       description: "Aumenta o dano dos ataques de varredura em &a%placeholder%%"
     efficiency:
       name: "Eficiência"
       description: "Aumenta a velocidade de mineração em &a%placeholder%%"
     silk_touch:
-      name: "Toque suave"
+      name: "Toque Suave"
       description: "Os blocos minerados dropam a si mesmos"
     unbreaking:
       name: "Inquebrável"
@@ -203,7 +203,7 @@ configs:
       name: "Infinidade"
       description: "Flechas normais não são gastas ao atirar"
     luck_of_the_sea:
-      name: "Sorte do mar"
+      name: "Sorte do Mar"
       description: "Aumenta a chance de pescar tesouros em &a%placeholder%%"
     lure:
       name: "Isca"
@@ -221,10 +221,10 @@ configs:
       name: "Condutividade"
       description: "Invoca um raio onde o tridente cai durante tempestades"
     multishot:
-      name: "Tiro múltiplo"
+      name: "Rajada"
       description: "Atira 3 flechas em vez de 1"
     quick_charge:
-      name: "Recarga rápida"
+      name: "Carga Rápida"
       description: "Reduz o tempo de carga da besta em &a%placeholder%&r segundos"
     piercing:
       name: "Perfuração"
@@ -233,23 +233,23 @@ configs:
       name: "Remendo"
       description: "Repara o item ao coletar orbes de experiência"
     vanishing_curse:
-      name: "Maldição do desaparecimento"
+      name: "Maldição do Desaparecimento"
       description: "O item é destruído ao morrer"
     soul_speed:
-      name: "Velocidade das almas"
+      name: "Velocidade das Almas"
       description: "Aumenta a velocidade de caminhada na areia e no solo das almas em &a%placeholder%%"
     swift_sneak:
-      name: "Agachamento rápido"
+      name: "Passos Furtivos"
       description: "Reduz a lentidão ao agachar em &a%placeholder%%"
     density:
       name: "Densidade"
       description: "Causa &a%placeholder%&r de dano extra por bloco de queda"
     breach:
-      name: "Brecha"
+      name: "Ruptura"
       description: "Reduz a eficácia da armadura do alvo em &a%placeholder%%"
     wind_burst:
-      name: "Explosão de vento"
+      name: "Rajada de Vento"
       description: "Multiplica a repulsão para cima dos ataques esmagadores por &a%placeholder%"
     lunge:
-      name: "Investida"
+      name: "Estocada"
       description: "Lança você para a frente &a%placeholder%&r blocos por segundo nas estocadas"
