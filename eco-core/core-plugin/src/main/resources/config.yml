@@ -156,7 +156,9 @@ enchant-gui:
       - "111111111"
 
   # Empty item to show when there is no enchanted book
-  empty-item: gray_stained_glass_pane name:""
+  empty-item:
+    item: gray_stained_glass_pane
+    name: ""
 
   # Options for the info item
   info:
@@ -183,16 +185,22 @@ enchant-gui:
       pitch: 1.0
       volume: 1.0
     forwards:
-      item: arrow # The item. Will not show if on the last page.
-      name: "&fNext Page"
-      item-inactive: gray_dye name:"&7Next Page" # The item shown on the last page
+      item:
+        active: arrow # The item
+        inactive: gray_dye # The item shown on the last page. Without it, the button is hidden on the last page.
+      name:
+        active: "&fNext Page"
+        inactive: "&7Next Page"
       row: 6
       column: 6
       locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
     backwards:
-      item: arrow # The item. Will not show if on the first page.
-      name: "&fPrevious Page"
-      item-inactive: gray_dye name:"&7Previous Page" # The item shown on the first page
+      item:
+        active: arrow # The item
+        inactive: gray_dye # The item shown on the first page. Without it, the button is hidden on the first page.
+      name:
+        active: "&fPrevious Page"
+        inactive: "&7Previous Page"
       row: 6
       column: 4
       locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column

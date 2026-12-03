@@ -107,11 +107,13 @@ configs:
           - "&fgörünecek!"
       page-change:
         forwards:
-          name: "&fSonraki Sayfa"
-          item-inactive: "gray_dye name:\"&7Sonraki Sayfa\""
+          name:
+            active: "&fSonraki Sayfa"
+            inactive: "&7Sonraki Sayfa"
         backwards:
-          name: "&fÖnceki Sayfa"
-          item-inactive: "gray_dye name:\"&7Önceki Sayfa\""
+          name:
+            active: "&fÖnceki Sayfa"
+            inactive: "&7Önceki Sayfa"
       close-button:
         name: "&cKapat"
       back-button:

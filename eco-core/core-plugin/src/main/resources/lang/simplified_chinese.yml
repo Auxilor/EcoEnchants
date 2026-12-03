@@ -107,11 +107,13 @@ configs:
           - "&f下方区域！"
       page-change:
         forwards:
-          name: "&f下一页"
-          item-inactive: "gray_dye name:\"&7下一页\""
+          name:
+            active: "&f下一页"
+            inactive: "&7下一页"
         backwards:
-          name: "&f上一页"
-          item-inactive: "gray_dye name:\"&7上一页\""
+          name:
+            active: "&f上一页"
+            inactive: "&7上一页"
       close-button:
         name: "&c关闭"
       back-button:

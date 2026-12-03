@@ -20,7 +20,6 @@ import org.bukkit.inventory.ItemFlag
 import org.bukkit.inventory.ItemStack
 import wiki.ecohub.data.cache.EcoCache
 import wiki.ecohub.game.drop.DropQueue
-import wiki.ecohub.game.item.Items
 import wiki.ecohub.game.item.builder.EnchantedBookBuilder
 import wiki.ecohub.game.item.fast
 import wiki.ecohub.game.item.isEcoEmpty
@@ -295,7 +294,7 @@ object EnchantGUI {
 private class EnchantmentScrollPane : PagedAreaComponent<EcoEnchantLike>(
     plugin.configYml.getSlotArea("enchant-gui.enchant-area")
 ) {
-    private val defaultSlot = slot(Items.lookup(plugin.configYml.getString("enchant-gui.empty-item")))
+    private val defaultSlot = slot(plugin.configYml.getSubsection("enchant-gui.empty-item").getConfigItem())
 
     override fun getEntries(player: Player, menu: Menu): List<EcoEnchantLike> =
         menu.getState<List<EcoEnchantLike>>(player, "enchants").orEmpty()

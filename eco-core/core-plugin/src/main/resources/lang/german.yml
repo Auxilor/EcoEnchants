@@ -107,11 +107,13 @@ configs:
           - "&fim Bereich darunter angezeigt!"
       page-change:
         forwards:
-          name: "&fNächste Seite"
-          item-inactive: "gray_dye name:\"&7Nächste Seite\""
+          name:
+            active: "&fNächste Seite"
+            inactive: "&7Nächste Seite"
         backwards:
-          name: "&fVorherige Seite"
-          item-inactive: "gray_dye name:\"&7Vorherige Seite\""
+          name:
+            active: "&fVorherige Seite"
+            inactive: "&7Vorherige Seite"
       close-button:
         name: "&cSchließen"
       back-button:

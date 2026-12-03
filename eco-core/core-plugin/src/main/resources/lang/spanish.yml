@@ -107,11 +107,13 @@ configs:
           - "&fde abajo."
       page-change:
         forwards:
-          name: "&fPágina siguiente"
-          item-inactive: "gray_dye name:\"&7Página siguiente\""
+          name:
+            active: "&fPágina siguiente"
+            inactive: "&7Página siguiente"
         backwards:
-          name: "&fPágina anterior"
-          item-inactive: "gray_dye name:\"&7Página anterior\""
+          name:
+            active: "&fPágina anterior"
+            inactive: "&7Página anterior"
       close-button:
         name: "&cCerrar"
       back-button:

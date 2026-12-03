@@ -107,11 +107,13 @@ configs:
           - "&fna área abaixo!"
       page-change:
         forwards:
-          name: "&fPróxima página"
-          item-inactive: "gray_dye name:\"&7Próxima página\""
+          name:
+            active: "&fPróxima página"
+            inactive: "&7Próxima página"
         backwards:
-          name: "&fPágina anterior"
-          item-inactive: "gray_dye name:\"&7Página anterior\""
+          name:
+            active: "&fPágina anterior"
+            inactive: "&7Página anterior"
       close-button:
         name: "&cFechar"
       back-button:

@@ -107,11 +107,13 @@ configs:
           - "&fla zone en dessous !"
       page-change:
         forwards:
-          name: "&fPage suivante"
-          item-inactive: "gray_dye name:\"&7Page suivante\""
+          name:
+            active: "&fPage suivante"
+            inactive: "&7Page suivante"
         backwards:
-          name: "&fPage précédente"
-          item-inactive: "gray_dye name:\"&7Page précédente\""
+          name:
+            active: "&fPage précédente"
+            inactive: "&7Page précédente"
       close-button:
         name: "&cFermer"
       back-button:

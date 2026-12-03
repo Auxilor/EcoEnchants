@@ -107,11 +107,13 @@ configs:
           - "&fв области ниже!"
       page-change:
         forwards:
-          name: "&fСледующая страница"
-          item-inactive: "gray_dye name:\"&7Следующая страница\""
+          name:
+            active: "&fСледующая страница"
+            inactive: "&7Следующая страница"
         backwards:
-          name: "&fПредыдущая страница"
-          item-inactive: "gray_dye name:\"&7Предыдущая страница\""
+          name:
+            active: "&fПредыдущая страница"
+            inactive: "&7Предыдущая страница"
       close-button:
         name: "&cЗакрыть"
       back-button:
