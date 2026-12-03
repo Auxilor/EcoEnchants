@@ -99,7 +99,7 @@ configs:
     enchant-gui:
       title: "附魔 &7(%page%/%max_page%)"
       info:
-        item: "player_head name:\"&a如何使用？\" texture:eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjcwNWZkOTRhMGM0MzE5MjdmYjRlNjM5YjBmY2ZiNDk3MTdlNDEyMjg1YTAyYjQzOWUwMTEyZGEyMmIyZTJlYyJ9fX0="
+        name: "&a如何使用？"
         lore:
           - "&f将物品放入上方的槽位，"
           - "&f所有可以添加到该物品的"
@@ -107,15 +107,15 @@ configs:
           - "&f下方区域！"
       page-change:
         forwards:
-          item: "arrow name:\"&f下一页\""
+          name: "&f下一页"
           item-inactive: "gray_dye name:\"&7下一页\""
         backwards:
-          item: "arrow name:\"&f上一页\""
+          name: "&f上一页"
           item-inactive: "gray_dye name:\"&7上一页\""
       close-button:
         name: "&c关闭"
       back-button:
-        item: "arrow name:\"&f返回分组\""
+        name: "&f返回分组"
     group-gui:
       title: "附魔分组"
   vanillaenchants:

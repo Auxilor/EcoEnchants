@@ -99,7 +99,7 @@ configs:
     enchant-gui:
       title: "Incantesimi &7(%page%/%max_page%)"
       info:
-        item: "player_head name:\"&aCome si usa?\" texture:eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjcwNWZkOTRhMGM0MzE5MjdmYjRlNjM5YjBmY2ZiNDk3MTdlNDEyMjg1YTAyYjQzOWUwMTEyZGEyMmIyZTJlYyJ9fX0="
+        name: "&aCome si usa?"
         lore:
           - "&fMetti un oggetto nello slot in alto"
           - "&fe tutti gli incantesimi che puoi"
@@ -107,15 +107,15 @@ configs:
           - "&fnell'area qui sotto!"
       page-change:
         forwards:
-          item: "arrow name:\"&fPagina successiva\""
+          name: "&fPagina successiva"
           item-inactive: "gray_dye name:\"&7Pagina successiva\""
         backwards:
-          item: "arrow name:\"&fPagina precedente\""
+          name: "&fPagina precedente"
           item-inactive: "gray_dye name:\"&7Pagina precedente\""
       close-button:
         name: "&cChiudi"
       back-button:
-        item: "arrow name:\"&fTorna ai gruppi\""
+        name: "&fTorna ai gruppi"
     group-gui:
       title: "Gruppi di incantesimi"
   vanillaenchants:

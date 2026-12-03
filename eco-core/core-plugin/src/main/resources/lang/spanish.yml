@@ -99,7 +99,7 @@ configs:
     enchant-gui:
       title: "Encantamientos &7(%page%/%max_page%)"
       info:
-        item: "player_head name:\"&a¿Cómo se usa esto?\" texture:eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjcwNWZkOTRhMGM0MzE5MjdmYjRlNjM5YjBmY2ZiNDk3MTdlNDEyMjg1YTAyYjQzOWUwMTEyZGEyMmIyZTJlYyJ9fX0="
+        name: "&a¿Cómo se usa esto?"
         lore:
           - "&fColoca un objeto en la ranura de arriba"
           - "&fy todos los encantamientos que puedes"
@@ -107,15 +107,15 @@ configs:
           - "&fde abajo."
       page-change:
         forwards:
-          item: "arrow name:\"&fPágina siguiente\""
+          name: "&fPágina siguiente"
           item-inactive: "gray_dye name:\"&7Página siguiente\""
         backwards:
-          item: "arrow name:\"&fPágina anterior\""
+          name: "&fPágina anterior"
           item-inactive: "gray_dye name:\"&7Página anterior\""
       close-button:
         name: "&cCerrar"
       back-button:
-        item: "arrow name:\"&fVolver a los grupos\""
+        name: "&fVolver a los grupos"
     group-gui:
       title: "Grupos de encantamientos"
   vanillaenchants:

@@ -22,7 +22,6 @@ import wiki.ecohub.data.cache.EcoCache
 import wiki.ecohub.game.drop.DropQueue
 import wiki.ecohub.game.item.Items
 import wiki.ecohub.game.item.builder.EnchantedBookBuilder
-import wiki.ecohub.game.item.builder.ItemStackBuilder
 import wiki.ecohub.game.item.fast
 import wiki.ecohub.game.item.isEcoEmpty
 import wiki.ecohub.game.sound.PlayableSound
@@ -33,6 +32,7 @@ import wiki.ecohub.modules.menus.component.PagedAreaComponent
 import wiki.ecohub.modules.menus.component.addComponent
 import wiki.ecohub.modules.menus.component.addPagedArea
 import wiki.ecohub.modules.menus.component.closeButton
+import wiki.ecohub.modules.menus.getConfigItem
 import wiki.ecohub.modules.menus.getSlotLocations
 import wiki.ecohub.modules.menus.menu
 import wiki.ecohub.modules.menus.menu.Menu
@@ -73,11 +73,7 @@ object EnchantGUI {
                 setSlot(
                     location.row,
                     location.column,
-                    slot(
-                        ItemStackBuilder(Items.lookup(plugin.configYml.getString("enchant-gui.info.item")))
-                            .addLoreLines(plugin.configYml.getStrings("enchant-gui.info.lore"))
-                            .build()
-                    )
+                    slot(plugin.configYml.getSubsection("enchant-gui.info").getConfigItem())
                 )
             }
 
@@ -236,11 +232,7 @@ object EnchantGUI {
                         setSlot(
                             location.row,
                             location.column,
-                            slot(
-                                ItemStackBuilder(Items.lookup(config.getString("item")))
-                                    .addLoreLines(config.getStrings("lore"))
-                                    .build()
-                            ) {
+                            slot(config.getConfigItem()) {
                                 onLeftClick { event, _ ->
                                     openGroupGUI(event.whoClicked as Player, groupId)
                                 }

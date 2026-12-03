@@ -99,7 +99,7 @@ configs:
     enchant-gui:
       title: "Зачарования &7(%page%/%max_page%)"
       info:
-        item: "player_head name:\"&aКак этим пользоваться?\" texture:eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjcwNWZkOTRhMGM0MzE5MjdmYjRlNjM5YjBmY2ZiNDk3MTdlNDEyMjg1YTAyYjQzOWUwMTEyZGEyMmIyZTJlYyJ9fX0="
+        name: "&aКак этим пользоваться?"
         lore:
           - "&fПоложи предмет в слот сверху,"
           - "&fи все зачарования, которые можно"
@@ -107,15 +107,15 @@ configs:
           - "&fв области ниже!"
       page-change:
         forwards:
-          item: "arrow name:\"&fСледующая страница\""
+          name: "&fСледующая страница"
           item-inactive: "gray_dye name:\"&7Следующая страница\""
         backwards:
-          item: "arrow name:\"&fПредыдущая страница\""
+          name: "&fПредыдущая страница"
           item-inactive: "gray_dye name:\"&7Предыдущая страница\""
       close-button:
         name: "&cЗакрыть"
       back-button:
-        item: "arrow name:\"&fНазад к группам\""
+        name: "&fНазад к группам"
     group-gui:
       title: "Группы зачарований"
   vanillaenchants:

@@ -99,7 +99,7 @@ configs:
     enchant-gui:
       title: "Verzauberungen &7(%page%/%max_page%)"
       info:
-        item: "player_head name:\"&aWie benutze ich das?\" texture:eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjcwNWZkOTRhMGM0MzE5MjdmYjRlNjM5YjBmY2ZiNDk3MTdlNDEyMjg1YTAyYjQzOWUwMTEyZGEyMmIyZTJlYyJ9fX0="
+        name: "&aWie benutze ich das?"
         lore:
           - "&fLege ein Item in den Slot oben,"
           - "&fund alle Verzauberungen, die du"
@@ -107,15 +107,15 @@ configs:
           - "&fim Bereich darunter angezeigt!"
       page-change:
         forwards:
-          item: "arrow name:\"&fNächste Seite\""
+          name: "&fNächste Seite"
           item-inactive: "gray_dye name:\"&7Nächste Seite\""
         backwards:
-          item: "arrow name:\"&fVorherige Seite\""
+          name: "&fVorherige Seite"
           item-inactive: "gray_dye name:\"&7Vorherige Seite\""
       close-button:
         name: "&cSchließen"
       back-button:
-        item: "arrow name:\"&fZurück zu den Gruppen\""
+        name: "&fZurück zu den Gruppen"
     group-gui:
       title: "Verzauberungsgruppen"
   vanillaenchants:
