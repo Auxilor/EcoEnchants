@@ -19,7 +19,7 @@ import org.bukkit.entity.Player
 import org.bukkit.inventory.ItemFlag
 import org.bukkit.inventory.ItemStack
 import wiki.ecohub.data.cache.EcoCache
-import wiki.ecohub.game.drop.DropQueue
+import wiki.ecohub.game.entity.player.giveOrDrop
 import wiki.ecohub.game.item.builder.EnchantedBookBuilder
 import wiki.ecohub.game.item.fast
 import wiki.ecohub.game.item.isEcoEmpty
@@ -181,10 +181,7 @@ object EnchantGUI {
                             // Return captive items to the player before navigating back
                             val captiveItems = menu.getCaptiveItems(player)
                             if (captiveItems.isNotEmpty()) {
-                                DropQueue(player)
-                                    .addItems(captiveItems)
-                                    .giveDirectly()
-                                    .push()
+                                player.giveOrDrop(captiveItems)
                             }
                             groupGui.open(player)
                         }
@@ -194,10 +191,7 @@ object EnchantGUI {
 
             onClose { event, menu ->
                 val player = event.player as Player
-                DropQueue(player)
-                    .addItems(menu.getCaptiveItems(player))
-                    .giveDirectly()
-                    .push()
+                player.giveOrDrop(menu.getCaptiveItems(player))
             }
 
             addCustomSlots(plugin.configYml, "enchant-gui")

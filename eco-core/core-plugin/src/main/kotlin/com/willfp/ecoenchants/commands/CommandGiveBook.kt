@@ -9,7 +9,7 @@ import org.bukkit.enchantments.Enchantment
 import org.bukkit.util.StringUtil
 import wiki.ecohub.core.command.CommandBuilder
 import wiki.ecohub.core.command.CommandContext
-import wiki.ecohub.game.drop.DropQueue
+import wiki.ecohub.game.entity.player.giveOrDrop
 import wiki.ecohub.game.entity.runOwned
 import wiki.ecohub.game.item.builder.EnchantedBookBuilder
 import wiki.ecohub.ui.text.StringUtils
@@ -37,10 +37,7 @@ internal fun CommandBuilder<CommandSender>.giveBookCommand() = subcommand(name =
         }.build()
 
         player.runOwned(plugin) {
-            DropQueue(player)
-                .addItems(List(amount) { item.clone() })
-                .giveDirectly()
-                .push()
+            player.giveOrDrop(List(amount) { item.clone() })
         }
 
         sender.sendMessage(
