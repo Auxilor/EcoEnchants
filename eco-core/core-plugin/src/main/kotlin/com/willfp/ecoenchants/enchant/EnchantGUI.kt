@@ -32,6 +32,7 @@ import wiki.ecohub.modules.menus.component.addComponent
 import wiki.ecohub.modules.menus.component.addPagedArea
 import wiki.ecohub.modules.menus.component.closeButton
 import wiki.ecohub.modules.menus.getConfigItem
+import wiki.ecohub.modules.menus.getGUIRows
 import wiki.ecohub.modules.menus.getSlotLocations
 import wiki.ecohub.modules.menus.menu
 import wiki.ecohub.modules.menus.menu.Menu
@@ -61,7 +62,7 @@ object EnchantGUI {
         enchantInfoMenus.invalidateAll()
         allEnchantsSorted = EcoEnchants.values().map { it.enchantment }.sortForDisplay()
 
-        menu = menu(plugin.configYml.getInt("enchant-gui.rows")) {
+        menu = menu(plugin.configYml.getGUIRows("enchant-gui")) {
             setTitle(plugin.configYml.getFormattedString("enchant-gui.title"))
 
             allowChangingHeldItem()
@@ -199,7 +200,7 @@ object EnchantGUI {
 
         // Build the group selection menu (only when grouped mode is enabled)
         if (plugin.configYml.getBool("enchant-gui.grouped")) {
-            groupMenu = menu(plugin.configYml.getInt("group-gui.rows")) {
+            groupMenu = menu(plugin.configYml.getGUIRows("group-gui")) {
                 setTitle(plugin.configYml.getFormattedString("group-gui.title"))
 
                 setMask(plugin.configYml, "group-gui")
@@ -264,7 +265,7 @@ object EnchantGUI {
         }
 
         enchantInfoMenus.get(enchant to effectiveLevel) {
-            menu(plugin.configYml.getInt("enchantinfo.rows")) {
+            menu(plugin.configYml.getGUIRows("enchantinfo")) {
                 setTitle(enchant.getFormattedName(effectiveLevel))
 
                 for (location in plugin.configYml.getSlotLocations("enchantinfo.item")) {
