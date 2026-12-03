@@ -1,37 +1,34 @@
 package com.willfp.ecoenchants.commands
 
+import com.willfp.ecoenchants.plugin
 import org.bukkit.command.CommandSender
 import org.bukkit.entity.Player
 import wiki.ecohub.core.command.CommandBuilder
+import wiki.ecohub.core.command.toggleSubcommand
 import wiki.ecohub.core.platform.NamespacedKeyUtils
 import wiki.ecohub.data.PersistentDataKey
 import wiki.ecohub.data.PersistentDataKeyType
-import wiki.ecohub.game.entity.player.profile
+import wiki.ecohub.game.entity.player.PlayerToggle
 
-private val descriptionsKey = PersistentDataKey(
-    NamespacedKeyUtils.create("ecoenchants", "descriptions_enabled"),
-    PersistentDataKeyType.BOOLEAN,
-    true
+private val descriptionsToggle = PlayerToggle(
+    PersistentDataKey(
+        NamespacedKeyUtils.create(namespace = "ecoenchants", key = "descriptions_enabled"),
+        PersistentDataKeyType.BOOLEAN,
+        true
+    )
 )
 
 val Player.seesEnchantmentDescriptions: Boolean
-    get() = this.profile.read(descriptionsKey)
+    get() = descriptionsToggle.isEnabled(this)
 
-internal fun CommandBuilder<CommandSender>.toggleDescriptionsCommand() =
-    playerSubcommand(name = "toggledescriptions", permission = "ecoenchants.command.toggledescriptions") {
-        executes {
-            if (!plugin.configYml.getBool("display.descriptions.enabled")) {
-                sender.sendMessage(plugin.langYml.getMessage("descriptions-disabled"))
-                return@executes
-            }
-
-            var currentStatus = sender.profile.read(descriptionsKey)
-            currentStatus = !currentStatus
-            sender.profile.write(descriptionsKey, currentStatus)
-            if (currentStatus) {
-                sender.sendMessage(plugin.langYml.getMessage("enabled-descriptions"))
-            } else {
-                sender.sendMessage(plugin.langYml.getMessage("disabled-descriptions"))
-            }
-        }
-    }
+internal fun CommandBuilder<CommandSender>.toggleDescriptionsCommand() {
+    toggleSubcommand(
+        name = "toggledescriptions",
+        permission = "ecoenchants.command.toggledescriptions",
+        toggle = descriptionsToggle,
+        enabledKey = "enabled-descriptions",
+        disabledKey = "disabled-descriptions",
+        available = { plugin.configYml.getBool("display.descriptions.enabled") },
+        unavailableKey = "descriptions-disabled"
+    )
+}
