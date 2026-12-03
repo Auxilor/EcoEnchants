@@ -1,0 +1,253 @@
+# Simplified Chinese text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&a&lEcoEnchants &r&8» &r"
+  no-permission: "&c你没有权限执行此操作！"
+  not-player: "&c此命令只能由玩家执行"
+  invalid-command: "&c未知的子命令！"
+  reloaded: "已在 %time%ms 内重载！已加载 %count% 个附魔。&c如果你添加了附魔，请重新登录，否则会被踢出。部分更改可能需要重启服务器才能生效。"
+  invalid-player: "&c无效的玩家！"
+  requires-player: "&c需要指定玩家！"
+  enabled-descriptions: "&f已&a启用&f附魔描述！"
+  disabled-descriptions: "&f已&c禁用&f附魔描述！"
+  descriptions-disabled: "&c此服务器已禁用附魔描述。"
+  not-found: "&c找不到名称匹配的附魔：&f%name%。"
+  missing-enchant: "&c你必须指定一个附魔！"
+  gave-random-book: "&f已给予 &a%player%&f 一本随机附魔书（&r%enchantment%&f）！"
+  no-enchantments-found: "&c未找到任何附魔！"
+  invalid-levels: "&c最低等级不能高于最高等级！"
+  invalid-enchantment: "&c无效的附魔！"
+  invalid-level: "&c无效的等级！"
+  invalid-amount: "&c无效的数量！"
+  gave-book: "&f已给予 &a%player%&f %amount%x 附魔书（&r%enchantments%&f）！"
+  added-enchant: "&f已为 &a%player%&f 手持的物品添加 &a%enchant%&f！"
+  removed-enchant: "&f已从 &a%player%&f 手持的物品移除 &a%enchant%&f！"
+
+
+all: "全部"
+"yes": "&a是"
+"no": "&c否"
+no-conflicts: "无冲突"
+all-conflicts: "所有其他附魔"
+no-required: "无前置要求"
+
+tradeable:
+  "true": "&a是"
+  "false": "&c否"
+
+enchantable:
+  "true": "&a是"
+  "false": "&c否"
+
+drag-and-drop:
+  "true": "&a是"
+  "false": "&c否"
+
+discoverable:
+  "true": "&a是"
+  "false": "&c否"
+  chests:
+    "true": "&a是"
+    "false": "&c否"
+  fishing:
+    "true": "&a是"
+    "false": "&c否"
+  mob-drops:
+    "true": "&a是"
+    "false": "&c否"
+  raids:
+    "true": "&a是"
+    "false": "&c否"
+
+configs:
+  config:
+    display:
+      book-targets:
+        format: "&7适用于：&e%targets%"
+      book-drag-and-drop-price:
+        format: "&7拖放费用：&e%price%"
+    enchantinfo:
+      item:
+        lore:
+          - ""
+          - "&f最高等级：&a%max_level%"
+          - "&f稀有度：&a%rarity%"
+          - "&f适用于：&a%targets%"
+          - "&f冲突附魔：&a%conflicts%"
+          - "&f前置要求：&a%required%"
+          - ""
+          - "&f可交易：&a%tradeable%"
+          - "&f可发现：&a%discoverable%"
+          - "&f可发现（箱子）：&a%discoverable_chests%"
+          - "&f可发现（钓鱼）：&a%discoverable_fishing%"
+          - "&f可发现（生物掉落）：&a%discoverable_mob_drops%"
+          - "&f可发现（袭击）：&a%discoverable_raids%"
+          - "&f可附魔：&a%enchantable%"
+          - "&f拖放：&a%drag_and_drop%"
+    enchant-gui:
+      title: "附魔 &7(%page%/%max_page%)"
+      info:
+        item: "player_head name:\"&a如何使用？\" texture:eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjcwNWZkOTRhMGM0MzE5MjdmYjRlNjM5YjBmY2ZiNDk3MTdlNDEyMjg1YTAyYjQzOWUwMTEyZGEyMmIyZTJlYyJ9fX0="
+        lore:
+          - "&f将物品放入上方的槽位，"
+          - "&f所有可以添加到该物品的"
+          - "&f附魔都会显示在"
+          - "&f下方区域！"
+      page-change:
+        forwards:
+          item: "arrow name:\"&f下一页\""
+          item-inactive: "gray_dye name:\"&7下一页\""
+        backwards:
+          item: "arrow name:\"&f上一页\""
+          item-inactive: "gray_dye name:\"&7上一页\""
+      close-button:
+        name: "&c关闭"
+      back-button:
+        item: "arrow name:\"&f返回分组\""
+    group-gui:
+      title: "附魔分组"
+  vanillaenchants:
+    protection:
+      name: "保护"
+      description: "受到的伤害降低 &a%placeholder%%"
+    fire_protection:
+      name: "火焰保护"
+      description: "受到的火焰伤害降低 &a%damage%%&r，燃烧时间缩短 &a%time%%"
+    feather_falling:
+      name: "摔落缓冲"
+      description: "摔落伤害降低 &a%placeholder%%"
+    blast_protection:
+      name: "爆炸保护"
+      description: "受到的爆炸伤害降低 &a%damage%%&r，爆炸击退降低 &a%knockback%%"
+    projectile_protection:
+      name: "弹射物保护"
+      description: "受到的弹射物伤害降低 &a%placeholder%%"
+    respiration:
+      name: "水下呼吸"
+      description: "水下呼吸时间延长 &a%seconds%&r 秒，并有 &a%chance%%&r 的几率免疫溺水伤害"
+    aqua_affinity:
+      name: "水下速掘"
+      description: "消除水下挖掘速度惩罚"
+    thorns:
+      name: "荆棘"
+      description: "有 &a%placeholder%%&r 的几率将部分受到的伤害反弹给攻击者"
+    depth_strider:
+      name: "深海探索者"
+      description: "水下移动减速降低 &a%placeholder%%"
+    frost_walker:
+      name: "冰霜行者"
+      description: "将玩家周围 &a%placeholder%&r 格半径内的水冻结成冰"
+    binding_curse:
+      name: "绑定诅咒"
+      description: "物品无法从盔甲栏中取下"
+    sharpness:
+      name: "锋利"
+      description: "造成 &a%placeholder%&r 点额外近战伤害"
+    smite:
+      name: "亡灵杀手"
+      description: "对亡灵生物造成 &a%placeholder%&r 点额外近战伤害"
+    bane_of_arthropods:
+      name: "节肢杀手"
+      description: "对节肢生物造成 &a%damage%&r 点额外近战伤害，并施加最多 &a%seconds%&r 秒的缓慢 IV"
+    knockback:
+      name: "击退"
+      description: "攻击击退提高 &a%placeholder%%"
+    fire_aspect:
+      name: "火焰附加"
+      description: "点燃敌人 &a4&r 秒，每个火焰刻造成 &a%placeholder%&r 点伤害"
+    looting:
+      name: "抢夺"
+      description: "普通掉落物上限增加 &a%common%&r，稀有掉落几率提高 &a%rare%%"
+    sweeping:
+      name: "横扫之刃"
+      description: "横扫攻击伤害提高 &a%placeholder%%"
+    sweeping_edge:
+      name: "横扫之刃"
+      description: "横扫攻击伤害提高 &a%placeholder%%"
+    efficiency:
+      name: "效率"
+      description: "挖掘速度提高 &a%placeholder%%"
+    silk_touch:
+      name: "精准采集"
+      description: "挖掘的方块会掉落其本身"
+    unbreaking:
+      name: "耐久"
+      description: "物品耐久提高 &a%placeholder%x"
+    fortune:
+      name: "时运"
+      description: "部分方块掉落物提高 &a%placeholder%%"
+    power:
+      name: "力量"
+      description: "箭矢伤害提高 &a%placeholder%%"
+    punch:
+      name: "冲击"
+      description: "箭矢击退增加 &a%placeholder%&r 格"
+    flame:
+      name: "火矢"
+      description: "箭矢会点燃目标，造成 &a5&r 点火焰伤害"
+    infinity:
+      name: "无限"
+      description: "射击时不消耗普通箭矢"
+    luck_of_the_sea:
+      name: "海之眷顾"
+      description: "钓到宝藏的几率提高 &a%placeholder%%"
+    lure:
+      name: "饵钓"
+      description: "钓鱼等待时间缩短 &a%placeholder%&r 秒"
+    loyalty:
+      name: "忠诚"
+      description: "三叉戟掷出后会自动返回"
+    impaling:
+      name: "穿刺"
+      description: "对水生生物造成 &a%placeholder%&r 点额外伤害"
+    riptide:
+      name: "激流"
+      description: "在水中或雨中掷出三叉戟时会带着玩家冲出"
+    channeling:
+      name: "引雷"
+      description: "雷暴天气时在三叉戟落点召唤闪电"
+    multishot:
+      name: "多重射击"
+      description: "一次射出 3 支箭而不是 1 支"
+    quick_charge:
+      name: "快速装填"
+      description: "弩的装填时间缩短 &a%placeholder%&r 秒"
+    piercing:
+      name: "穿透"
+      description: "箭矢可穿透 &a%placeholder%&r 个实体"
+    mending:
+      name: "经验修补"
+      description: "拾取经验球时修复物品"
+    vanishing_curse:
+      name: "消失诅咒"
+      description: "死亡时物品消失"
+    soul_speed:
+      name: "灵魂疾行"
+      description: "在灵魂沙和灵魂土上的行走速度提高 &a%placeholder%%"
+    swift_sneak:
+      name: "迅捷潜行"
+      description: "潜行时的移动减速降低 &a%placeholder%%"
+    density:
+      name: "致密"
+      description: "每下落一格造成 &a%placeholder%&r 点额外伤害"
+    breach:
+      name: "破甲"
+      description: "目标盔甲的效果降低 &a%placeholder%%"
+    wind_burst:
+      name: "风爆"
+      description: "重锤猛击的向上击退乘以 &a%placeholder%"
+    lunge:
+      name: "突进"
+      description: "刺击时以每秒 &a%placeholder%&r 格的速度向前冲"
