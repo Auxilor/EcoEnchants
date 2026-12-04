@@ -1,13 +1,8 @@
 package com.willfp.ecoenchants.commands
 
-import com.willfp.ecoenchants.display.getFormattedName
-import com.willfp.ecoenchants.enchant.EcoEnchantLike
-import com.willfp.ecoenchants.enchant.EcoEnchants
-import com.willfp.ecoenchants.enchant.wrap
-import com.willfp.ecoenchants.rarity.EnchantmentRarities
-import com.willfp.ecoenchants.rarity.EnchantmentRarity
-import com.willfp.ecoenchants.type.EnchantmentType
-import com.willfp.ecoenchants.type.EnchantmentTypes
+import com.willfp.ecoenchants.enchants.service.EcoEnchantLike
+import com.willfp.ecoenchants.rarities.service.EnchantmentRarity
+import com.willfp.ecoenchants.types.service.EnchantmentType
 import org.bukkit.Bukkit
 import org.bukkit.Registry
 import org.bukkit.command.CommandSender
@@ -16,78 +11,79 @@ import wiki.ecohub.game.entity.player.giveOrDrop
 import wiki.ecohub.game.entity.runOwned
 import wiki.ecohub.game.item.builder.EnchantedBookBuilder
 import wiki.ecohub.math.NumberUtils
+import wiki.ecohub.rules.holder.get
 import wiki.ecohub.ui.text.StringUtils
 
 private const val INCLUDE_VANILLA_INDEX = 4
 
-internal fun CommandBuilder<CommandSender>.giveRandomBookCommand() = subcommand(name = "giverandombook", permission = "ecoenchants.command.giverandombook") {
-    executes {
-        val player = player(0, "requires-player")
+private const val MAX_LEVEL_INDEX = 3
 
-        val filterName = args.getOrNull(1)
+private const val LEVEL_SUGGESTIONS = 10
 
-        val filter = if (filterName != null) {
-            EnchantmentTypes[filterName] ?: EnchantmentRarities[filterName]
-        } else null
+internal fun CommandBuilder<CommandSender>.giveRandomBookCommand(services: CommandServices) =
+    subcommand(name = "giverandombook", permission = "ecoenchants.command.giverandombook") {
+        executes {
+            val player = player(0, "requires-player")
 
-        val minLevel = intOrDefault(2, 1)
-        val maxLevel = args.getOrNull(3)?.toIntOrNull() ?: Int.MAX_VALUE
-
-        if (minLevel > maxLevel) {
-            fail("invalid-levels")
-        }
-
-        val enchantment = getEnchantmentPool(args)
-            .filter {
-                when (filter) {
-                    is EnchantmentRarity -> it.enchantmentRarity == filter
-                    is EnchantmentType -> it.type == filter
-                    else -> true
-                } && it.maximumLevel >= minLevel
-            }
-            .randomOrNull()
-            ?: fail("no-enchantments-found")
-
-        val level = NumberUtils.randInt(minLevel, maxLevel.coerceAtMost(enchantment.maximumLevel))
-
-        val item = EnchantedBookBuilder()
-            .addStoredEnchantment(enchantment.enchantment, level)
-            .build()
-
-        // The console runs off the player's region on Folia.
-        player.runOwned(plugin) {
-            player.giveOrDrop(item)
-        }
-
-        sender.sendMessage(
-            plugin.langYml.getMessage("gave-random-book", StringUtils.FormatOption.WITHOUT_PLACEHOLDERS)
-                .replace("%player%", player.name)
-                .replace("%enchantment%", enchantment.getFormattedName(level))
-        )
-    }
-
-    completes {
-        // OfTeN wrote this - it's cursed, and I am *not* going to try refactor this.
-        when (args.size) {
-            1 -> Bukkit.getOnlinePlayers().map { it.name }
-            2 -> listOf("all") + EnchantmentRarities.values().map { it.id } + EnchantmentTypes.values().map { it.id }
-            3 -> (1..10).map { it.toString() }
-            4 -> {
-                val startLevel = args[2].toIntOrNull() ?: 1
-                val endLevel = startLevel + 10
-                (startLevel..endLevel).map { it.toString() }
+            val filter = args.getOrNull(1)?.let { filterName ->
+                services.catalogue.types.get(filterName) ?: services.catalogue.rarities.get(filterName)
             }
 
-            INCLUDE_VANILLA_INDEX + 1 -> listOf("true", "false")
+            val minLevel = intOrDefault(index = 2, default = 1)
+            val maxLevel = args.getOrNull(MAX_LEVEL_INDEX)?.toIntOrNull() ?: Int.MAX_VALUE
 
-            else -> emptyList()
+            if (minLevel > maxLevel) {
+                fail("invalid-levels")
+            }
+
+            val enchantment = getEnchantmentPool(args, services)
+                .filter { enchant -> enchant.matchesFilter(filter) && enchant.maximumLevel >= minLevel }
+                .randomOrNull()
+                ?: fail("no-enchantments-found")
+
+            val level = NumberUtils.randInt(min = minLevel, max = maxLevel.coerceAtMost(enchantment.maximumLevel))
+
+            val item = EnchantedBookBuilder()
+                .addStoredEnchantment(enchantment.enchantment, level)
+                .build()
+
+            player.runOwned(plugin) {
+                player.giveOrDrop(item)
+            }
+
+            sender.sendMessage(
+                plugin.langYml.getMessage("gave-random-book", StringUtils.FormatOption.WITHOUT_PLACEHOLDERS)
+                    .replace(oldValue = "%player%", newValue = player.name)
+                    .replace(oldValue = "%enchantment%", newValue = services.formatter.name(enchantment, level))
+            )
+        }
+
+        completes {
+            randomBookCompletions(services, args)
         }
     }
+
+private fun EcoEnchantLike.matchesFilter(filter: Any?): Boolean = when (filter) {
+    is EnchantmentRarity -> enchantmentRarity == filter
+    is EnchantmentType -> type == filter
+    else -> true
 }
 
-private fun getEnchantmentPool(args: List<String>): Collection<EcoEnchantLike> =
+private fun randomBookCompletions(services: CommandServices, args: List<String>): List<String> = when (args.size) {
+    1 -> Bukkit.getOnlinePlayers().map { it.name }
+    2 -> listOf("all") + services.catalogue.rarities.all().map { it.id } + services.catalogue.types.all().map { it.id }
+    MAX_LEVEL_INDEX -> (1..LEVEL_SUGGESTIONS).map { it.toString() }
+    MAX_LEVEL_INDEX + 1 -> levelsFrom(args[2].toIntOrNull() ?: 1)
+    INCLUDE_VANILLA_INDEX + 1 -> listOf("true", "false")
+    else -> emptyList()
+}
+
+private fun levelsFrom(startLevel: Int): List<String> =
+    (startLevel..startLevel + LEVEL_SUGGESTIONS).map { it.toString() }
+
+private fun getEnchantmentPool(args: List<String>, services: CommandServices): Collection<EcoEnchantLike> =
     if (args.getOrNull(INCLUDE_VANILLA_INDEX)?.toBoolean() == true) {
-        Registry.ENCHANTMENT.map { it.wrap() }
+        Registry.ENCHANTMENT.map { services.catalogue.enchants.wrap(it) }
     } else {
-        EcoEnchants.values()
+        services.catalogue.enchants.all()
     }

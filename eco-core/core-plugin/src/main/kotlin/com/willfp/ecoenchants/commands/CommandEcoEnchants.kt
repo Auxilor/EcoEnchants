@@ -1,20 +1,19 @@
 package com.willfp.ecoenchants.commands
 
-import com.willfp.ecoenchants.EcoEnchantsPlugin
-import com.willfp.ecoenchants.enchant.EcoEnchants
 import wiki.ecohub.core.command.command
 import wiki.ecohub.core.command.reloadSubcommand
+import wiki.ecohub.core.plugin.EcoPlugin
 
-internal fun EcoEnchantsPlugin.ecoEnchantsCommand() = command(
+internal fun EcoPlugin.ecoEnchantsCommand(services: CommandServices) = command(
     name = "ecoenchants",
     permission = "ecoenchants.command.ecoenchants"
 ) {
     reloadSubcommand(
         "ecoenchants.command.reload",
-        "count" to { EcoEnchants.values().size }
+        "count" to { services.catalogue.enchants.all().size }
     )
-    toggleDescriptionsCommand()
-    giveRandomBookCommand()
-    giveBookCommand()
-    guiCommand()
+    toggleDescriptionsCommand(services)
+    giveRandomBookCommand(services)
+    giveBookCommand(services)
+    guiCommand(services)
 }

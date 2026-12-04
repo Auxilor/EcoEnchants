@@ -1,11 +1,11 @@
 package com.willfp.ecoenchants.libreforge
 
-import com.willfp.ecoenchants.enchant.wrap
-import com.willfp.ecoenchants.plugin
-import com.willfp.ecoenchants.type.EnchantmentType
+import com.willfp.ecoenchants.enchants.service.EnchantService
+import com.willfp.ecoenchants.types.service.EnchantmentType
 import org.bukkit.event.EventHandler
 import org.bukkit.event.EventPriority
 import org.bukkit.event.enchantment.EnchantItemEvent
+import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.game.entity.toDispatcher
 import wiki.ecohub.game.item.fast
 import wiki.ecohub.rules.trigger.Trigger
@@ -13,7 +13,9 @@ import wiki.ecohub.rules.trigger.TriggerData
 import wiki.ecohub.rules.trigger.TriggerParameter
 
 class TriggerEnchantType(
-    private val type: EnchantmentType
+    private val type: EnchantmentType,
+    private val plugin: EcoPlugin,
+    private val enchants: EnchantService
 ) : Trigger("enchant_${type.id}") {
     override val description = "Fires when the player applies this enchantment type to an item in an enchanting table."
 
@@ -42,7 +44,7 @@ class TriggerEnchantType(
         plugin.scheduler.on(player).runLater({
             if (
                 event.item.fast().getEnchants(true).keys
-                    .map { it.wrap() }
+                    .map { enchants.wrap(it) }
                     .any { it.type == type }
             ) {
                 this.dispatch(
