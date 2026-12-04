@@ -1,0 +1,255 @@
+# Italian text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&a&lEcoEnchants &r&8» &r"
+  no-permission: "&cNon hai il permesso per farlo!"
+  not-player: "&cQuesto comando deve essere eseguito da un giocatore"
+  invalid-command: "&cSottocomando sconosciuto!"
+  reloaded: "Ricaricato in %time%ms! Caricati %count% incantesimi. &cRientra se hai aggiunto incantesimi, altrimenti verrai espulso. Per alcune modifiche potrebbe servire riavviare il server."
+  invalid-player: "&cGiocatore non valido!"
+  requires-player: "&cRichiede un giocatore!"
+  enabled-descriptions: "&fHai &aattivato &fle descrizioni degli incantesimi!"
+  disabled-descriptions: "&fHai &cdisattivato &fle descrizioni degli incantesimi!"
+  descriptions-disabled: "&cLe descrizioni degli incantesimi sono disattivate su questo server."
+  not-found: "&cNessun incantesimo trovato con il nome: &f%name%."
+  missing-enchant: "&cDevi specificare un incantesimo!"
+  gave-random-book: "&fHai dato a &a%player%&f un libro casuale (&r%enchantment%&f)!"
+  no-enchantments-found: "&cNessun incantesimo trovato!"
+  invalid-levels: "&cIl livello minimo non può essere superiore al livello massimo!"
+  invalid-enchantment: "&cIncantesimo non valido!"
+  invalid-level: "&cLivello non valido!"
+  invalid-amount: "&cQuantità non valida!"
+  gave-book: "&fHai dato a &a%player%&f %amount%x libro (&r%enchantments%&f)!"
+  added-enchant: "&fAggiunto &a%enchant%&f all'oggetto in mano a &a%player%&f!"
+  removed-enchant: "&fRimosso &a%enchant%&f dall'oggetto in mano a &a%player%&f!"
+
+
+all: "Tutti"
+"yes": "&aSì"
+"no": "&cNo"
+no-conflicts: "Nessun conflitto"
+all-conflicts: "Tutti gli altri incantesimi"
+no-required: "Nessun requisito"
+
+tradeable:
+  "true": "&aSì"
+  "false": "&cNo"
+
+enchantable:
+  "true": "&aSì"
+  "false": "&cNo"
+
+drag-and-drop:
+  "true": "&aSì"
+  "false": "&cNo"
+
+discoverable:
+  "true": "&aSì"
+  "false": "&cNo"
+  chests:
+    "true": "&aSì"
+    "false": "&cNo"
+  fishing:
+    "true": "&aSì"
+    "false": "&cNo"
+  mob-drops:
+    "true": "&aSì"
+    "false": "&cNo"
+  raids:
+    "true": "&aSì"
+    "false": "&cNo"
+
+configs:
+  config:
+    display:
+      book-targets:
+        format: "&7Si applica a: &e%targets%"
+      book-drag-and-drop-price:
+        format: "&7Costo trascina e rilascia: &e%price%"
+    enchantinfo:
+      item:
+        lore:
+          - ""
+          - "&fLivello massimo: &a%max_level%"
+          - "&fRarità: &a%rarity%"
+          - "&fApplicabile a: &a%targets%"
+          - "&fIn conflitto con: &a%conflicts%"
+          - "&fRichiede: &a%required%"
+          - ""
+          - "&fScambiabile: &a%tradeable%"
+          - "&fTrovabile: &a%discoverable%"
+          - "&fTrovabile (bauli): &a%discoverable_chests%"
+          - "&fTrovabile (pesca): &a%discoverable_fishing%"
+          - "&fTrovabile (drop dei mob): &a%discoverable_mob_drops%"
+          - "&fTrovabile (incursioni): &a%discoverable_raids%"
+          - "&fIncantabile: &a%enchantable%"
+          - "&fTrascina e rilascia: &a%drag_and_drop%"
+    enchant-gui:
+      title: "Incantesimi &7(%page%/%max_page%)"
+      info:
+        name: "&aCome si usa?"
+        lore:
+          - "&fMetti un oggetto nello slot in alto"
+          - "&fe tutti gli incantesimi che puoi"
+          - "&faggiungere a questo oggetto appariranno"
+          - "&fnell'area qui sotto!"
+      page-change:
+        forwards:
+          name:
+            active: "&fPagina successiva"
+            inactive: "&7Pagina successiva"
+        backwards:
+          name:
+            active: "&fPagina precedente"
+            inactive: "&7Pagina precedente"
+      close-button:
+        name: "&cChiudi"
+      back-button:
+        name: "&fTorna ai gruppi"
+    group-gui:
+      title: "Gruppi di incantesimi"
+  vanillaenchants:
+    protection:
+      name: "Protezione"
+      description: "Riduce i danni subiti del &a%placeholder%%"
+    fire_protection:
+      name: "Protezione dal fuoco"
+      description: "Riduce i danni da fuoco subiti del &a%damage%%&r e la durata delle fiamme del &a%time%%"
+    feather_falling:
+      name: "Atterraggio morbido"
+      description: "Riduce i danni da caduta del &a%placeholder%%"
+    blast_protection:
+      name: "Protezione dalle esplosioni"
+      description: "Riduce i danni da esplosione subiti del &a%damage%%&r e il contraccolpo delle esplosioni del &a%knockback%%"
+    projectile_protection:
+      name: "Protezione dai proiettili"
+      description: "Riduce i danni da proiettili subiti del &a%placeholder%%"
+    respiration:
+      name: "Respirazione"
+      description: "Prolunga il respiro sott'acqua di &a%seconds%&r secondi e dà il &a%chance%%&r di probabilità di ignorare i danni da annegamento"
+    aqua_affinity:
+      name: "Affinità all'acqua"
+      description: "Rimuove la penalità alla velocità di scavo sott'acqua"
+    thorns:
+      name: "Spine"
+      description: "Dà il &a%placeholder%%&r di probabilità di rimandare parte dei danni subiti all'attaccante"
+    depth_strider:
+      name: "Passo anfibio"
+      description: "Riduce il rallentamento sott'acqua del &a%placeholder%%"
+    frost_walker:
+      name: "Passo gelato"
+      description: "Trasforma in ghiaccio l'acqua entro un raggio di &a%placeholder%&r blocchi dal giocatore"
+    binding_curse:
+      name: "Maledizione del legame"
+      description: "Gli oggetti non possono essere rimossi dagli slot dell'armatura"
+    sharpness:
+      name: "Affilatezza"
+      description: "Infligge &a%placeholder%&r danni corpo a corpo aggiuntivi"
+    smite:
+      name: "Anatema"
+      description: "Dà &a%placeholder%&r danni corpo a corpo aggiuntivi contro i non morti"
+    bane_of_arthropods:
+      name: "Flagello degli artropodi"
+      description: "Dà &a%damage%&r danni corpo a corpo aggiuntivi contro gli artropodi e fino a &a%seconds%&r secondi di Lentezza IV"
+    knockback:
+      name: "Contraccolpo"
+      description: "Aumenta il contraccolpo degli attacchi del &a%placeholder%%"
+    fire_aspect:
+      name: "Aspetto di fuoco"
+      description: "Dà fuoco ai nemici per &a4&r secondi, infliggendo &a%placeholder%&r danni per ogni tick di fuoco"
+    looting:
+      name: "Saccheggio"
+      description: "Aumenta i drop comuni massimi di &a%common%&r e la probabilità di drop rari del &a%rare%%"
+    sweeping:
+      name: "Lama sferzante"
+      description: "Aumenta i danni degli attacchi radenti del &a%placeholder%%"
+    sweeping_edge:
+      name: "Lama sferzante"
+      description: "Aumenta i danni degli attacchi radenti del &a%placeholder%%"
+    efficiency:
+      name: "Efficienza"
+      description: "Aumenta la velocità di scavo del &a%placeholder%%"
+    silk_touch:
+      name: "Tocco di velluto"
+      description: "I blocchi scavati rilasciano sé stessi"
+    unbreaking:
+      name: "Indistruttibilità"
+      description: "Aumenta la durabilità dell'oggetto di &a%placeholder%x"
+    fortune:
+      name: "Fortuna"
+      description: "Dà un bonus del &a%placeholder%%&r a certi drop dei blocchi"
+    power:
+      name: "Potenza"
+      description: "Dà un bonus del &a%placeholder%%&r ai danni delle frecce"
+    punch:
+      name: "Impatto"
+      description: "Aumenta il contraccolpo delle frecce di &a%placeholder%&r blocchi"
+    flame:
+      name: "Fiamma"
+      description: "Le frecce danno fuoco al bersaglio, infliggendo &a5&r danni da fuoco"
+    infinity:
+      name: "Infinità"
+      description: "Le frecce normali non vengono consumate quando scocchi"
+    luck_of_the_sea:
+      name: "Fortuna del mare"
+      description: "Aumenta la probabilità di pescare tesori del &a%placeholder%%"
+    lure:
+      name: "Esca"
+      description: "Riduce il tempo di attesa nella pesca di &a%placeholder%&r secondi"
+    loyalty:
+      name: "Lealtà"
+      description: "Il tridente ritorna dopo essere stato lanciato"
+    impaling:
+      name: "Impalamento"
+      description: "Infligge &a%placeholder%&r danni aggiuntivi ai mob marini"
+    riptide:
+      name: "Risacca"
+      description: "Il tridente spinge il giocatore se lanciato in acqua o sotto la pioggia"
+    channeling:
+      name: "Canalizzazione"
+      description: "Evoca un fulmine dove atterra il tridente durante i temporali"
+    multishot:
+      name: "Tiro multiplo"
+      description: "Scocca 3 frecce invece di 1"
+    quick_charge:
+      name: "Carica rapida"
+      description: "Riduce il tempo di caricamento della balestra di &a%placeholder%&r secondi"
+    piercing:
+      name: "Perforazione"
+      description: "Le frecce trapassano &a%placeholder%&r entità"
+    mending:
+      name: "Ripristino"
+      description: "Ripara l'oggetto raccogliendo sfere di esperienza"
+    vanishing_curse:
+      name: "Maledizione della scomparsa"
+      description: "L'oggetto viene distrutto alla morte"
+    soul_speed:
+      name: "Velocità delle anime"
+      description: "Aumenta la velocità di camminata su sabbia e terra delle anime del &a%placeholder%%"
+    swift_sneak:
+      name: "Passo felpato"
+      description: "Riduce il rallentamento da accovacciato del &a%placeholder%%"
+    density:
+      name: "Densità"
+      description: "Infligge &a%placeholder%&r danni aggiuntivi per ogni blocco di caduta"
+    breach:
+      name: "Breccia"
+      description: "Riduce l'efficacia dell'armatura del bersaglio del &a%placeholder%%"
+    wind_burst:
+      name: "Colpo di vento"
+      description: "Moltiplica il contraccolpo verso l'alto degli attacchi schiaccianti per &a%placeholder%"
+    lunge:
+      name: "Affondo"
+      description: "Ti lancia in avanti di &a%placeholder%&r blocchi al secondo con gli affondi"

@@ -1,26 +1,19 @@
 package com.willfp.ecoenchants.commands
 
-import com.willfp.eco.core.command.impl.PluginCommand
-import com.willfp.ecoenchants.plugin
-import org.bukkit.command.CommandSender
+import wiki.ecohub.core.command.command
+import wiki.ecohub.core.command.reloadSubcommand
+import wiki.ecohub.core.plugin.EcoPlugin
 
-object CommandEcoEnchants : PluginCommand(
-    plugin,
-    "ecoenchants",
-    "ecoenchants.command.ecoenchants",
-    false
+internal fun EcoPlugin.ecoEnchantsCommand(services: CommandServices) = command(
+    name = "ecoenchants",
+    permission = "ecoenchants.command.ecoenchants"
 ) {
-    override fun onExecute(sender: CommandSender, args: List<String>) {
-        sender.sendMessage(
-            plugin.langYml.getMessage("invalid-command")
-        )
-    }
-
-    init {
-        addSubcommand(CommandReload)
-            .addSubcommand(CommandToggleDescriptions)
-            .addSubcommand(CommandGiveRandomBook)
-            .addSubcommand(CommandGiveBook)
-            .addSubcommand(CommandGUI)
-    }
+    reloadSubcommand(
+        "ecoenchants.command.reload",
+        "count" to { services.catalogue.enchants.all().size }
+    )
+    toggleDescriptionsCommand(services)
+    giveRandomBookCommand(services)
+    giveBookCommand(services)
+    guiCommand(services)
 }

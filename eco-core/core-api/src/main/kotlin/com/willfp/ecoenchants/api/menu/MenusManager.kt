@@ -1,0 +1,18 @@
+package com.willfp.ecoenchants.api.menu
+
+import com.willfp.ecoenchants.api.enchant.EnchantInfo
+import org.bukkit.entity.Player
+
+interface MenusManager {
+    /** Opens the GUI `/ecoenchants gui` opens. */
+    fun openEnchantGui(player: Player)
+
+    /**
+     * Opens the GUI `/enchantinfo` opens for [enchant].
+     *
+     * @param player The player to open it for.
+     * @param enchant The enchantment to show.
+     * @param level The level to show; -1 shows the level `enchantinfo.show-max-level` picks.
+     */
+    fun openInfoGui(player: Player, enchant: EnchantInfo, level: Int = -1)
+}

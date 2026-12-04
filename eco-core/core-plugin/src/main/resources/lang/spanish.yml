@@ -1,0 +1,255 @@
+# Spanish text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&a&lEcoEnchants &r&8» &r"
+  no-permission: "&c¡No tienes permiso para hacer esto!"
+  not-player: "&cEste comando solo puede usarlo un jugador"
+  invalid-command: "&c¡Subcomando desconocido!"
+  reloaded: "¡Recargado en %time%ms! Se cargaron %count% encantamientos. &cVuelve a conectarte si añadiste encantamientos o serás expulsado. Puede que tengas que reiniciar el servidor para que algunos cambios surtan efecto."
+  invalid-player: "&c¡Jugador no válido!"
+  requires-player: "&c¡Requiere un jugador!"
+  enabled-descriptions: "&f¡Has &aactivado &flas descripciones de encantamientos!"
+  disabled-descriptions: "&f¡Has &cdesactivado &flas descripciones de encantamientos!"
+  descriptions-disabled: "&cLas descripciones de encantamientos están desactivadas en este servidor."
+  not-found: "&cNo se encontró ningún encantamiento con el nombre: &f%name%."
+  missing-enchant: "&c¡Debes indicar un encantamiento!"
+  gave-random-book: "&f¡Le diste a &a%player%&f un libro aleatorio (&r%enchantment%&f)!"
+  no-enchantments-found: "&c¡No se encontraron encantamientos!"
+  invalid-levels: "&c¡El nivel mínimo no puede ser mayor que el nivel máximo!"
+  invalid-enchantment: "&c¡Encantamiento no válido!"
+  invalid-level: "&c¡Nivel no válido!"
+  invalid-amount: "&c¡Cantidad no válida!"
+  gave-book: "&f¡Le diste a &a%player%&f %amount%x libro (&r%enchantments%&f)!"
+  added-enchant: "&f¡Se añadió &a%enchant%&f al objeto en la mano de &a%player%&f!"
+  removed-enchant: "&f¡Se quitó &a%enchant%&f del objeto en la mano de &a%player%&f!"
+
+
+all: "Todos"
+"yes": "&aSí"
+"no": "&cNo"
+no-conflicts: "Sin conflictos"
+all-conflicts: "Todos los demás encantamientos"
+no-required: "Sin requisitos"
+
+tradeable:
+  "true": "&aSí"
+  "false": "&cNo"
+
+enchantable:
+  "true": "&aSí"
+  "false": "&cNo"
+
+drag-and-drop:
+  "true": "&aSí"
+  "false": "&cNo"
+
+discoverable:
+  "true": "&aSí"
+  "false": "&cNo"
+  chests:
+    "true": "&aSí"
+    "false": "&cNo"
+  fishing:
+    "true": "&aSí"
+    "false": "&cNo"
+  mob-drops:
+    "true": "&aSí"
+    "false": "&cNo"
+  raids:
+    "true": "&aSí"
+    "false": "&cNo"
+
+configs:
+  config:
+    display:
+      book-targets:
+        format: "&7Se aplica a: &e%targets%"
+      book-drag-and-drop-price:
+        format: "&7Coste de arrastrar y soltar: &e%price%"
+    enchantinfo:
+      item:
+        lore:
+          - ""
+          - "&fNivel máximo: &a%max_level%"
+          - "&fRareza: &a%rarity%"
+          - "&fSe aplica a: &a%targets%"
+          - "&fEntra en conflicto con: &a%conflicts%"
+          - "&fRequiere: &a%required%"
+          - ""
+          - "&fComerciable: &a%tradeable%"
+          - "&fDescubrible: &a%discoverable%"
+          - "&fDescubrible (cofres): &a%discoverable_chests%"
+          - "&fDescubrible (pesca): &a%discoverable_fishing%"
+          - "&fDescubrible (botín de criaturas): &a%discoverable_mob_drops%"
+          - "&fDescubrible (asaltos): &a%discoverable_raids%"
+          - "&fEncantable: &a%enchantable%"
+          - "&fArrastrar y soltar: &a%drag_and_drop%"
+    enchant-gui:
+      title: "Encantamientos &7(%page%/%max_page%)"
+      info:
+        name: "&a¿Cómo se usa esto?"
+        lore:
+          - "&fColoca un objeto en la ranura de arriba"
+          - "&fy todos los encantamientos que puedes"
+          - "&fañadirle aparecerán en la zona"
+          - "&fde abajo."
+      page-change:
+        forwards:
+          name:
+            active: "&fPágina siguiente"
+            inactive: "&7Página siguiente"
+        backwards:
+          name:
+            active: "&fPágina anterior"
+            inactive: "&7Página anterior"
+      close-button:
+        name: "&cCerrar"
+      back-button:
+        name: "&fVolver a los grupos"
+    group-gui:
+      title: "Grupos de encantamientos"
+  vanillaenchants:
+    protection:
+      name: "Protección"
+      description: "Reduce el daño recibido un &a%placeholder%%"
+    fire_protection:
+      name: "Protección contra el fuego"
+      description: "Reduce el daño por fuego recibido un &a%damage%%&r y el tiempo en llamas un &a%time%%"
+    feather_falling:
+      name: "Caída de pluma"
+      description: "Reduce el daño por caída un &a%placeholder%%"
+    blast_protection:
+      name: "Protección contra explosiones"
+      description: "Reduce el daño por explosiones recibido un &a%damage%%&r y el empuje de las explosiones un &a%knockback%%"
+    projectile_protection:
+      name: "Protección contra proyectiles"
+      description: "Reduce el daño por proyectiles recibido un &a%placeholder%%"
+    respiration:
+      name: "Respiración"
+      description: "Alarga el tiempo de respiración bajo el agua &a%seconds%&r segundos y da un &a%chance%%&r de probabilidad de ignorar el daño por ahogamiento"
+    aqua_affinity:
+      name: "Afinidad acuática"
+      description: "Elimina la penalización de velocidad de minado bajo el agua"
+    thorns:
+      name: "Espinas"
+      description: "Da un &a%placeholder%%&r de probabilidad de devolver parte del daño recibido al atacante"
+    depth_strider:
+      name: "Agilidad acuática"
+      description: "Reduce la ralentización al moverse bajo el agua un &a%placeholder%%"
+    frost_walker:
+      name: "Paso helado"
+      description: "Convierte en hielo el agua en un radio de &a%placeholder%&r bloques alrededor del jugador"
+    binding_curse:
+      name: "Maldición de ligamiento"
+      description: "Los objetos no se pueden quitar de los espacios de armadura"
+    sharpness:
+      name: "Filo"
+      description: "Inflige &a%placeholder%&r de daño cuerpo a cuerpo adicional"
+    smite:
+      name: "Golpeo"
+      description: "Da &a%placeholder%&r de daño cuerpo a cuerpo adicional contra criaturas no muertas"
+    bane_of_arthropods:
+      name: "Perdición de los artrópodos"
+      description: "Da &a%damage%&r de daño cuerpo a cuerpo adicional contra artrópodos y hasta &a%seconds%&r segundos de Lentitud IV"
+    knockback:
+      name: "Empuje"
+      description: "Aumenta el empuje de los ataques un &a%placeholder%%"
+    fire_aspect:
+      name: "Aspecto ígneo"
+      description: "Prende fuego a los enemigos durante &a4&r segundos e inflige &a%placeholder%&r de daño por cada tick de fuego"
+    looting:
+      name: "Botín"
+      description: "Aumenta el botín común máximo en &a%common%&r y la probabilidad de botín raro un &a%rare%%"
+    sweeping:
+      name: "Barrido"
+      description: "Aumenta el daño de los ataques de barrido un &a%placeholder%%"
+    sweeping_edge:
+      name: "Barrido"
+      description: "Aumenta el daño de los ataques de barrido un &a%placeholder%%"
+    efficiency:
+      name: "Eficiencia"
+      description: "Aumenta la velocidad de minado un &a%placeholder%%"
+    silk_touch:
+      name: "Toque de seda"
+      description: "Los bloques minados se sueltan a sí mismos"
+    unbreaking:
+      name: "Irrompibilidad"
+      description: "Aumenta la durabilidad del objeto &a%placeholder%x"
+    fortune:
+      name: "Fortuna"
+      description: "Da un &a%placeholder%%&r extra a ciertos botines de bloques"
+    power:
+      name: "Poder"
+      description: "Da un &a%placeholder%%&r extra de daño a las flechas"
+    punch:
+      name: "Retroceso"
+      description: "Aumenta el empuje de las flechas en &a%placeholder%&r bloques"
+    flame:
+      name: "Fuego"
+      description: "Las flechas prenden fuego al objetivo e infligen &a5&r de daño por fuego"
+    infinity:
+      name: "Infinidad"
+      description: "Las flechas normales no se gastan al disparar"
+    luck_of_the_sea:
+      name: "Suerte marina"
+      description: "Aumenta la probabilidad de pescar tesoros un &a%placeholder%%"
+    lure:
+      name: "Atracción"
+      description: "Reduce el tiempo de espera al pescar &a%placeholder%&r segundos"
+    loyalty:
+      name: "Lealtad"
+      description: "El tridente vuelve tras lanzarlo"
+    impaling:
+      name: "Empalamiento"
+      description: "Inflige &a%placeholder%&r de daño adicional a las criaturas marinas"
+    riptide:
+      name: "Propulsión acuática"
+      description: "El tridente impulsa al jugador al lanzarlo en el agua o bajo la lluvia"
+    channeling:
+      name: "Conductividad"
+      description: "Invoca un rayo donde cae el tridente durante las tormentas"
+    multishot:
+      name: "Multidisparo"
+      description: "Dispara 3 flechas en vez de 1"
+    quick_charge:
+      name: "Carga rápida"
+      description: "Reduce el tiempo de carga de la ballesta &a%placeholder%&r segundos"
+    piercing:
+      name: "Perforación"
+      description: "Las flechas atraviesan &a%placeholder%&r entidades"
+    mending:
+      name: "Reparación"
+      description: "Repara el objeto al recoger orbes de experiencia"
+    vanishing_curse:
+      name: "Maldición de desaparición"
+      description: "El objeto se destruye al morir"
+    soul_speed:
+      name: "Velocidad del alma"
+      description: "Aumenta la velocidad al caminar sobre arena y tierra de almas un &a%placeholder%%"
+    swift_sneak:
+      name: "Sigilo veloz"
+      description: "Reduce la ralentización al agacharse un &a%placeholder%%"
+    density:
+      name: "Densidad"
+      description: "Inflige &a%placeholder%&r de daño adicional por cada bloque de caída"
+    breach:
+      name: "Fisura"
+      description: "Reduce la eficacia de la armadura del objetivo un &a%placeholder%%"
+    wind_burst:
+      name: "Aeroimpulso"
+      description: "Multiplica el empuje hacia arriba de los ataques aplastantes por &a%placeholder%"
+    lunge:
+      name: "Estocada"
+      description: "Te impulsa hacia delante &a%placeholder%&r bloques por segundo con las estocadas"

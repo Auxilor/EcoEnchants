@@ -1,86 +1,201 @@
 package com.willfp.ecoenchants
 
-import com.willfp.eco.core.anvil.AnvilHandlers
-import com.willfp.eco.core.anvil.AnvilSettings
-import com.willfp.eco.core.bstats.EcoMetricsChart
-import com.willfp.eco.core.command.impl.PluginCommand
-import com.willfp.eco.core.display.DisplayModule
-import com.willfp.eco.core.dragdrop.DragAndDropHandlers
-import com.willfp.eco.core.enchant.CustomEnchantments
-import com.willfp.eco.core.integrations.IntegrationLoader
-import com.willfp.ecoenchants.commands.CommandEcoEnchants
-import com.willfp.ecoenchants.commands.CommandEnchant
-import com.willfp.ecoenchants.commands.CommandEnchantInfo
-import com.willfp.ecoenchants.config.RarityYml
-import com.willfp.ecoenchants.config.TargetsYml
-import com.willfp.ecoenchants.config.TypesYml
-import com.willfp.ecoenchants.config.VanillaEnchantsYml
-import com.willfp.ecoenchants.display.DescriptionEnabledPlaceholder
-import com.willfp.ecoenchants.display.DisplayCache
+import com.willfp.ecoenchants.anvil.integration.AnvilRegistration
+import com.willfp.ecoenchants.anvil.integration.AnvilRequirementListener
+import com.willfp.ecoenchants.anvil.integration.EcoEnchantsAnvilHandler
+import com.willfp.ecoenchants.api.EcoEnchantsApi
+import com.willfp.ecoenchants.commands.CommandServices
+import com.willfp.ecoenchants.commands.ecoEnchantsCommand
+import com.willfp.ecoenchants.commands.enchantCommand
+import com.willfp.ecoenchants.commands.enchantInfoCommand
+import com.willfp.ecoenchants.core.api.DescriptionsApi
+import com.willfp.ecoenchants.core.api.EcoEnchantsServices
+import com.willfp.ecoenchants.core.api.EnchantsApi
+import com.willfp.ecoenchants.core.api.MenusApi
+import com.willfp.ecoenchants.core.api.RaritiesApi
+import com.willfp.ecoenchants.core.api.TargetsApi
+import com.willfp.ecoenchants.core.api.TypesApi
+import com.willfp.ecoenchants.core.config.DragAndDropSettings
+import com.willfp.ecoenchants.core.config.EnchantsSettings
+import com.willfp.ecoenchants.core.config.RarityYml
+import com.willfp.ecoenchants.core.config.TargetsYml
+import com.willfp.ecoenchants.core.config.TypesYml
+import com.willfp.ecoenchants.core.config.VanillaEnchantsYml
+import com.willfp.ecoenchants.core.error.LoadReport
+import com.willfp.ecoenchants.core.persistence.ItemDataKeys
+import com.willfp.ecoenchants.core.persistence.PlayerDataKeys
+import com.willfp.ecoenchants.core.placeholders.PlaceholderRegistrar
+import com.willfp.ecoenchants.display.BookItemDisplay
+import com.willfp.ecoenchants.display.DescriptionToggle
+import com.willfp.ecoenchants.display.DisplaySettings
 import com.willfp.ecoenchants.display.EnchantDisplay
+import com.willfp.ecoenchants.display.EnchantFormatter
+import com.willfp.ecoenchants.display.EnchantLoreBuilder
 import com.willfp.ecoenchants.display.EnchantSorter
-import com.willfp.ecoenchants.dragdrop.EcoEnchantBookDragAndDropHandler
-import com.willfp.ecoenchants.enchant.EcoEnchantLevel
-import com.willfp.ecoenchants.enchant.EcoEnchants
-import com.willfp.ecoenchants.enchant.EnchantGUI
-import com.willfp.ecoenchants.enchant.LoreConversion
-import com.willfp.ecoenchants.enchant.VanillaEnchantmentOverridesYml
-import com.willfp.ecoenchants.integrations.EnchantRegistrations
-import com.willfp.ecoenchants.integrations.plugins.CMIIntegration
-import com.willfp.ecoenchants.integrations.plugins.EssentialsIntegration
-import com.willfp.ecoenchants.libreforge.ConditionHasEnchantType
-import com.willfp.ecoenchants.libreforge.EffectApplyRandomEnchant
-import com.willfp.ecoenchants.libreforge.EffectRemoveThisEnchant
-import com.willfp.ecoenchants.mechanics.AnvilRequirementSupport
-import com.willfp.ecoenchants.mechanics.EcoEnchantsAnvilHandler
-import com.willfp.ecoenchants.mechanics.EnchantingTableSupport
-import com.willfp.ecoenchants.mechanics.ExtraItemSupport
-import com.willfp.ecoenchants.mechanics.GrindstoneSupport
-import com.willfp.ecoenchants.mechanics.LootSupport
-import com.willfp.ecoenchants.mechanics.VillagerSupport
-import com.willfp.ecoenchants.rarity.EnchantmentRarities
-import com.willfp.ecoenchants.target.EnchantHolderProvider
-import com.willfp.ecoenchants.target.EnchantmentTargets
-import com.willfp.ecoenchants.type.EnchantmentTypes
-import com.willfp.libreforge.NamedValue
-import com.willfp.libreforge.conditions.Conditions
-import com.willfp.libreforge.effects.Effects
-import com.willfp.libreforge.loader.LibreforgePlugin
-import com.willfp.libreforge.loader.configs.ConfigCategory
-import com.willfp.libreforge.registerHolderProvider
-import com.willfp.libreforge.registerHolderPlaceholderProvider
+import com.willfp.ecoenchants.dragdrop.integration.EnchantBookDragAndDropHandler
+import com.willfp.ecoenchants.enchants.integration.CatalogueReloader
+import com.willfp.ecoenchants.enchants.integration.DependencyPrompts
+import com.willfp.ecoenchants.enchants.integration.EnchantCategory
+import com.willfp.ecoenchants.enchants.integration.EnchantDefinitionReader
+import com.willfp.ecoenchants.enchants.integration.EnchantLoader
+import com.willfp.ecoenchants.enchants.integration.EnchantPermissions
+import com.willfp.ecoenchants.enchants.integration.EnchantPlaceholders
+import com.willfp.ecoenchants.enchants.integration.EnchantReloadHooks
+import com.willfp.ecoenchants.enchants.integration.HardcodedEnchantMigration
+import com.willfp.ecoenchants.enchants.integration.LoreConversionListener
+import com.willfp.ecoenchants.enchants.integration.external.CMIIntegration
+import com.willfp.ecoenchants.enchants.integration.external.EssentialsIntegration
+import com.willfp.ecoenchants.enchants.integration.external.ExternalRegistrations
+import com.willfp.ecoenchants.enchants.integration.holders.EnchantFinder
+import com.willfp.ecoenchants.enchants.integration.holders.EnchantHolderProvider
+import com.willfp.ecoenchants.enchants.integration.vanilla.VanillaEnchantReader
+import com.willfp.ecoenchants.enchants.integration.vanilla.VanillaOverrides
+import com.willfp.ecoenchants.enchants.service.ApplicabilityService
+import com.willfp.ecoenchants.enchants.service.EcoEnchantLevel
+import com.willfp.ecoenchants.enchants.service.EcoEnchantLike
+import com.willfp.ecoenchants.enchants.service.EnchantCatalogue
+import com.willfp.ecoenchants.enchants.service.EnchantDelegates
+import com.willfp.ecoenchants.enchants.service.EnchantService
+import com.willfp.ecoenchants.enchants.service.GuiEnchantmentService
+import com.willfp.ecoenchants.enchants.ui.EnchantInfoSlots
+import com.willfp.ecoenchants.enchants.ui.EnchantListRender
+import com.willfp.ecoenchants.enchants.ui.EnchantMenus
+import com.willfp.ecoenchants.grindstone.integration.GrindstoneListener
+import com.willfp.ecoenchants.libreforge.LibreforgeRegistrations
+import com.willfp.ecoenchants.loot.integration.LootListener
+import com.willfp.ecoenchants.loot.service.LootEnchanter
+import com.willfp.ecoenchants.rarities.integration.RarityReader
+import com.willfp.ecoenchants.rarities.service.RarityService
+import com.willfp.ecoenchants.table.integration.EnchantingTableListener
+import com.willfp.ecoenchants.table.service.ExtraItemService
+import com.willfp.ecoenchants.table.service.TableEnchantRoller
+import com.willfp.ecoenchants.targets.integration.TargetReader
+import com.willfp.ecoenchants.targets.service.TargetService
+import com.willfp.ecoenchants.types.integration.TypeReader
+import com.willfp.ecoenchants.types.service.TypeService
+import com.willfp.ecoenchants.villagers.integration.VillagerListener
+import com.willfp.ecoenchants.villagers.service.TradeEnchanter
+import net.kyori.adventure.text.Component
+import org.bukkit.NamespacedKey
 import org.bukkit.event.Listener
+import org.bukkit.inventory.ItemStack
+import org.bukkit.plugin.ServicePriority
+import wiki.ecohub.config.category.NativeConfigCategory
+import wiki.ecohub.core.command.EcoCommand
+import wiki.ecohub.core.plugin.EcoPlugin
+import wiki.ecohub.core.stdlib.NamedValue
+import wiki.ecohub.game.item.enchant.CustomEnchantments
+import wiki.ecohub.modules.menus.drag.DragAndDropHandlers
+import wiki.ecohub.provider.ExternalProviderLoader
+import wiki.ecohub.provider.metrics.EcoMetricsChart
+import wiki.ecohub.rules.holder.registerHolderPlaceholderProvider
+import wiki.ecohub.rules.holder.registerHolderProvider
+import wiki.ecohub.ui.display.DisplayModule
 
-internal lateinit var plugin: EcoEnchantsPlugin
-    private set
+class EcoEnchantsPlugin : EcoPlugin() {
+    private val report = LoadReport().apply { quiet = true }
+    private val placeholderRegistrar = PlaceholderRegistrar(this)
+    private val itemDataKeys = ItemDataKeys(this)
 
-class EcoEnchantsPlugin : LibreforgePlugin() {
-    val targetsYml = TargetsYml(this)
-    val rarityYml = RarityYml(this)
-    val typesYml = TypesYml(this)
-    val vanillaEnchantsYml = VanillaEnchantsYml(this)
-    var isLoaded = false
-        private set
+    private val targetsYml = TargetsYml(this)
+    private val rarityYml = RarityYml(this)
+    private val typesYml = TypesYml(this)
+    private val vanillaEnchantsYml = VanillaEnchantsYml(this)
 
-    init {
-        plugin = this
+    private val settings = EnchantsSettings(this)
+    private val displaySettings = DisplaySettings(this)
+    private val dragAndDrop = DragAndDropSettings()
 
-        CustomEnchantments.setVanillaOverrides(VanillaEnchantmentOverridesYml)
+    private val types = TypeService()
+    private val rarities = RarityService()
+    private val targets = TargetService { langYml.getFormattedString("all") }
+    private val typeReader = TypeReader(typesYml)
+    private val rarityReader = RarityReader(rarityYml)
+    private val targetReader = TargetReader(targetsYml, logger)
+
+    private val formatter = EnchantFormatter(displaySettings)
+    private val definitions = EnchantDefinitionReader(types, rarities, targets, logger)
+    private val prompts = DependencyPrompts(logger)
+    private val externals = ExternalRegistrations()
+
+    private val enchants = EnchantService(VanillaEnchantReader(vanillaEnchantsYml, definitions)::read)
+    private val applicability = ApplicabilityService(enchants, settings)
+    private val catalogue = EnchantCatalogue(enchants, types, rarities, targets)
+
+    private val delegates = object : EnchantDelegates {
+        override fun name(enchant: EcoEnchantLike, level: Int): String = formatter.name(enchant, level)
+
+        override fun nameComponent(enchant: EcoEnchantLike, level: Int): Component =
+            formatter.nameComponent(enchant, level)
+
+        override fun canEnchantItem(enchant: EcoEnchantLike, item: ItemStack): Boolean =
+            applicability.canEnchantItem(enchant, item)
+
+        override fun levelKey(id: String, level: Int): NamespacedKey = createNamespacedKey("${id}_$level")
+    }
+
+    private val libreforge = LibreforgeRegistrations(this, types, enchants, applicability)
+
+    private val enchantCategory = EnchantCategory(
+        EnchantLoader(definitions, delegates, prompts, report),
+        enchants,
+        EnchantReloadHooks(
+            HardcodedEnchantMigration(this),
+            prompts,
+            externals,
+            CatalogueReloader(
+                rarityReader,
+                targetReader,
+                typeReader,
+                catalogue,
+                report,
+                libreforge::registerTypeTriggers
+            ),
+            formatter::plainName
+        ),
+        report
+    )
+    private val guiEnchantments = GuiEnchantmentService(enchants, settings, vanillaEnchantsYml, formatter::plainName)
+    private val sorter = EnchantSorter(displaySettings, types, rarities, enchants::wrap, formatter::plainName)
+    private val extraItems = ExtraItemService()
+    private val descriptions = DescriptionToggle(PlayerDataKeys())
+    private val permissions = EnchantPermissions()
+
+    private val anvil = AnvilRegistration(EcoEnchantsAnvilHandler(enchants, applicability), settings)
+    private val dragAndDropHandler = EnchantBookDragAndDropHandler(enchants, applicability, dragAndDrop)
+    private val holderProvider = EnchantHolderProvider(this, EnchantFinder())
+    private val menus = EnchantMenus(
+        this,
+        catalogue,
+        settings,
+        EnchantListRender(configYml, guiEnchantments, enchants, applicability, sorter),
+        EnchantInfoSlots(this, formatter, enchants, settings, dragAndDrop, vanillaEnchantsYml),
+        formatter::name
+    )
+    private val commandServices =
+        CommandServices(catalogue, guiEnchantments, menus, formatter, descriptions, displaySettings)
+    private val api = EcoEnchantsServices(
+        EnchantsApi(enchants, applicability),
+        RaritiesApi(rarities),
+        TypesApi(types),
+        TargetsApi(targets),
+        MenusApi(menus, enchants),
+        DescriptionsApi(descriptions)
+    )
+
+    override fun handleLoad() {
+        CustomEnchantments.setVanillaOverrides(VanillaOverrides(vanillaEnchantsYml))
         CustomEnchantments.unfreezeRegistry()
     }
 
-    override fun loadConfigCategories(): List<ConfigCategory> {
-        return listOf(
-            EcoEnchants
-        )
-    }
+    override fun loadConfigCategories(): List<NativeConfigCategory> = listOf(enchantCategory)
 
     override fun handleEnable() {
-        Effects.register(EffectApplyRandomEnchant)
-        Effects.register(EffectRemoveThisEnchant)
-        Conditions.register(ConditionHasEnchantType)
+        server.servicesManager.register(EcoEnchantsApi::class.java, api, this, ServicePriority.Normal)
 
-        registerHolderProvider(EnchantHolderProvider)
+        libreforge.register()
+
+        registerHolderProvider(holderProvider)
 
         registerHolderPlaceholderProvider<EcoEnchantLevel> { it, _ ->
             listOf(
@@ -88,89 +203,84 @@ class EcoEnchantsPlugin : LibreforgePlugin() {
             )
         }
 
-        DescriptionEnabledPlaceholder.register()
+        anvil.register()
 
-        registerAnvilHandler()
-
-        DragAndDropHandlers.register(EcoEnchantBookDragAndDropHandler)
+        DragAndDropHandlers.register(dragAndDropHandler)
     }
 
     override fun handleAfterLoad() {
-        isLoaded = true
+        report.quiet = false
 
         CustomEnchantments.unfreezeRegistry()
     }
 
     override fun handleReload() {
-        DisplayCache.reload()
-        EnchantSorter.reload()
-        ExtraItemSupport.reload()
-        EnchantGUI.reload()
+        formatter.reload()
+        sorter.reload()
+        extraItems.replaceItems(targetReader.readExtraEnchantableItems())
+        guiEnchantments.reload()
+        menus.reload()
 
-        registerAnvilHandler()
+        anvil.register()
+        permissions.registerAll(enchants.all())
+        placeholderRegistrar.registerAll(
+            listOf(EnchantPlaceholders(enchants, { formatter.name(it, 0) }, descriptions::seesDescriptions))
+        )
+
+        if (!report.quiet) {
+            logger.info(report.summary())
+        }
+        report.reset()
     }
 
     override fun handleDisable() {
         DragAndDropHandlers.unregisterAll("ecoenchants")
     }
 
-    private fun registerAnvilHandler() {
-        AnvilHandlers.register(
-            EcoEnchantsAnvilHandler(),
-            AnvilSettings(
-                costExponent = configYml.getDouble("anvil.cost-exponent"),
-                enchantLimit = configYml.getInt("anvil.enchant-limit"),
-                useReworkPenalty = configYml.getBool("anvil.use-rework-penalty"),
-                maxRepairCost = configYml.getInt("anvil.max-repair-cost"),
-                clampRepairCost = configYml.getBool("anvil.clamp-repair-cost"),
-                colorNameAllowed = { it.hasPermission("ecoenchants.anvil.color") }
-            )
-        )
-    }
+    override fun loadListeners(): List<Listener> = listOf(
+        VillagerListener(this, settings, TradeEnchanter(settings, enchants, applicability), targets),
+        EnchantingTableListener(this, settings, TableEnchantRoller(enchants, applicability, settings), extraItems),
+        LootListener(this, settings, LootEnchanter(settings, enchants, applicability, targets)),
+        LoreConversionListener(settings, enchants),
+        GrindstoneListener(this, enchants),
+        AnvilRequirementListener(this, enchants)
+    )
 
-    override fun loadListeners(): List<Listener> {
-        return listOf(
-            VillagerSupport,
-            EnchantingTableSupport,
-            LootSupport,
-            LoreConversion,
-            GrindstoneSupport,
-            AnvilRequirementSupport
-        )
-    }
+    override fun getExternalProviderLoaders(): List<ExternalProviderLoader> = listOf(
+        ExternalProviderLoader("Essentials") { EssentialsIntegration(externals, enchants) },
+        ExternalProviderLoader("CMI") { CMIIntegration(externals) }
+    )
 
-    override fun loadIntegrationLoaders(): List<IntegrationLoader> {
-        return listOf(
-            IntegrationLoader("Essentials") { EnchantRegistrations.register(EssentialsIntegration) },
-            IntegrationLoader("CMI") { EnchantRegistrations.register(CMIIntegration) }
-        )
-    }
-
-    override fun loadPluginCommands(): List<PluginCommand> {
-        return listOf(
-            CommandEcoEnchants,
-            CommandEnchantInfo,
-            CommandEnchant
-        )
-    }
+    override fun loadPluginCommands(): List<EcoCommand> = listOf(
+        ecoEnchantsCommand(commandServices),
+        enchantInfoCommand(commandServices),
+        enchantCommand(commandServices)
+    )
 
     override fun loadDisplayModules(): List<DisplayModule> {
-        if (!this.configYml.getBool("display.enabled")) {
+        if (!displaySettings.enabled) {
             return emptyList()
         }
 
         return listOf(
-            EnchantDisplay
+            EnchantDisplay(
+                this,
+                displaySettings,
+                EnchantLoreBuilder(displaySettings, formatter, sorter, enchants, descriptions, dragAndDrop),
+                BookItemDisplay(displaySettings, itemDataKeys, sorter, enchants::wrap),
+                targets,
+                itemDataKeys
+            )
         )
     }
 
     override fun getCustomCharts() = listOf(
-        EcoMetricsChart.SingleLine("total_enchants") { EcoEnchants.values().size },
-        EcoMetricsChart.SingleLine("total_rarities") { EnchantmentRarities.values().size },
-        EcoMetricsChart.SingleLine("total_targets") { EnchantmentTargets.values().size },
-        EcoMetricsChart.SingleLine("total_types") { EnchantmentTypes.values().size },
+        EcoMetricsChart.SingleLine("total_enchants") { enchants.all().size },
+        EcoMetricsChart.SingleLine("total_rarities") { rarities.all().size },
+        EcoMetricsChart.SingleLine("total_targets") { targets.all().size },
+        EcoMetricsChart.SingleLine("total_types") { types.all().size },
         EcoMetricsChart.SimplePie("display_enabled") {
-            if (configYml.getBool("display.enabled")) "enabled" else "disabled"
+            if (displaySettings.enabled) "enabled" else "disabled"
         }
     )
 }

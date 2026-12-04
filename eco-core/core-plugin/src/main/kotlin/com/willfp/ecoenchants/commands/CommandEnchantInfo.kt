@@ -1,81 +1,68 @@
 package com.willfp.ecoenchants.commands
 
-import com.willfp.eco.core.command.impl.PluginCommand
-import com.willfp.ecoenchants.display.getFormattedName
-import com.willfp.ecoenchants.enchant.EnchantGUI
-import com.willfp.ecoenchants.enchant.GuiEnchantments
-import com.willfp.ecoenchants.plugin
-import org.bukkit.ChatColor
-import org.bukkit.command.CommandSender
+import com.willfp.ecoenchants.enchants.service.EcoEnchantLike
 import org.bukkit.entity.Player
 import org.bukkit.util.StringUtil
+import wiki.ecohub.core.command.CommandContext
+import wiki.ecohub.core.command.playerCommand
+import wiki.ecohub.core.plugin.EcoPlugin
 
-object CommandEnchantInfo : PluginCommand(
-    plugin,
-    "enchantinfo",
-    "ecoenchants.command.enchantinfo",
-    true
-) {
-    override fun onExecute(sender: CommandSender, args: List<String>) {
-        sender as Player
-
-        if (args.isEmpty()) {
-            sender.sendMessage(this.plugin.langYml.getMessage("missing-enchant"))
-            return
+internal fun EcoPlugin.enchantInfoCommand(services: CommandServices) =
+    playerCommand(name = "enchantinfo", permission = "ecoenchants.command.enchantinfo") {
+        executes {
+            openEnchantInfo(services)
         }
 
-        val level = if (args.size > 1) args.last().toIntOrNull() else null
-        val nameArgs = if (level != null) args.dropLast(1) else args
-        val searchName = nameArgs.joinToString(" ")
-
-        val enchantment = GuiEnchantments.getByName(searchName)
-
-        if (enchantment == null || (enchantment.isHiddenFromGui && !sender.hasPermission("ecoenchants.seehidden"))) {
-            val message = plugin.langYml.getMessage("not-found").replace("%name%", searchName)
-            sender.sendMessage(message)
-            return
+        completes {
+            enchantInfoCompletions(services)
         }
-
-        EnchantGUI.openInfoGUI(sender, enchantment, level ?: -1)
     }
 
-    override fun tabComplete(sender: CommandSender, args: List<String>): List<String> {
-        val completions = mutableListOf<String>()
+private fun CommandContext<Player>.openEnchantInfo(services: CommandServices) {
+    if (args.isEmpty()) {
+        fail("missing-enchant")
+    }
 
-        val canSeeHidden = sender.hasPermission("ecoenchants.seehidden")
-        @Suppress("DEPRECATION")
-        val names = GuiEnchantments.values().filter { !it.isHiddenFromGui || canSeeHidden }.mapNotNull { ChatColor.stripColor(it.getFormattedName(0)) }
+    val level = if (args.size > 1) args.last().toIntOrNull() else null
+    val searchName = (if (level != null) args.dropLast(1) else args).joinToString(" ")
+    val enchantment = services.guiEnchantments.getByName(searchName)?.takeIf { sender.canSee(it) }
 
-        if (args.isEmpty()) {
-            // Currently, this case is not ever reached
-            return names
-        }
+    if (enchantment == null) {
+        reply("not-found", "name" to searchName)
+    } else {
+        services.menus.openInfoGUI(sender, enchantment, level ?: -1)
+    }
+}
 
-        // If all args except the last form a complete enchant name, suggest level numbers
-        if (args.size > 1) {
-            val namePrefix = args.dropLast(1).joinToString(" ")
-            val matched = GuiEnchantments.getByName(namePrefix)
-            if (matched != null && (!matched.isHiddenFromGui || canSeeHidden)) {
-                val levels = (1..matched.maximumLevel).map { it.toString() }
-                StringUtil.copyPartialMatches(args.last(), levels, completions)
-                return completions
-            }
-        }
+private fun CommandContext<Player>.enchantInfoCompletions(services: CommandServices): List<String> {
+    val matched = if (args.size > 1) {
+        services.guiEnchantments.getByName(args.dropLast(1).joinToString(" "))?.takeIf { sender.canSee(it) }
+    } else {
+        null
+    }
 
-        StringUtil.copyPartialMatches(args.joinToString(" "), names, completions)
+    return if (matched != null) {
+        val levels = (1..matched.maximumLevel).map { it.toString() }
+        StringUtil.copyPartialMatches(args.last(), levels, mutableListOf())
+    } else {
+        nameCompletions(services, sender, args)
+    }
+}
 
-        if (args.size > 1) {
-            val prefix = args.dropLast(1).joinToString(" ") + " "
-            val trimmed = completions.mapNotNull { completion ->
-                if (completion.startsWith(prefix, ignoreCase = true)) {
-                    completion.substring(prefix.length)
-                } else null
-            }
-            completions.clear()
-            completions.addAll(trimmed)
-        }
+private fun Player.canSee(enchant: EcoEnchantLike): Boolean =
+    !enchant.isHiddenFromGui || hasPermission("ecoenchants.seehidden")
 
-        completions.sort()
-        return completions
+private fun nameCompletions(services: CommandServices, sender: Player, args: List<String>): List<String> {
+    val names = services.guiEnchantments.values()
+        .filter { sender.canSee(it) }
+        .mapNotNull { services.formatter.plainName(it) }
+
+    val completions = StringUtil.copyPartialMatches(args.joinToString(" "), names, mutableListOf())
+    val prefix = args.dropLast(1).joinToString(" ") + " "
+
+    return if (args.size > 1) {
+        completions.filter { it.startsWith(prefix, ignoreCase = true) }.map { it.substring(prefix.length) }
+    } else {
+        completions
     }
 }

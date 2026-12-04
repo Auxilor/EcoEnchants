@@ -1,0 +1,255 @@
+# German text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&a&lEcoEnchants &r&8» &r"
+  no-permission: "&cDazu hast du keine Berechtigung!"
+  not-player: "&cDieser Befehl kann nur von einem Spieler ausgeführt werden"
+  invalid-command: "&cUnbekannter Unterbefehl!"
+  reloaded: "In %time%ms neu geladen! %count% Verzauberungen geladen. &cMelde dich neu an, wenn du Verzauberungen hinzugefügt hast, sonst wirst du gekickt. Für manche Änderungen musst du den Server eventuell neu starten."
+  invalid-player: "&cUngültiger Spieler!"
+  requires-player: "&cErfordert einen Spieler!"
+  enabled-descriptions: "&fVerzauberungsbeschreibungen erfolgreich &aaktiviert&f!"
+  disabled-descriptions: "&fVerzauberungsbeschreibungen erfolgreich &cdeaktiviert&f!"
+  descriptions-disabled: "&cVerzauberungsbeschreibungen sind auf diesem Server deaktiviert."
+  not-found: "&cKeine Verzauberung mit dem Namen &f%name%&c gefunden."
+  missing-enchant: "&cDu musst eine Verzauberung angeben!"
+  gave-random-book: "&f&a%player%&f hat ein zufälliges Buch erhalten (&r%enchantment%&f)!"
+  no-enchantments-found: "&cKeine Verzauberungen gefunden!"
+  invalid-levels: "&cDas minimale Level darf nicht höher als das maximale Level sein!"
+  invalid-enchantment: "&cUngültige Verzauberung!"
+  invalid-level: "&cUngültiges Level!"
+  invalid-amount: "&cUngültige Menge!"
+  gave-book: "&f&a%player%&f hat %amount%x Buch erhalten (&r%enchantments%&f)!"
+  added-enchant: "&f&a%enchant%&f zum gehaltenen Item von &a%player%&f hinzugefügt!"
+  removed-enchant: "&f&a%enchant%&f vom gehaltenen Item von &a%player%&f entfernt!"
+
+
+all: "Alle"
+"yes": "&aJa"
+"no": "&cNein"
+no-conflicts: "Keine Konflikte"
+all-conflicts: "Alle anderen Verzauberungen"
+no-required: "Keine Voraussetzungen"
+
+tradeable:
+  "true": "&aJa"
+  "false": "&cNein"
+
+enchantable:
+  "true": "&aJa"
+  "false": "&cNein"
+
+drag-and-drop:
+  "true": "&aJa"
+  "false": "&cNein"
+
+discoverable:
+  "true": "&aJa"
+  "false": "&cNein"
+  chests:
+    "true": "&aJa"
+    "false": "&cNein"
+  fishing:
+    "true": "&aJa"
+    "false": "&cNein"
+  mob-drops:
+    "true": "&aJa"
+    "false": "&cNein"
+  raids:
+    "true": "&aJa"
+    "false": "&cNein"
+
+configs:
+  config:
+    display:
+      book-targets:
+        format: "&7Anwendbar auf: &e%targets%"
+      book-drag-and-drop-price:
+        format: "&7Drag-and-Drop-Kosten: &e%price%"
+    enchantinfo:
+      item:
+        lore:
+          - ""
+          - "&fMaximales Level: &a%max_level%"
+          - "&fSeltenheit: &a%rarity%"
+          - "&fAnwendbar auf: &a%targets%"
+          - "&fKonflikte mit: &a%conflicts%"
+          - "&fBenötigt: &a%required%"
+          - ""
+          - "&fHandelbar: &a%tradeable%"
+          - "&fAuffindbar: &a%discoverable%"
+          - "&fAuffindbar (Truhen): &a%discoverable_chests%"
+          - "&fAuffindbar (Angeln): &a%discoverable_fishing%"
+          - "&fAuffindbar (Mob-Drops): &a%discoverable_mob_drops%"
+          - "&fAuffindbar (Überfälle): &a%discoverable_raids%"
+          - "&fVerzauberbar: &a%enchantable%"
+          - "&fDrag and Drop: &a%drag_and_drop%"
+    enchant-gui:
+      title: "Verzauberungen &7(%page%/%max_page%)"
+      info:
+        name: "&aWie benutze ich das?"
+        lore:
+          - "&fLege ein Item in den Slot oben,"
+          - "&fund alle Verzauberungen, die du"
+          - "&fdiesem Item hinzufügen kannst, werden"
+          - "&fim Bereich darunter angezeigt!"
+      page-change:
+        forwards:
+          name:
+            active: "&fNächste Seite"
+            inactive: "&7Nächste Seite"
+        backwards:
+          name:
+            active: "&fVorherige Seite"
+            inactive: "&7Vorherige Seite"
+      close-button:
+        name: "&cSchließen"
+      back-button:
+        name: "&fZurück zu den Gruppen"
+    group-gui:
+      title: "Verzauberungsgruppen"
+  vanillaenchants:
+    protection:
+      name: "Schutz"
+      description: "Verringert erlittenen Schaden um &a%placeholder%%"
+    fire_protection:
+      name: "Feuerschutz"
+      description: "Verringert erlittenen Feuerschaden um &a%damage%%&r und die Brenndauer um &a%time%%"
+    feather_falling:
+      name: "Federfall"
+      description: "Verringert Fallschaden um &a%placeholder%%"
+    blast_protection:
+      name: "Explosionsschutz"
+      description: "Verringert erlittenen Explosionsschaden um &a%damage%%&r und den Explosionsrückstoß um &a%knockback%%"
+    projectile_protection:
+      name: "Schussschutz"
+      description: "Verringert erlittenen Projektilschaden um &a%placeholder%%"
+    respiration:
+      name: "Atmung"
+      description: "Verlängert die Atemzeit unter Wasser um &a%seconds%&r Sekunden und gibt eine Chance von &a%chance%%&r, Ertrinkungsschaden zu ignorieren"
+    aqua_affinity:
+      name: "Wasseraffinität"
+      description: "Entfernt die Abbau-Verlangsamung unter Wasser"
+    thorns:
+      name: "Dornen"
+      description: "Gibt eine Chance von &a%placeholder%%&r, einen Teil des erlittenen Schadens auf den Angreifer zurückzuwerfen"
+    depth_strider:
+      name: "Wasserläufer"
+      description: "Verringert die Verlangsamung unter Wasser um &a%placeholder%%"
+    frost_walker:
+      name: "Eisläufer"
+      description: "Verwandelt Wasser im Umkreis von &a%placeholder%&r Blöcken um den Spieler in Eis"
+    binding_curse:
+      name: "Fluch der Bindung"
+      description: "Items können nicht aus den Rüstungsslots entfernt werden"
+    sharpness:
+      name: "Schärfe"
+      description: "Verursacht &a%placeholder%&r zusätzlichen Nahkampfschaden"
+    smite:
+      name: "Bann"
+      description: "Gibt &a%placeholder%&r zusätzlichen Nahkampfschaden gegen untote Mobs"
+    bane_of_arthropods:
+      name: "Nemesis der Gliederfüßer"
+      description: "Gibt &a%damage%&r zusätzlichen Nahkampfschaden gegen Gliederfüßer und bis zu &a%seconds%&r Sekunden Langsamkeit IV"
+    knockback:
+      name: "Rückstoß"
+      description: "Erhöht den Angriffsrückstoß um &a%placeholder%%"
+    fire_aspect:
+      name: "Verbrennung"
+      description: "Setzt Gegner für &a4&r Sekunden in Brand und verursacht &a%placeholder%&r Schaden pro Feuer-Tick"
+    looting:
+      name: "Plünderung"
+      description: "Erhöht die maximalen normalen Drops um &a%common%&r und die Chance auf seltene Drops um &a%rare%%"
+    sweeping:
+      name: "Schwungkraft"
+      description: "Erhöht den Schaden von Schwungangriffen um &a%placeholder%%"
+    sweeping_edge:
+      name: "Schwungkraft"
+      description: "Erhöht den Schaden von Schwungangriffen um &a%placeholder%%"
+    efficiency:
+      name: "Effizienz"
+      description: "Erhöht die Abbaugeschwindigkeit um &a%placeholder%%"
+    silk_touch:
+      name: "Behutsamkeit"
+      description: "Abgebaute Blöcke droppen sich selbst"
+    unbreaking:
+      name: "Haltbarkeit"
+      description: "Erhöht die Haltbarkeit des Items um &a%placeholder%x"
+    fortune:
+      name: "Glück"
+      description: "Gibt einen Bonus von &a%placeholder%%&r auf bestimmte Block-Drops"
+    power:
+      name: "Stärke"
+      description: "Gibt einen Bonus von &a%placeholder%%&r auf Pfeilschaden"
+    punch:
+      name: "Schlag"
+      description: "Erhöht den Pfeilrückstoß um &a%placeholder%&r Blöcke"
+    flame:
+      name: "Flamme"
+      description: "Pfeile setzen das Ziel in Brand und verursachen &a5&r Feuerschaden"
+    infinity:
+      name: "Unendlichkeit"
+      description: "Normale Pfeile werden beim Schießen nicht verbraucht"
+    luck_of_the_sea:
+      name: "Glück des Meeres"
+      description: "Erhöht die Chance auf Schätze um &a%placeholder%%"
+    lure:
+      name: "Köder"
+      description: "Verringert die Wartezeit beim Angeln um &a%placeholder%&r Sekunden"
+    loyalty:
+      name: "Treue"
+      description: "Der Dreizack kehrt nach dem Werfen zurück"
+    impaling:
+      name: "Harpune"
+      description: "Verursacht &a%placeholder%&r zusätzlichen Schaden gegen Meeresmobs"
+    riptide:
+      name: "Sog"
+      description: "Der Dreizack schleudert den Spieler, wenn er im Wasser oder bei Regen geworfen wird"
+    channeling:
+      name: "Entladung"
+      description: "Lässt bei Gewitter einen Blitz einschlagen, wo der Dreizack landet"
+    multishot:
+      name: "Mehrfachschuss"
+      description: "Schießt 3 Pfeile statt 1"
+    quick_charge:
+      name: "Schnellladen"
+      description: "Verringert die Ladezeit der Armbrust um &a%placeholder%&r Sekunden"
+    piercing:
+      name: "Durchschuss"
+      description: "Pfeile durchdringen &a%placeholder%&r Entitäten"
+    mending:
+      name: "Reparatur"
+      description: "Repariert das Item beim Aufsammeln von Erfahrungskugeln"
+    vanishing_curse:
+      name: "Fluch des Verschwindens"
+      description: "Das Item wird beim Tod zerstört"
+    soul_speed:
+      name: "Seelenläufer"
+      description: "Erhöht die Laufgeschwindigkeit auf Seelensand und Seelenerde um &a%placeholder%%"
+    swift_sneak:
+      name: "Huschen"
+      description: "Verringert die Verlangsamung beim Schleichen um &a%placeholder%%"
+    density:
+      name: "Dichte"
+      description: "Verursacht &a%placeholder%&r zusätzlichen Schaden pro gefallenem Block"
+    breach:
+      name: "Durchbruch"
+      description: "Verringert die Wirksamkeit der Rüstung des Ziels um &a%placeholder%%"
+    wind_burst:
+      name: "Windstoß"
+      description: "Vervielfacht den Rückstoß nach oben bei Schmetterangriffen um &a%placeholder%"
+    lunge:
+      name: "Ausfallschritt"
+      description: "Stößt dich bei Stoßangriffen &a%placeholder%&r Blöcke pro Sekunde nach vorne"

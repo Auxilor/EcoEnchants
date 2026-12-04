@@ -1,0 +1,36 @@
+package com.willfp.ecoenchants.api
+
+import com.willfp.ecoenchants.api.description.DescriptionsManager
+import com.willfp.ecoenchants.api.enchant.EnchantsManager
+import com.willfp.ecoenchants.api.menu.MenusManager
+import com.willfp.ecoenchants.api.rarity.RaritiesManager
+import com.willfp.ecoenchants.api.target.TargetsManager
+import com.willfp.ecoenchants.api.type.TypesManager
+import org.bukkit.Bukkit
+
+interface EcoEnchantsApi {
+    /** Every enchantment in `enchants/`, the vanilla enchantments around them, and what they apply to. */
+    val enchants: EnchantsManager
+
+    /** The rarities in `rarity.yml`. */
+    val rarities: RaritiesManager
+
+    /** The types in `types.yml`. */
+    val types: TypesManager
+
+    /** The targets in `targets.yml`. */
+    val targets: TargetsManager
+
+    /** The enchantment GUI and info GUI. */
+    val menus: MenusManager
+
+    /** Each player's `/ecoenchants toggledescriptions` choice. */
+    val descriptions: DescriptionsManager
+
+    companion object {
+        @JvmStatic
+        fun get(): EcoEnchantsApi =
+            Bukkit.getServicesManager().load(EcoEnchantsApi::class.java)
+                ?: error("EcoEnchantsApi is not registered - is EcoEnchants enabled?")
+    }
+}

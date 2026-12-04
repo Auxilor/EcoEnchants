@@ -1,0 +1,55 @@
+package com.willfp.ecoenchants.display
+
+import com.willfp.ecoenchants.enchants.service.EcoEnchantLike
+import com.willfp.ecoenchants.rarities.service.RarityService
+import com.willfp.ecoenchants.types.service.TypeService
+import org.bukkit.enchantments.Enchantment
+import wiki.ecohub.rules.holder.get
+
+/** Sorts enchantments for display in the order the `display.sort` options set. */
+class EnchantSorter(
+    private val settings: DisplaySettings,
+    private val types: TypeService,
+    private val rarities: RarityService,
+    private val wrap: (Enchantment) -> EcoEnchantLike,
+    private val plainName: (EcoEnchantLike) -> String?
+) {
+    private val alphabetic = EnchantmentSorter { enchantments, _ -> enchantments.sortedBy { plainName(wrap(it)) } }
+
+    @Volatile
+    private var sorters = emptyList<EnchantmentSorter>()
+
+    fun reload() {
+        sorters = buildList {
+            if (settings.sortByRarity) {
+                add(groupedSorter(settings.rarityOrder.mapNotNull { rarities.get(it) }) { wrap(it).enchantmentRarity })
+            }
+
+            if (settings.sortByType) {
+                add(groupedSorter(settings.typeOrder.mapNotNull { types.get(it) }) { wrap(it).type })
+            }
+
+            if (settings.sortByLength) {
+                add(EnchantmentSorter { enchantments, _ -> enchantments.sortedBy { plainName(wrap(it))?.length ?: 0 } })
+            }
+        }
+    }
+
+    fun sortForDisplay(enchantments: Collection<Enchantment>): List<Enchantment> {
+        val sorters = sorters
+        return sorters.firstOrAlphabetic().sort(enchantments, sorters.drop(1))
+    }
+
+    private fun <G> groupedSorter(order: List<G>, groupOf: (Enchantment) -> G) =
+        EnchantmentSorter { enchantments, children ->
+            val sorted = children.firstOrAlphabetic().sort(enchantments, children.drop(1))
+            order.flatMap { group -> sorted.filter { groupOf(it) == group } }
+        }
+
+    private fun List<EnchantmentSorter>.firstOrAlphabetic(): EnchantmentSorter = firstOrNull() ?: alphabetic
+}
+
+/** One step of the display sort, which hands the rest of the order to its children. */
+fun interface EnchantmentSorter {
+    fun sort(enchantments: Collection<Enchantment>, children: List<EnchantmentSorter>): List<Enchantment>
+}

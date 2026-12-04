@@ -1,0 +1,255 @@
+# Turkish text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&a&lEcoEnchants &r&8» &r"
+  no-permission: "&cBunu yapmak için iznin yok!"
+  not-player: "&cBu komut yalnızca bir oyuncu tarafından kullanılabilir"
+  invalid-command: "&cBilinmeyen alt komut!"
+  reloaded: "%time%ms içinde yeniden yüklendi! %count% büyü yüklendi. &cBüyü eklediysen yeniden bağlan, yoksa sunucudan atılırsın. Bazı değişikliklerin geçerli olması için sunucuyu yeniden başlatman gerekebilir."
+  invalid-player: "&cGeçersiz oyuncu!"
+  requires-player: "&cBir oyuncu gerekli!"
+  enabled-descriptions: "&fBüyü açıklamalarını başarıyla &aetkinleştirdin&f!"
+  disabled-descriptions: "&fBüyü açıklamalarını başarıyla &cdevre dışı bıraktın&f!"
+  descriptions-disabled: "&cBüyü açıklamaları bu sunucuda devre dışı."
+  not-found: "&cŞu adla eşleşen büyü bulunamadı: &f%name%."
+  missing-enchant: "&cBir büyü belirtmelisin!"
+  gave-random-book: "&f&a%player%&f oyuncusuna rastgele bir kitap verildi (&r%enchantment%&f)!"
+  no-enchantments-found: "&cHiç büyü bulunamadı!"
+  invalid-levels: "&cMinimum seviye maksimum seviyeden yüksek olamaz!"
+  invalid-enchantment: "&cGeçersiz büyü!"
+  invalid-level: "&cGeçersiz seviye!"
+  invalid-amount: "&cGeçersiz miktar!"
+  gave-book: "&f&a%player%&f oyuncusuna %amount%x kitap verildi (&r%enchantments%&f)!"
+  added-enchant: "&f&a%player%&f oyuncusunun elindeki eşyaya &a%enchant%&f eklendi!"
+  removed-enchant: "&f&a%player%&f oyuncusunun elindeki eşyadan &a%enchant%&f kaldırıldı!"
+
+
+all: "Tümü"
+"yes": "&aEvet"
+"no": "&cHayır"
+no-conflicts: "Çakışma Yok"
+all-conflicts: "Diğer Tüm Büyüler"
+no-required: "Gereksinim Yok"
+
+tradeable:
+  "true": "&aEvet"
+  "false": "&cHayır"
+
+enchantable:
+  "true": "&aEvet"
+  "false": "&cHayır"
+
+drag-and-drop:
+  "true": "&aEvet"
+  "false": "&cHayır"
+
+discoverable:
+  "true": "&aEvet"
+  "false": "&cHayır"
+  chests:
+    "true": "&aEvet"
+    "false": "&cHayır"
+  fishing:
+    "true": "&aEvet"
+    "false": "&cHayır"
+  mob-drops:
+    "true": "&aEvet"
+    "false": "&cHayır"
+  raids:
+    "true": "&aEvet"
+    "false": "&cHayır"
+
+configs:
+  config:
+    display:
+      book-targets:
+        format: "&7Uygulanabilir: &e%targets%"
+      book-drag-and-drop-price:
+        format: "&7Sürükle bırak ücreti: &e%price%"
+    enchantinfo:
+      item:
+        lore:
+          - ""
+          - "&fMaks. Seviye: &a%max_level%"
+          - "&fNadirlik: &a%rarity%"
+          - "&fUygulanabilir: &a%targets%"
+          - "&fÇakıştığı büyüler: &a%conflicts%"
+          - "&fGereksinim: &a%required%"
+          - ""
+          - "&fTakas Edilebilir: &a%tradeable%"
+          - "&fBulunabilir: &a%discoverable%"
+          - "&fBulunabilir (Sandıklar): &a%discoverable_chests%"
+          - "&fBulunabilir (Balıkçılık): &a%discoverable_fishing%"
+          - "&fBulunabilir (Mob Ganimetleri): &a%discoverable_mob_drops%"
+          - "&fBulunabilir (Baskınlar): &a%discoverable_raids%"
+          - "&fBüyülenebilir: &a%enchantable%"
+          - "&fSürükle Bırak: &a%drag_and_drop%"
+    enchant-gui:
+      title: "Büyüler &7(%page%/%max_page%)"
+      info:
+        name: "&aBu nasıl kullanılır?"
+        lore:
+          - "&fÜstteki yuvaya bir eşya koy,"
+          - "&fbu eşyaya ekleyebileceğin tüm"
+          - "&fbüyüler aşağıdaki alanda"
+          - "&fgörünecek!"
+      page-change:
+        forwards:
+          name:
+            active: "&fSonraki Sayfa"
+            inactive: "&7Sonraki Sayfa"
+        backwards:
+          name:
+            active: "&fÖnceki Sayfa"
+            inactive: "&7Önceki Sayfa"
+      close-button:
+        name: "&cKapat"
+      back-button:
+        name: "&fGruplara Dön"
+    group-gui:
+      title: "Büyü Grupları"
+  vanillaenchants:
+    protection:
+      name: "Koruma"
+      description: "Alınan hasarı &a%placeholder%%&r azaltır"
+    fire_protection:
+      name: "Ateş Koruması"
+      description: "Alınan ateş hasarını &a%damage%%&r, yanma süresini &a%time%%&r azaltır"
+    feather_falling:
+      name: "Tüy Düşüşü"
+      description: "Düşme hasarını &a%placeholder%%&r azaltır"
+    blast_protection:
+      name: "Patlama Koruması"
+      description: "Alınan patlama hasarını &a%damage%%&r, patlama geri tepmesini &a%knockback%%&r azaltır"
+    projectile_protection:
+      name: "Uzun Menzil Koruması"
+      description: "Alınan mermi hasarını &a%placeholder%%&r azaltır"
+    respiration:
+      name: "Solungaç"
+      description: "Su altında nefes süresini &a%seconds%&r saniye uzatır ve boğulma hasarını yok sayma şansı &a%chance%%&r verir"
+    aqua_affinity:
+      name: "Su Adaptasyonu"
+      description: "Su altında kazma hızı cezasını kaldırır"
+    thorns:
+      name: "Dikenli"
+      description: "Alınan hasarın bir kısmını saldırgana yansıtma şansı &a%placeholder%%&r verir"
+    depth_strider:
+      name: "Derin Koşucu"
+      description: "Su altında hareket yavaşlamasını &a%placeholder%%&r azaltır"
+    frost_walker:
+      name: "Dondurucu Yürüyüş"
+      description: "Oyuncunun &a%placeholder%&r blok yarıçapındaki suyu buza çevirir"
+    binding_curse:
+      name: "Bağlanma Laneti"
+      description: "Eşyalar zırh yuvalarından çıkarılamaz"
+    sharpness:
+      name: "Keskinlik"
+      description: "&a%placeholder%&r ek yakın dövüş hasarı verir"
+    smite:
+      name: "Çarpma"
+      description: "Ölümsüz moblara karşı &a%placeholder%&r ek yakın dövüş hasarı verir"
+    bane_of_arthropods:
+      name: "Eklembacaklıların Kıyameti"
+      description: "Eklem bacaklılara karşı &a%damage%&r ek yakın dövüş hasarı ve &a%seconds%&r saniyeye kadar Yavaşlık IV verir"
+    knockback:
+      name: "Savurma"
+      description: "Saldırı geri tepmesini &a%placeholder%%&r artırır"
+    fire_aspect:
+      name: "Alevden Çehre"
+      description: "Rakipleri &a4&r saniye tutuşturur, her ateş tikinde &a%placeholder%&r hasar verir"
+    looting:
+      name: "Ganimet"
+      description: "Maksimum yaygın ganimeti &a%common%&r, nadir ganimet şansını &a%rare%%&r artırır"
+    sweeping:
+      name: "Süpürücü Kenar"
+      description: "Süpürme saldırısı hasarını &a%placeholder%%&r artırır"
+    sweeping_edge:
+      name: "Süpürücü Kenar"
+      description: "Süpürme saldırısı hasarını &a%placeholder%%&r artırır"
+    efficiency:
+      name: "Verimlilik"
+      description: "Kazma hızını &a%placeholder%%&r artırır"
+    silk_touch:
+      name: "İpeksi Dokunuş"
+      description: "Kazılan bloklar olduğu gibi düşer"
+    unbreaking:
+      name: "Kırılmazlık"
+      description: "Eşyanın dayanıklılığını &a%placeholder%x&r artırır"
+    fortune:
+      name: "Servet"
+      description: "Bazı blok ganimetlerine &a%placeholder%%&r bonus verir"
+    power:
+      name: "Güç"
+      description: "Ok hasarına &a%placeholder%%&r bonus verir"
+    punch:
+      name: "İtme"
+      description: "Ok geri tepmesini &a%placeholder%&r blok artırır"
+    flame:
+      name: "Alev"
+      description: "Oklar hedefi tutuşturur ve &a5&r ateş hasarı verir"
+    infinity:
+      name: "Sonsuzluk"
+      description: "Normal oklar atışta harcanmaz"
+    luck_of_the_sea:
+      name: "Deniz Şansı"
+      description: "Hazine yakalama şansını &a%placeholder%%&r artırır"
+    lure:
+      name: "Yemleme"
+      description: "Balık bekleme süresini &a%placeholder%&r saniye azaltır"
+    loyalty:
+      name: "Sadakat"
+      description: "Üç dişli mızrak fırlatıldıktan sonra geri döner"
+    impaling:
+      name: "Saplama"
+      description: "Deniz moblarına &a%placeholder%&r ek hasar verir"
+    riptide:
+      name: "Girdap"
+      description: "Suda veya yağmurda fırlatıldığında üç dişli mızrak oyuncuyu ileri atar"
+    channeling:
+      name: "Yıldırım Yönlendirmesi"
+      description: "Fırtınada üç dişli mızrağın düştüğü yere yıldırım düşürür"
+    multishot:
+      name: "Çoklu Atış"
+      description: "1 yerine 3 ok atar"
+    quick_charge:
+      name: "Hızlı Çekiş"
+      description: "Arbalet doldurma süresini &a%placeholder%&r saniye azaltır"
+    piercing:
+      name: "Delme"
+      description: "Oklar &a%placeholder%&r varlığı delip geçer"
+    mending:
+      name: "Onarım"
+      description: "Deneyim küreleri toplarken eşyayı onarır"
+    vanishing_curse:
+      name: "Kaybolma Laneti"
+      description: "Eşya ölünce yok olur"
+    soul_speed:
+      name: "Ruh Hızı"
+      description: "Ruh kumu ve ruh toprağı üzerinde yürüme hızını &a%placeholder%%&r artırır"
+    swift_sneak:
+      name: "Çevik Gizlilik"
+      description: "Eğilirken hareket yavaşlamasını &a%placeholder%%&r azaltır"
+    density:
+      name: "Yoğunluk"
+      description: "Düşülen her blok başına &a%placeholder%&r ek hasar verir"
+    breach:
+      name: "Aşma"
+      description: "Hedefin zırh etkinliğini &a%placeholder%%&r azaltır"
+    wind_burst:
+      name: "Rüzgâr Patlaması"
+      description: "Ezme saldırılarında yukarı geri tepmeyi &a%placeholder%&r katına çıkarır"
+    lunge:
+      name: "Atılma"
+      description: "Dürtme saldırılarında seni saniyede &a%placeholder%&r blok ileri fırlatır"

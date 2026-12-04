@@ -1,20 +1,24 @@
 package com.willfp.ecoenchants.libreforge
 
-import com.willfp.eco.core.config.interfaces.Config
-import com.willfp.eco.util.NumberUtils
-import com.willfp.ecoenchants.enchant.removeEnchantsReplacedBy
-import com.willfp.ecoenchants.enchant.wrap
-import com.willfp.libreforge.ArgType
-import com.willfp.libreforge.NoCompileData
-import com.willfp.libreforge.arguments
-import com.willfp.libreforge.effects.Effect
-import com.willfp.libreforge.triggers.TriggerData
-import com.willfp.libreforge.triggers.TriggerParameter
+import com.willfp.ecoenchants.enchants.service.ApplicabilityService
+import com.willfp.ecoenchants.enchants.service.EnchantService
+import com.willfp.ecoenchants.enchants.service.removeEnchantsReplacedBy
 import org.bukkit.Material
 import org.bukkit.Registry
 import org.bukkit.inventory.meta.EnchantmentStorageMeta
+import wiki.ecohub.config.ArgType
+import wiki.ecohub.config.Config
+import wiki.ecohub.config.arguments
+import wiki.ecohub.core.registry.NoCompileData
+import wiki.ecohub.math.NumberUtils
+import wiki.ecohub.rules.effect.Effect
+import wiki.ecohub.rules.trigger.TriggerData
+import wiki.ecohub.rules.trigger.TriggerParameter
 
-object EffectApplyRandomEnchant : Effect<NoCompileData>("apply_random_enchant") {
+class EffectApplyRandomEnchant(
+    private val enchantService: EnchantService,
+    private val applicability: ApplicabilityService
+) : Effect<NoCompileData>("apply_random_enchant") {
     override val description = "Applies a random enchantment to the triggering item, " +
         "optionally restricted by type, rarity, or enchant list."
 
@@ -68,14 +72,17 @@ object EffectApplyRandomEnchant : Effect<NoCompileData>("apply_random_enchant") 
 
         val allowUnsafe = config.getBool("allow_unsafe")
 
-        val enchant = Registry.ENCHANTMENT.map { it.wrap() }
+        val enchant = Registry.ENCHANTMENT.asSequence()
+            .map { enchantService.wrap(it) }
             .filter { types.isEmpty() || it.type.id.lowercase() in types }
             .filter { rarities.isEmpty() || it.enchantmentRarity.id.lowercase() in rarities }
             .filter { enchants.isEmpty() || it.enchantment.key.key in enchants }
-            .filter { allowUnsafe || it.canEnchantItem(item) }
-            .randomOrNull() ?: return false
+            .filter { allowUnsafe || applicability.canEnchantItem(it, item) }
+            .toList()
+            .randomOrNull()
+            ?: return false
 
-        val level = NumberUtils.randInt(1, maxOf(1, enchant.maximumLevel))
+        val level = NumberUtils.randInt(min = 1, max = maxOf(a = 1, b = enchant.maximumLevel))
 
         val meta = item.itemMeta ?: return false
 
