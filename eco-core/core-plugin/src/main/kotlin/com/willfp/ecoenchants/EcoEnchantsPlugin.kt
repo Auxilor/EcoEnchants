@@ -3,10 +3,18 @@ package com.willfp.ecoenchants
 import com.willfp.ecoenchants.anvil.integration.AnvilRegistration
 import com.willfp.ecoenchants.anvil.integration.AnvilRequirementListener
 import com.willfp.ecoenchants.anvil.integration.EcoEnchantsAnvilHandler
+import com.willfp.ecoenchants.api.EcoEnchantsApi
 import com.willfp.ecoenchants.commands.CommandServices
 import com.willfp.ecoenchants.commands.ecoEnchantsCommand
 import com.willfp.ecoenchants.commands.enchantCommand
 import com.willfp.ecoenchants.commands.enchantInfoCommand
+import com.willfp.ecoenchants.core.api.DescriptionsApi
+import com.willfp.ecoenchants.core.api.EcoEnchantsServices
+import com.willfp.ecoenchants.core.api.EnchantsApi
+import com.willfp.ecoenchants.core.api.MenusApi
+import com.willfp.ecoenchants.core.api.RaritiesApi
+import com.willfp.ecoenchants.core.api.TargetsApi
+import com.willfp.ecoenchants.core.api.TypesApi
 import com.willfp.ecoenchants.core.config.DragAndDropSettings
 import com.willfp.ecoenchants.core.config.EnchantsSettings
 import com.willfp.ecoenchants.core.config.RarityYml
@@ -71,6 +79,7 @@ import net.kyori.adventure.text.Component
 import org.bukkit.NamespacedKey
 import org.bukkit.event.Listener
 import org.bukkit.inventory.ItemStack
+import org.bukkit.plugin.ServicePriority
 import wiki.ecohub.config.category.NativeConfigCategory
 import wiki.ecohub.core.command.EcoCommand
 import wiki.ecohub.core.plugin.EcoPlugin
@@ -165,6 +174,14 @@ class EcoEnchantsPlugin : EcoPlugin() {
     )
     private val commandServices =
         CommandServices(catalogue, guiEnchantments, menus, formatter, descriptions, displaySettings)
+    private val api = EcoEnchantsServices(
+        EnchantsApi(enchants, applicability),
+        RaritiesApi(rarities),
+        TypesApi(types),
+        TargetsApi(targets),
+        MenusApi(menus, enchants),
+        DescriptionsApi(descriptions)
+    )
 
     override fun handleLoad() {
         CustomEnchantments.setVanillaOverrides(VanillaOverrides(vanillaEnchantsYml))
@@ -174,6 +191,8 @@ class EcoEnchantsPlugin : EcoPlugin() {
     override fun loadConfigCategories(): List<NativeConfigCategory> = listOf(enchantCategory)
 
     override fun handleEnable() {
+        server.servicesManager.register(EcoEnchantsApi::class.java, api, this, ServicePriority.Normal)
+
         libreforge.register()
 
         registerHolderProvider(holderProvider)

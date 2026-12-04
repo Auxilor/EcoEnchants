@@ -1,17 +1,27 @@
 package com.willfp.ecoenchants.rarities.service
 
+import com.willfp.ecoenchants.api.rarity.EnchantRarity
 import com.willfp.ecoenchants.rarities.model.RarityChances
 import org.bukkit.inventory.ItemStack
 import wiki.ecohub.core.registry.Registrable
 import java.util.Objects
 
 class EnchantmentRarity(
-    val id: String,
-    val displayName: String,
+    override val id: String,
+    override val displayName: String,
     val chances: RarityChances,
-    val minimumLevel: Int,
+    override val minimumLevel: Int,
     val bookItem: ItemStack?
-) : Registrable {
+) : Registrable, EnchantRarity {
+    override val tableChance: Double
+        get() = chances.table
+
+    override val villagerChance: Double
+        get() = chances.villager
+
+    override val lootChance: Double
+        get() = chances.loot
+
     override fun getID(): String = id
 
     override fun equals(other: Any?): Boolean {

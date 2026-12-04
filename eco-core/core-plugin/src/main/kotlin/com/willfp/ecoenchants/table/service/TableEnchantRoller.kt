@@ -1,13 +1,15 @@
 package com.willfp.ecoenchants.table.service
 
+import com.willfp.ecoenchants.api.event.EnchantingTableChanceGenerateEvent
 import com.willfp.ecoenchants.core.config.EnchantsSettings
+import com.willfp.ecoenchants.core.event.BukkitEventDispatcher
+import com.willfp.ecoenchants.core.event.EventDispatcher
 import com.willfp.ecoenchants.enchants.model.levelFromRoll
 import com.willfp.ecoenchants.enchants.model.reduceChance
 import com.willfp.ecoenchants.enchants.service.ApplicabilityService
 import com.willfp.ecoenchants.enchants.service.EcoEnchant
 import com.willfp.ecoenchants.enchants.service.EnchantService
 import com.willfp.ecoenchants.enchants.service.removeReplacedBy
-import org.bukkit.Bukkit
 import org.bukkit.Material
 import org.bukkit.enchantments.Enchantment
 import org.bukkit.entity.Player
@@ -21,7 +23,8 @@ private const val BASE_CHANCE_MULTIPLIER = 0.01
 class TableEnchantRoller(
     private val enchants: EnchantService,
     private val applicability: ApplicabilityService,
-    private val settings: EnchantsSettings
+    private val settings: EnchantsSettings,
+    private val dispatcher: EventDispatcher = BukkitEventDispatcher
 ) {
     /** Adds rolled enchantments to [toAdd], for an enchant costing [cost] levels. */
     fun roll(player: Player, item: ItemStack, cost: Int, toAdd: MutableMap<Enchantment, Int>) {
@@ -46,7 +49,7 @@ class TableEnchantRoller(
 
     private fun passesChance(player: Player, item: ItemStack, enchantment: EcoEnchant, baseChance: Double): Boolean {
         val chanceEvent = EnchantingTableChanceGenerateEvent(player, item, enchantment.enchantment, baseChance)
-        Bukkit.getPluginManager().callEvent(chanceEvent)
+        dispatcher.dispatch(chanceEvent)
 
         return NumberUtils.randFloat(min = 0.0, max = 1.0) <= chanceEvent.chance
     }

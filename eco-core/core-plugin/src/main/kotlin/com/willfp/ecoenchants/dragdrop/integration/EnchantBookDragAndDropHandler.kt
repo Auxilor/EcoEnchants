@@ -1,6 +1,9 @@
 package com.willfp.ecoenchants.dragdrop.integration
 
+import com.willfp.ecoenchants.api.event.EnchantBookApplyEvent
 import com.willfp.ecoenchants.core.config.DragAndDropSettings
+import com.willfp.ecoenchants.core.event.BukkitEventDispatcher
+import com.willfp.ecoenchants.core.event.EventDispatcher
 import com.willfp.ecoenchants.dragdrop.model.mergeDragAndDropLevel
 import com.willfp.ecoenchants.enchants.service.ApplicabilityService
 import com.willfp.ecoenchants.enchants.service.EnchantService
@@ -17,7 +20,8 @@ import wiki.ecohub.modules.menus.drag.DragAndDropResult
 class EnchantBookDragAndDropHandler(
     private val enchants: EnchantService,
     private val applicability: ApplicabilityService,
-    private val settings: DragAndDropSettings
+    private val settings: DragAndDropSettings,
+    private val dispatcher: EventDispatcher = BukkitEventDispatcher
 ) : DragAndDropHandler {
     override val id = "ecoenchants:book"
 
@@ -25,12 +29,15 @@ class EnchantBookDragAndDropHandler(
         eligibleEnchants(cursor, current).isNotEmpty()
 
     override fun apply(player: Player, cursor: ItemStack, current: ItemStack): DragAndDropResult {
-        val prices = eligibleEnchants(cursor, current).map { (enchant, level) ->
+        val eligible = eligibleEnchants(cursor, current)
+        val prices = eligible.map { (enchant, level) ->
             val wrapped = enchants.wrap(enchant)
             PricedEnchant(enchant, level, settings.price(wrapped), settings.priceMultiplier(wrapped, level))
         }
 
-        val canApply = prices.isNotEmpty() && prices.all { it.price.canAfford(player, it.multiplier) }
+        val canApply = prices.isNotEmpty() &&
+            prices.all { it.price.canAfford(player, it.multiplier) } &&
+            dispatcher.dispatch(EnchantBookApplyEvent(player, item = current, book = cursor, enchantments = eligible))
 
         if (canApply) {
             applyAll(player, prices, current)

@@ -1,19 +1,25 @@
 package com.willfp.ecoenchants.types.service
 
+import com.willfp.ecoenchants.api.type.EnchantType
 import com.willfp.ecoenchants.types.model.TypeRolls
 import org.bukkit.inventory.ItemStack
 import wiki.ecohub.core.registry.Registrable
 import java.util.Objects
 
 class EnchantmentType(
-    val id: String,
-    val format: String,
-    /** The most enchantments of this type one item can hold. */
-    val limit: Int,
+    override val id: String,
+    override val format: String,
+    override val limit: Int,
     val rolls: TypeRolls,
-    val noGrindstone: Boolean,
+    override val noGrindstone: Boolean,
     val bookItem: ItemStack?
-) : Registrable {
+) : Registrable, EnchantType {
+    override val highLevelBias: Double
+        get() = rolls.highLevelBias
+
+    override val maxLootLevel: Int
+        get() = rolls.maxLootLevel
+
     override fun getID(): String = id
 
     override fun equals(other: Any?): Boolean {
