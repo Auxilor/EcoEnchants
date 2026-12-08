@@ -115,7 +115,6 @@ display:
 
 # Options for the /enchantinfo GUI
 enchantinfo:
-  rows: 3 # How many rows for the GUI
   mask: # The background material
     items:
       - black_stained_glass_pane
@@ -151,7 +150,6 @@ enchantinfo:
 
 # Options for the enchant GUI.
 enchant-gui:
-  rows: 6 # How many rows to have in the GUI
   title: "Enchant GUI &7(%page%/%max_page%)" # The title of the GUI
   show-vanilla: true # If vanilla enchantments are shown in the GUI and in /enchantinfo
 
@@ -257,7 +255,6 @@ enchant-gui:
 
 # Options for the group selection GUI (only used when enchant-gui.grouped is true)
 group-gui:
-  rows: 3
   title: "Enchantment Groups"
 
   mask:
