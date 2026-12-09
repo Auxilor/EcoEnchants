@@ -21,7 +21,7 @@ import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.data.cache.EcoCache
 import wiki.ecohub.game.item.builder.EnchantedBookBuilder
 import wiki.ecohub.game.item.fast
-import wiki.ecohub.modules.menus.slot
+import wiki.ecohub.modules.menus.helper.slot
 import wiki.ecohub.modules.menus.slot.Slot
 import wiki.ecohub.rules.holder.get
 import wiki.ecohub.ui.text.formatEco

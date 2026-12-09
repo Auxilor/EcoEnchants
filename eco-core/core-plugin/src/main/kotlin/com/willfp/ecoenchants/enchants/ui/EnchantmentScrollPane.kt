@@ -4,10 +4,10 @@ import com.willfp.ecoenchants.enchants.service.EcoEnchantLike
 import org.bukkit.entity.Player
 import wiki.ecohub.config.Config
 import wiki.ecohub.modules.menus.component.PagedAreaComponent
-import wiki.ecohub.modules.menus.getConfigItem
-import wiki.ecohub.modules.menus.menu
+import wiki.ecohub.modules.menus.helper.getConfigItem
+import wiki.ecohub.modules.menus.helper.menu
 import wiki.ecohub.modules.menus.menu.Menu
-import wiki.ecohub.modules.menus.slot
+import wiki.ecohub.modules.menus.helper.slot
 import wiki.ecohub.modules.menus.slot.Slot
 import wiki.ecohub.modules.menus.slot.getSlotArea
 

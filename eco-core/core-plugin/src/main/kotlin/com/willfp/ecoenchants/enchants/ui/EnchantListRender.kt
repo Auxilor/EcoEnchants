@@ -11,7 +11,7 @@ import org.bukkit.inventory.ItemStack
 import wiki.ecohub.config.Config
 import wiki.ecohub.game.item.fast
 import wiki.ecohub.game.item.isEcoEmpty
-import wiki.ecohub.modules.menus.menu
+import wiki.ecohub.modules.menus.helper.menu
 import wiki.ecohub.modules.menus.menu.Menu
 import wiki.ecohub.modules.menus.page.Page
 import kotlin.math.ceil

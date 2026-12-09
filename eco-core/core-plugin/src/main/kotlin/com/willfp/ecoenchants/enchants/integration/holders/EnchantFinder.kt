@@ -4,7 +4,7 @@ import com.willfp.ecoenchants.enchants.service.EcoEnchantLevel
 import com.willfp.ecoenchants.enchants.service.ecoEnchant
 import org.bukkit.inventory.ItemStack
 import wiki.ecohub.game.item.fast
-import wiki.ecohub.modules.menus.slot
+import wiki.ecohub.modules.menus.helper.slot
 import wiki.ecohub.rules.holder.slot.ItemHolderFinder
 import wiki.ecohub.rules.holder.slot.SlotType
 
