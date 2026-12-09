@@ -1,11 +1,14 @@
 package com.willfp.ecoenchants.libreforge
 
 import com.willfp.ecoenchants.enchants.service.ApplicabilityService
+import com.willfp.ecoenchants.enchants.service.EcoEnchantLike
 import com.willfp.ecoenchants.enchants.service.EnchantService
 import com.willfp.ecoenchants.enchants.service.removeEnchantsReplacedBy
 import org.bukkit.Material
 import org.bukkit.Registry
+import org.bukkit.inventory.ItemStack
 import org.bukkit.inventory.meta.EnchantmentStorageMeta
+import org.bukkit.inventory.meta.ItemMeta
 import wiki.ecohub.config.ArgType
 import wiki.ecohub.config.Config
 import wiki.ecohub.config.arguments
@@ -63,16 +66,25 @@ class EffectApplyRandomEnchant(
     }
 
     override fun onTrigger(config: Config, data: TriggerData, compileData: NoCompileData): Boolean {
-        val player = data.player ?: return false
-        val item = data.item ?: return false
+        val item = data.item?.takeIf { data.player != null }
+        val enchant = item?.let { randomEnchant(config, it) }
+        val meta = enchant?.let { item.itemMeta }
 
+        if (enchant != null && meta != null) {
+            applyEnchant(item, meta, enchant)
+        }
+
+        return enchant != null && meta != null
+    }
+
+    private fun randomEnchant(config: Config, item: ItemStack): EcoEnchantLike? {
         val types = config.getStrings("types").map { it.lowercase() }.toSet()
         val rarities = config.getStrings("rarities").map { it.lowercase() }.toSet()
         val enchants = config.getStrings("enchants").map { it.lowercase() }.toSet()
 
         val allowUnsafe = config.getBool("allow_unsafe")
 
-        val enchant = Registry.ENCHANTMENT.asSequence()
+        return Registry.ENCHANTMENT.asSequence()
             .map { enchantService.wrap(it) }
             .filter { types.isEmpty() || it.type.id.lowercase() in types }
             .filter { rarities.isEmpty() || it.enchantmentRarity.id.lowercase() in rarities }
@@ -80,11 +92,10 @@ class EffectApplyRandomEnchant(
             .filter { allowUnsafe || applicability.canEnchantItem(it, item) }
             .toList()
             .randomOrNull()
-            ?: return false
+    }
 
+    private fun applyEnchant(item: ItemStack, meta: ItemMeta, enchant: EcoEnchantLike) {
         val level = NumberUtils.randInt(min = 1, max = maxOf(a = 1, b = enchant.maximumLevel))
-
-        val meta = item.itemMeta ?: return false
 
         val isNew = if (item.type == Material.ENCHANTED_BOOK && meta is EnchantmentStorageMeta) {
             !meta.hasStoredEnchant(enchant.enchantment).also {
@@ -101,7 +112,5 @@ class EffectApplyRandomEnchant(
         }
 
         item.itemMeta = meta
-
-        return true
     }
 }

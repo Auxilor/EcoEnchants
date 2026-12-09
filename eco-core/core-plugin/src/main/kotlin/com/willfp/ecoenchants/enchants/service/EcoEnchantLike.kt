@@ -16,8 +16,45 @@ import wiki.ecohub.ui.placeholder.PlaceholderInjectable
 import wiki.ecohub.ui.placeholder.placeholderContext
 import wiki.ecohub.ui.placeholder.type.StaticPlaceholder
 
+/** Where an enchantment can be obtained, and the flags derived from it. */
+interface EnchantObtainable {
+    /**
+     * Where the enchantment can be obtained.
+     */
+    val obtaining: EnchantObtaining
+
+    /**
+     * If the enchantment is hidden from the enchant GUI.
+     */
+    val isHiddenFromGui: Boolean
+        get() = obtaining.hiddenFromGui
+
+    /**
+     * If the enchantment is enchantable.
+     */
+    val isObtainableThroughEnchanting: Boolean
+        get() = obtaining.enchantable
+
+    /**
+     * If the enchantment is tradeable.
+     */
+    val isObtainableThroughTrading: Boolean
+        get() = obtaining.tradeable
+
+    /**
+     * If the enchantment is discoverable via a given [type].
+     */
+    fun isObtainableThrough(type: DiscoveryType): Boolean = obtaining.isDiscoverableThrough(type)
+
+    /**
+     * If the enchantment is discoverable via any method.
+     */
+    val isObtainableThroughDiscovery: Boolean
+        get() = obtaining.isDiscoverable
+}
+
 /** An enchantment EcoEnchants shows and hands out: one of its own, or a vanilla one listed in vanillaenchants.yml. */
-interface EcoEnchantLike {
+interface EcoEnchantLike : EnchantObtainable {
     /**
      * The config.
      */
@@ -59,40 +96,6 @@ interface EcoEnchantLike {
     val targets: Set<EnchantmentTarget>
 
     /**
-     * Where the enchantment can be obtained.
-     */
-    val obtaining: EnchantObtaining
-
-    /**
-     * If the enchantment is hidden from the enchant GUI.
-     */
-    val isHiddenFromGui: Boolean
-        get() = obtaining.hiddenFromGui
-
-    /**
-     * If the enchantment is enchantable.
-     */
-    val isObtainableThroughEnchanting: Boolean
-        get() = obtaining.enchantable
-
-    /**
-     * If the enchantment is tradeable.
-     */
-    val isObtainableThroughTrading: Boolean
-        get() = obtaining.tradeable
-
-    /**
-     * If the enchantment is discoverable via a given [type].
-     */
-    fun isObtainableThrough(type: DiscoveryType): Boolean = obtaining.isDiscoverableThrough(type)
-
-    /**
-     * If the enchantment is discoverable via any method.
-     */
-    val isObtainableThroughDiscovery: Boolean
-        get() = obtaining.isDiscoverable
-
-    /**
      * Get the raw description for the enchantment.
      */
     fun getRawDescription(level: Int, player: Player?): List<String> {
@@ -123,7 +126,7 @@ interface EcoEnchantLike {
 
         return rawDescription.map { line ->
             placeholders.fold(line) { replaced, placeholder ->
-                replaced.replace("%${placeholder.id}%", NumberUtils.format(placeholder.value))
+                replaced.replace(oldValue = "%${placeholder.id}%", newValue = NumberUtils.format(placeholder.value))
             }
         }
     }

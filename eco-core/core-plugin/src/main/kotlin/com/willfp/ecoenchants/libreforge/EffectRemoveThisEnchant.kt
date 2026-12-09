@@ -22,18 +22,20 @@ object EffectRemoveThisEnchant : Effect<NoCompileData>("remove_this_enchant") {
     )
 
     override fun onTrigger(config: Config, data: TriggerData, compileData: NoCompileData): Boolean {
-        val enchantLevel = data.holder.holder as? EcoEnchantLevel ?: return false
-        val item = data.holder.getProvider<ItemStack>() ?: return false
-        val meta = item.itemMeta ?: return false
+        val enchantLevel = data.holder.holder as? EcoEnchantLevel
+        val item = data.holder.getProvider<ItemStack>()
+        val meta = item?.itemMeta
 
-        if (meta is EnchantmentStorageMeta) {
-            meta.removeStoredEnchant(enchantLevel.enchant.enchantment)
-        } else {
-            meta.removeEnchant(enchantLevel.enchant.enchantment)
+        if (enchantLevel != null && item != null && meta != null) {
+            if (meta is EnchantmentStorageMeta) {
+                meta.removeStoredEnchant(enchantLevel.enchant.enchantment)
+            } else {
+                meta.removeEnchant(enchantLevel.enchant.enchantment)
+            }
+
+            item.itemMeta = meta
         }
 
-        item.itemMeta = meta
-
-        return true
+        return enchantLevel != null && item != null && meta != null
     }
 }
