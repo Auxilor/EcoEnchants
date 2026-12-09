@@ -197,9 +197,9 @@ class EcoEnchantsPlugin : EcoPlugin() {
 
         registerHolderProvider(holderProvider)
 
-        registerHolderPlaceholderProvider<EcoEnchantLevel> { it, _ ->
+        registerHolderPlaceholderProvider<EcoEnchantLevel> { enchantLevel, _ ->
             listOf(
-                NamedValue("level", it.level),
+                NamedValue("level", enchantLevel.level),
             )
         }
 

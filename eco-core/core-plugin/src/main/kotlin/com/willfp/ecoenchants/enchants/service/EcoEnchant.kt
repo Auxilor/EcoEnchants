@@ -10,18 +10,8 @@ import wiki.ecohub.rules.condition.ConditionList
 import wiki.ecohub.rules.holder.get
 import wiki.ecohub.rules.holder.slot.SlotType
 
-/** One of EcoEnchants' own enchantments, registered with the server. */
-interface EcoEnchant : KRegistrable, EcoEnchantLike, CustomEnchantment {
-    /**
-     * The key.
-     */
-    override val enchantmentKey: NamespacedKey
-
-    /**
-     * The max enchantment level.
-     */
-    override val maximumLevel: Int
-
+/** Which enchantments an enchantment conflicts with. */
+interface EnchantConflicts {
     /**
      * If this enchantment conflicts with all other enchantments.
      */
@@ -33,6 +23,14 @@ interface EcoEnchant : KRegistrable, EcoEnchantLike, CustomEnchantment {
     val conflicts: Set<Enchantment>
 
     /**
+     * Get if this enchantment conflicts with [other], only checking one way.
+     */
+    fun conflictsWithDirectly(other: Enchantment): Boolean
+}
+
+/** The enchantments an enchantment needs on the item before it can be applied. */
+interface EnchantRequirements {
+    /**
      * The required enchantments.
      */
     val required: Set<Enchantment>
@@ -41,6 +39,31 @@ interface EcoEnchant : KRegistrable, EcoEnchantLike, CustomEnchantment {
      * The requirements, with minimum levels and whether they are removed on apply.
      */
     val requirements: List<EnchantmentRequirement>
+
+    /**
+     * Get if all required enchantments are in [other] at the required levels.
+     */
+    fun hasRequiredEnchantments(other: Map<Enchantment, Int>): Boolean =
+        requirements.all { it.isMetBy(other) }
+
+    /**
+     * Get if [other] is removed from the item when this enchantment is applied.
+     */
+    fun removesOnApply(other: Enchantment): Boolean =
+        requirements.any { it.remove && it.matches(other) }
+}
+
+/** One of EcoEnchants' own enchantments, registered with the server. */
+interface EcoEnchant : KRegistrable, EcoEnchantLike, CustomEnchantment, EnchantConflicts, EnchantRequirements {
+    /**
+     * The key.
+     */
+    override val enchantmentKey: NamespacedKey
+
+    /**
+     * The max enchantment level.
+     */
+    override val maximumLevel: Int
 
     /**
      * The enchantment slots.
@@ -68,11 +91,6 @@ interface EcoEnchant : KRegistrable, EcoEnchantLike, CustomEnchantment {
     fun getLevel(level: Int): EcoEnchantLevel
 
     /**
-     * Get if this enchantment conflicts with [other], only checking one way.
-     */
-    fun conflictsWithDirectly(other: Enchantment): Boolean
-
-    /**
      * Get if this enchantment conflicts with [other].
      */
     override fun conflictsWith(other: Enchantment): Boolean {
@@ -82,16 +100,4 @@ interface EcoEnchant : KRegistrable, EcoEnchantLike, CustomEnchantment {
 
         return other.ecoEnchant?.conflictsWithDirectly(this.enchantment) == true
     }
-
-    /**
-     * Get if all required enchantments are in [other] at the required levels.
-     */
-    fun hasRequiredEnchantments(other: Map<Enchantment, Int>): Boolean =
-        requirements.all { it.isMetBy(other) }
-
-    /**
-     * Get if [other] is removed from the item when this enchantment is applied.
-     */
-    fun removesOnApply(other: Enchantment): Boolean =
-        requirements.any { it.remove && it.matches(other) }
 }

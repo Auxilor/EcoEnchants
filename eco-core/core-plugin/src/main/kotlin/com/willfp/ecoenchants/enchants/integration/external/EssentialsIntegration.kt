@@ -18,7 +18,7 @@ class EssentialsIntegration(
         for (enchantment in enchants.all()) {
             for (map in enchantmentMaps()) {
                 map[enchantment.id] = enchantment.enchantment
-                map[enchantment.id.replace("_", "")] = enchantment.enchantment
+                map[enchantment.id.replace(oldValue = "_", newValue = "")] = enchantment.enchantment
             }
         }
     }
@@ -26,7 +26,7 @@ class EssentialsIntegration(
     override fun removeEnchant(enchantment: EcoEnchant) {
         for (map in enchantmentMaps()) {
             map.remove(enchantment.id)
-            map.remove(enchantment.id.replace("_", ""))
+            map.remove(enchantment.id.replace(oldValue = "_", newValue = ""))
         }
     }
 
