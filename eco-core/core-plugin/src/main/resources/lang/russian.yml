@@ -1,0 +1,253 @@
+# Russian text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&a&lEcoEnchants &r&8» &r"
+  no-permission: "&cУ тебя нет прав на это!"
+  not-player: "&cЭту команду может выполнить только игрок"
+  invalid-command: "&cНеизвестная подкоманда!"
+  reloaded: "Перезагружено за %time%мс! Загружено зачарований: %count%. &cПерезайди, если добавил зачарования, иначе тебя кикнет. Для некоторых изменений может понадобиться перезапуск сервера."
+  invalid-player: "&cНеверный игрок!"
+  requires-player: "&cТребуется игрок!"
+  enabled-descriptions: "&fОписания зачарований &aвключены&f!"
+  disabled-descriptions: "&fОписания зачарований &cвыключены&f!"
+  descriptions-disabled: "&cОписания зачарований отключены на этом сервере."
+  not-found: "&cНе найдено зачарование с названием: &f%name%."
+  missing-enchant: "&cУкажи зачарование!"
+  gave-random-book: "&fИгроку &a%player%&f выдана случайная книга (&r%enchantment%&f)!"
+  no-enchantments-found: "&cЗачарования не найдены!"
+  invalid-levels: "&cМинимальный уровень не может быть выше максимального!"
+  invalid-enchantment: "&cНеверное зачарование!"
+  invalid-level: "&cНеверный уровень!"
+  invalid-amount: "&cНеверное количество!"
+  gave-book: "&fИгроку &a%player%&f выдано книг: %amount%x (&r%enchantments%&f)!"
+  added-enchant: "&f&a%enchant%&f добавлено к предмету в руке игрока &a%player%&f!"
+  removed-enchant: "&f&a%enchant%&f снято с предмета в руке игрока &a%player%&f!"
+
+
+all: "Все"
+no-conflicts: "Нет конфликтов"
+all-conflicts: "Все остальные зачарования"
+no-required: "Нет требований"
+
+tradeable:
+  "true": "&aДа"
+  "false": "&cНет"
+
+enchantable:
+  "true": "&aДа"
+  "false": "&cНет"
+
+drag-and-drop:
+  "true": "&aДа"
+  "false": "&cНет"
+
+discoverable:
+  "true": "&aДа"
+  "false": "&cНет"
+  chests:
+    "true": "&aДа"
+    "false": "&cНет"
+  fishing:
+    "true": "&aДа"
+    "false": "&cНет"
+  mob-drops:
+    "true": "&aДа"
+    "false": "&cНет"
+  raids:
+    "true": "&aДа"
+    "false": "&cНет"
+
+configs:
+  config:
+    display:
+      book-targets:
+        format: "&7Применяется к: &e%targets%"
+      book-drag-and-drop-price:
+        format: "&7Цена перетаскивания: &e%price%"
+    enchantinfo:
+      item:
+        lore:
+          - ""
+          - "&fМакс. уровень: &a%max_level%"
+          - "&fРедкость: &a%rarity%"
+          - "&fПрименяется к: &a%targets%"
+          - "&fКонфликтует с: &a%conflicts%"
+          - "&fТребует: &a%required%"
+          - ""
+          - "&fТорговля: &a%tradeable%"
+          - "&fМожно найти: &a%discoverable%"
+          - "&fМожно найти (сундуки): &a%discoverable_chests%"
+          - "&fМожно найти (рыбалка): &a%discoverable_fishing%"
+          - "&fМожно найти (добыча с мобов): &a%discoverable_mob_drops%"
+          - "&fМожно найти (рейды): &a%discoverable_raids%"
+          - "&fЗачаровываемое: &a%enchantable%"
+          - "&fПеретаскивание: &a%drag_and_drop%"
+    enchant-gui:
+      title: "Зачарования &7(%page%/%max_page%)"
+      info:
+        name: "&aКак этим пользоваться?"
+        lore:
+          - "&fПоложи предмет в слот сверху,"
+          - "&fи все зачарования, которые можно"
+          - "&fна него наложить, появятся"
+          - "&fв области ниже!"
+      page-change:
+        forwards:
+          name:
+            active: "&fСледующая страница"
+            inactive: "&7Следующая страница"
+        backwards:
+          name:
+            active: "&fПредыдущая страница"
+            inactive: "&7Предыдущая страница"
+      close-button:
+        name: "&cЗакрыть"
+      back-button:
+        name: "&fНазад к группам"
+    group-gui:
+      title: "Группы зачарований"
+  vanillaenchants:
+    protection:
+      name: "Защита"
+      description: "Снижает получаемый урон на &a%placeholder%%"
+    fire_protection:
+      name: "Огнеупорность"
+      description: "Снижает получаемый урон от огня на &a%damage%%&r и время горения на &a%time%%"
+    feather_falling:
+      name: "Невесомость"
+      description: "Снижает урон от падения на &a%placeholder%%"
+    blast_protection:
+      name: "Взрывоустойчивость"
+      description: "Снижает получаемый урон от взрывов на &a%damage%%&r и отбрасывание взрывами на &a%knockback%%"
+    projectile_protection:
+      name: "Защита от снарядов"
+      description: "Снижает получаемый урон от снарядов на &a%placeholder%%"
+    respiration:
+      name: "Подводное дыхание"
+      description: "Продлевает дыхание под водой на &a%seconds%&r с и даёт шанс &a%chance%%&r не получить урон от утопления"
+    aqua_affinity:
+      name: "Подводник"
+      description: "Убирает штраф к скорости добычи под водой"
+    thorns:
+      name: "Шипы"
+      description: "Даёт шанс &a%placeholder%%&r вернуть часть полученного урона атакующему"
+    depth_strider:
+      name: "Подводная ходьба"
+      description: "Снижает замедление под водой на &a%placeholder%%"
+    frost_walker:
+      name: "Ледоход"
+      description: "Превращает воду в радиусе &a%placeholder%&r блоков вокруг игрока в лёд"
+    binding_curse:
+      name: "Проклятие несъёмности"
+      description: "Предметы нельзя снять из слотов брони"
+    sharpness:
+      name: "Острота"
+      description: "Наносит &a%placeholder%&r дополнительного урона в ближнем бою"
+    smite:
+      name: "Небесная кара"
+      description: "Даёт &a%placeholder%&r дополнительного урона в ближнем бою по нежити"
+    bane_of_arthropods:
+      name: "Бич членистоногих"
+      description: "Даёт &a%damage%&r дополнительного урона в ближнем бою по членистоногим и до &a%seconds%&r с Замедления IV"
+    knockback:
+      name: "Отдача"
+      description: "Увеличивает отбрасывание при атаке на &a%placeholder%%"
+    fire_aspect:
+      name: "Заговор огня"
+      description: "Поджигает противников на &a4&r с, нанося &a%placeholder%&r урона за каждый тик огня"
+    looting:
+      name: "Добыча"
+      description: "Увеличивает максимум обычной добычи на &a%common%&r и шанс редкой добычи на &a%rare%%"
+    sweeping:
+      name: "Разящий клинок"
+      description: "Увеличивает урон размашистых атак на &a%placeholder%%"
+    sweeping_edge:
+      name: "Разящий клинок"
+      description: "Увеличивает урон размашистых атак на &a%placeholder%%"
+    efficiency:
+      name: "Эффективность"
+      description: "Увеличивает скорость добычи на &a%placeholder%%"
+    silk_touch:
+      name: "Шёлковое касание"
+      description: "Добытые блоки выпадают в исходном виде"
+    unbreaking:
+      name: "Прочность"
+      description: "Увеличивает прочность предмета в &a%placeholder%x"
+    fortune:
+      name: "Удача"
+      description: "Даёт бонус &a%placeholder%%&r к добыче с некоторых блоков"
+    power:
+      name: "Сила"
+      description: "Даёт бонус &a%placeholder%%&r к урону стрел"
+    punch:
+      name: "Откидывание"
+      description: "Увеличивает отбрасывание стрелами на &a%placeholder%&r блоков"
+    flame:
+      name: "Воспламенение"
+      description: "Стрелы поджигают цель, нанося &a5&r урона от огня"
+    infinity:
+      name: "Бесконечность"
+      description: "Обычные стрелы не тратятся при выстреле"
+    luck_of_the_sea:
+      name: "Везучий рыбак"
+      description: "Увеличивает шанс выловить сокровище на &a%placeholder%%"
+    lure:
+      name: "Приманка"
+      description: "Сокращает время ожидания клёва на &a%placeholder%&r с"
+    loyalty:
+      name: "Верность"
+      description: "Трезубец возвращается после броска"
+    impaling:
+      name: "Пронзатель"
+      description: "Наносит &a%placeholder%&r дополнительного урона морским мобам"
+    riptide:
+      name: "Тягун"
+      description: "Трезубец увлекает игрока за собой при броске в воде или под дождём"
+    channeling:
+      name: "Громовержец"
+      description: "Вызывает молнию в месте падения трезубца во время грозы"
+    multishot:
+      name: "Тройной выстрел"
+      description: "Выпускает 3 стрелы вместо 1"
+    quick_charge:
+      name: "Быстрая перезарядка"
+      description: "Сокращает время зарядки арбалета на &a%placeholder%&r с"
+    piercing:
+      name: "Пронзающая стрела"
+      description: "Стрелы пробивают &a%placeholder%&r существ"
+    mending:
+      name: "Починка"
+      description: "Чинит предмет при сборе сфер опыта"
+    vanishing_curse:
+      name: "Проклятие утраты"
+      description: "Предмет исчезает после смерти"
+    soul_speed:
+      name: "Скорость души"
+      description: "Увеличивает скорость ходьбы по песку и почве душ на &a%placeholder%%"
+    swift_sneak:
+      name: "Проворство"
+      description: "Снижает замедление при подкрадывании на &a%placeholder%%"
+    density:
+      name: "Плотность"
+      description: "Наносит &a%placeholder%&r дополнительного урона за каждый блок падения"
+    breach:
+      name: "Пробитие"
+      description: "Снижает эффективность брони цели на &a%placeholder%%"
+    wind_burst:
+      name: "Порыв ветра"
+      description: "Умножает отбрасывание вверх при сокрушительных атаках на &a%placeholder%"
+    lunge:
+      name: "Рывок"
+      description: "Бросает тебя вперёд на &a%placeholder%&r блоков в секунду при колющих атаках"

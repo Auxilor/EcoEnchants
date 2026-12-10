@@ -1,13 +1,13 @@
 package com.willfp.ecoenchants.libreforge
 
-import com.willfp.eco.core.config.interfaces.Config
-import com.willfp.ecoenchants.enchant.EcoEnchantLevel
-import com.willfp.libreforge.NoCompileData
-import com.willfp.libreforge.effects.Effect
-import com.willfp.libreforge.getProvider
-import com.willfp.libreforge.triggers.TriggerData
+import com.willfp.ecoenchants.enchants.service.EcoEnchantLevel
 import org.bukkit.inventory.ItemStack
 import org.bukkit.inventory.meta.EnchantmentStorageMeta
+import wiki.ecohub.config.Config
+import wiki.ecohub.core.registry.NoCompileData
+import wiki.ecohub.rules.effect.Effect
+import wiki.ecohub.rules.holder.getProvider
+import wiki.ecohub.rules.trigger.TriggerData
 
 object EffectRemoveThisEnchant : Effect<NoCompileData>("remove_this_enchant") {
     override val description = "Removes the enchantment running this effect from its item."
@@ -22,18 +22,20 @@ object EffectRemoveThisEnchant : Effect<NoCompileData>("remove_this_enchant") {
     )
 
     override fun onTrigger(config: Config, data: TriggerData, compileData: NoCompileData): Boolean {
-        val enchantLevel = data.holder.holder as? EcoEnchantLevel ?: return false
-        val item = data.holder.getProvider<ItemStack>() ?: return false
-        val meta = item.itemMeta ?: return false
+        val enchantLevel = data.holder.holder as? EcoEnchantLevel
+        val item = data.holder.getProvider<ItemStack>()
+        val meta = item?.itemMeta
 
-        if (meta is EnchantmentStorageMeta) {
-            meta.removeStoredEnchant(enchantLevel.enchant.enchantment)
-        } else {
-            meta.removeEnchant(enchantLevel.enchant.enchantment)
+        if (enchantLevel != null && item != null && meta != null) {
+            if (meta is EnchantmentStorageMeta) {
+                meta.removeStoredEnchant(enchantLevel.enchant.enchantment)
+            } else {
+                meta.removeEnchant(enchantLevel.enchant.enchantment)
+            }
+
+            item.itemMeta = meta
         }
 
-        item.itemMeta = meta
-
-        return true
+        return enchantLevel != null && item != null && meta != null
     }
 }

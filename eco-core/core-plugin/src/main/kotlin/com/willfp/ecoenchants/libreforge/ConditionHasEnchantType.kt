@@ -1,20 +1,23 @@
 package com.willfp.ecoenchants.libreforge
 
-import com.willfp.eco.core.config.interfaces.Config
-import com.willfp.ecoenchants.enchant.wrap
-import com.willfp.ecoenchants.type.EnchantmentTypes
-import com.willfp.libreforge.ArgType
-import com.willfp.libreforge.Dispatcher
-import com.willfp.libreforge.NoCompileData
-import com.willfp.libreforge.ProvidedHolder
-import com.willfp.libreforge.arguments
-import com.willfp.libreforge.conditions.Condition
-import com.willfp.libreforge.get
-import com.willfp.libreforge.getStrings
-import com.willfp.libreforge.slot.SlotTypes
+import com.willfp.ecoenchants.enchants.service.EnchantService
+import com.willfp.ecoenchants.types.service.TypeService
 import org.bukkit.entity.LivingEntity
+import wiki.ecohub.config.ArgType
+import wiki.ecohub.config.Config
+import wiki.ecohub.config.arguments
+import wiki.ecohub.config.section.getStrings
+import wiki.ecohub.core.registry.NoCompileData
+import wiki.ecohub.rules.condition.Condition
+import wiki.ecohub.rules.holder.Dispatcher
+import wiki.ecohub.rules.holder.ProvidedHolder
+import wiki.ecohub.rules.holder.get
+import wiki.ecohub.rules.holder.slot.SlotTypes
 
-object ConditionHasEnchantType : Condition<NoCompileData>("has_enchant_type") {
+class ConditionHasEnchantType(
+    private val typeService: TypeService,
+    private val enchants: EnchantService
+) : Condition<NoCompileData>("has_enchant_type") {
     override val description = "Passes when an item in the slot has enough enchantments of the given type(s)."
 
     override val categories = setOf("inventory")
@@ -61,7 +64,7 @@ object ConditionHasEnchantType : Condition<NoCompileData>("has_enchant_type") {
     ): Boolean {
         val livingEntity = dispatcher.get<LivingEntity>() ?: return false
         val types = config.getStrings(pluralPath = "types", singularPath = "type")
-            .mapNotNull { EnchantmentTypes[it] }
+            .mapNotNull { typeService.get(it) }
             .toSet()
         val amount = if (config.has("amount")) config.getInt("amount") else 1
         val levels = config.getStringOrNull("level")?.let { parseLevelRange(it) }
@@ -71,7 +74,7 @@ object ConditionHasEnchantType : Condition<NoCompileData>("has_enchant_type") {
             .flatMap { it.getItems(livingEntity) }
             .any { item ->
                 item.enchantments.count { (enchantment, level) ->
-                    enchantment.wrap().type in types && (levels == null || level in levels)
+                    enchants.wrap(enchantment).type in types && (levels == null || level in levels)
                 } >= amount
             }
     }

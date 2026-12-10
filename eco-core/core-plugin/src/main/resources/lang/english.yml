@@ -1,0 +1,70 @@
+# English text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&a&lEcoEnchants &r&8» &r"
+  no-permission: "&cYou don't have permission to do this!"
+  not-player: "&cThis command must be run by a player"
+  invalid-command: "&cUnknown subcommand!"
+  reloaded: "Reloaded in %time%ms! Loaded %count% enchants. &cRelog if you added enchantments or you will get kicked. You may need to restart your server for some changes to take effect."
+  invalid-player: "&cInvalid Player!"
+  requires-player: "&cRequires a Player!"
+  enabled-descriptions: "&fYou have successfully &aenabled &fenchantment descriptions!"
+  disabled-descriptions: "&fYou have successfully &cdisabled &fenchantment descriptions!"
+  descriptions-disabled: "&cEnchantment descriptions are disabled on this server."
+  not-found: "&cCannot find an enchantment matching name: &f%name%."
+  missing-enchant: "&cYou must specify an enchantment!"
+  gave-random-book: "&fGave &a%player%&f a random book (&r%enchantment%&f)!"
+  no-enchantments-found: "&cNo enchantments found!"
+  invalid-levels: "&cMinimum level can't be higher than maximum level!"
+  invalid-enchantment: "&cInvalid enchantment!"
+  invalid-level: "&cInvalid level!"
+  invalid-amount: "&cInvalid amount!"
+  gave-book: "&fGave &a%player%&f %amount%x book (&r%enchantments%&f)!"
+  added-enchant: "&fAdded &a%enchant%&f to &a%player%&f's held item!"
+  removed-enchant: "&fRemoved &a%enchant%&f from &a%player%&f's held item!"
+
+
+all: "All"
+no-conflicts: "No Conflicts"
+all-conflicts: "All Other Enchantments"
+no-required: "No Requirements"
+
+tradeable:
+  "true": "&aYes"
+  "false": "&cNo"
+
+enchantable:
+  "true": "&aYes"
+  "false": "&cNo"
+
+drag-and-drop:
+  "true": "&aYes"
+  "false": "&cNo"
+
+discoverable:
+  "true": "&aYes"
+  "false": "&cNo"
+  chests:
+    "true": "&aYes"
+    "false": "&cNo"
+  fishing:
+    "true": "&aYes"
+    "false": "&cNo"
+  mob-drops:
+    "true": "&aYes"
+    "false": "&cNo"
+  raids:
+    "true": "&aYes"
+    "false": "&cNo"

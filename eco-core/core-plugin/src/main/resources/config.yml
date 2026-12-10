@@ -104,7 +104,6 @@ display:
 
 # Options for the /enchantinfo GUI
 enchantinfo:
-  rows: 3 # How many rows for the GUI
   mask: # The background material
     items:
       - black_stained_glass_pane
@@ -140,7 +139,6 @@ enchantinfo:
 
 # Options for the enchant GUI.
 enchant-gui:
-  rows: 6 # How many rows to have in the GUI
   title: "Enchant GUI &7(%page%/%max_page%)" # The title of the GUI
   show-vanilla: true # If vanilla enchantments are shown in the GUI and in /enchantinfo
 
@@ -156,11 +154,14 @@ enchant-gui:
       - "111111111"
 
   # Empty item to show when there is no enchanted book
-  empty-item: gray_stained_glass_pane name:""
+  empty-item:
+    item: gray_stained_glass_pane
+    name: ""
 
   # Options for the info item
   info:
-    item: player_head name:"&aHow do I use this?" texture:eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjcwNWZkOTRhMGM0MzE5MjdmYjRlNjM5YjBmY2ZiNDk3MTdlNDEyMjg1YTAyYjQzOWUwMTEyZGEyMmIyZTJlYyJ9fX0=
+    item: player_head texture:eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjcwNWZkOTRhMGM0MzE5MjdmYjRlNjM5YjBmY2ZiNDk3MTdlNDEyMjg1YTAyYjQzOWUwMTEyZGEyMmIyZTJlYyJ9fX0=
+    name: "&aHow do I use this?"
     lore:
       - "&fPlace an item in the slot at the top,"
       - "&fand all the enchantments you can add"
@@ -182,14 +183,22 @@ enchant-gui:
       pitch: 1.0
       volume: 1.0
     forwards:
-      item: arrow name:"&fNext Page" # The item. Will not show if on the last page.
-      item-inactive: gray_dye name:"&7Next Page" # The item shown on the last page
+      item:
+        active: arrow # The item
+        inactive: gray_dye # The item shown on the last page. Without it, the button is hidden on the last page.
+      name:
+        active: "&fNext Page"
+        inactive: "&7Next Page"
       row: 6
       column: 6
       locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
     backwards:
-      item: arrow name:"&fPrevious Page" # The item. Will not show if on the first page.
-      item-inactive: gray_dye name:"&7Previous Page" # The item shown on the first page
+      item:
+        active: arrow # The item
+        inactive: gray_dye # The item shown on the first page. Without it, the button is hidden on the first page.
+      name:
+        active: "&fPrevious Page"
+        inactive: "&7Previous Page"
       row: 6
       column: 4
       locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
@@ -226,7 +235,8 @@ enchant-gui:
   # Only shown when grouped is true.
   back-button:
     enabled: true
-    item: arrow name:"&fBack to Groups"
+    item: arrow
+    name: "&fBack to Groups"
     lore: []
     row: 6
     column: 1
@@ -234,7 +244,6 @@ enchant-gui:
 
 # Options for the group selection GUI (only used when enchant-gui.grouped is true)
 group-gui:
-  rows: 3
   title: "Enchantment Groups"
 
   mask:
@@ -253,25 +262,29 @@ group-gui:
   # Groups with unrecognized IDs are silently ignored.
   groups:
     - id: normal
-      item: enchanted_book name:"&7Normal Enchantments"
+      item: enchanted_book
+      name: "&7Normal Enchantments"
       lore:
         - "&fClick to browse normal enchantments"
       row: 2
       column: 2
     - id: spell
-      item: enchanted_book name:"<gradient:#0575E6:#1E3FBA>Spell Enchantments"
+      item: enchanted_book
+      name: "<gradient:#0575E6:#1E3FBA>Spell Enchantments"
       lore:
         - "&fClick to browse spell enchantments"
       row: 2
       column: 4
     - id: special
-      item: enchanted_book name:"<gradient:#FB57EC:#EF1DEC>Special Enchantments"
+      item: enchanted_book
+      name: "<gradient:#FB57EC:#EF1DEC>Special Enchantments"
       lore:
         - "&fClick to browse special enchantments"
       row: 2
       column: 6
     - id: curse
-      item: enchanted_book name:"&cCurse Enchantments"
+      item: enchanted_book
+      name: "&cCurse Enchantments"
       lore:
         - "&fClick to browse curse enchantments"
       row: 2
