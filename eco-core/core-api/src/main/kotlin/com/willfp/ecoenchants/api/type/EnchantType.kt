@@ -2,6 +2,7 @@ package com.willfp.ecoenchants.api.type
 
 /** A type from `types.yml`. */
 interface EnchantType {
+    /** The type's id: its key in `types.yml`. */
     val id: String
 
     /** The colour codes put before the names of this type's enchantments. */

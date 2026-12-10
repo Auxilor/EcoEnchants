@@ -3,6 +3,7 @@ package com.willfp.ecoenchants.api.menu
 import com.willfp.ecoenchants.api.enchant.EnchantInfo
 import org.bukkit.entity.Player
 
+/** Opens the EcoEnchants GUIs. */
 interface MenusManager {
     /** Opens the GUI `/ecoenchants gui` opens. */
     fun openEnchantGui(player: Player)

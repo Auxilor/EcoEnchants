@@ -3,6 +3,7 @@ package com.willfp.ecoenchants.api.enchant
 import org.bukkit.enchantments.Enchantment
 import org.bukkit.inventory.ItemStack
 
+/** The enchantments EcoEnchants knows about. */
 interface EnchantsManager {
     /** Every enchantment loaded from `enchants/`. */
     fun getEnchants(): Set<EnchantInfo>

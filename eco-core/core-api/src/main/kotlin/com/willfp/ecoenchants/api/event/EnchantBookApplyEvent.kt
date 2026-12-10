@@ -12,6 +12,7 @@ class EnchantBookApplyEvent(
     who: Player,
     /** The item the book was dropped on. */
     val item: ItemStack,
+    /** The enchanted book that was dragged. */
     val book: ItemStack,
     /** The enchantments of [book] that can go on [item], at the book's levels. */
     val enchantments: Map<Enchantment, Int>
@@ -26,9 +27,11 @@ class EnchantBookApplyEvent(
 
     override fun getHandlers(): HandlerList = HANDLERS
 
+    /** Holds the handler list. */
     companion object {
         private val HANDLERS = HandlerList()
 
+        /** The handlers listening for this event. */
         @JvmStatic
         fun getHandlerList(): HandlerList = HANDLERS
     }
