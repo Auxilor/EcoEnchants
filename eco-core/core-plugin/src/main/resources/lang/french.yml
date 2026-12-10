@@ -37,8 +37,6 @@ messages:
 
 
 all: "Tous"
-"yes": "&aOui"
-"no": "&cNon"
 no-conflicts: "Aucun conflit"
 all-conflicts: "Tous les autres enchantements"
 no-required: "Aucun prérequis"

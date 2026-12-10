@@ -37,8 +37,6 @@ messages:
 
 
 all: "Todos"
-"yes": "&aSí"
-"no": "&cNo"
 no-conflicts: "Sin conflictos"
 all-conflicts: "Todos los demás encantamientos"
 no-required: "Sin requisitos"

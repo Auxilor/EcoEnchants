@@ -37,8 +37,6 @@ messages:
 
 
 all: "Все"
-"yes": "&aДа"
-"no": "&cНет"
 no-conflicts: "Нет конфликтов"
 all-conflicts: "Все остальные зачарования"
 no-required: "Нет требований"

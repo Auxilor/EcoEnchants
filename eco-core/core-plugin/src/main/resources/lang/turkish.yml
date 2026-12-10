@@ -37,8 +37,6 @@ messages:
 
 
 all: "Tümü"
-"yes": "&aEvet"
-"no": "&cHayır"
 no-conflicts: "Çakışma Yok"
 all-conflicts: "Diğer Tüm Büyüler"
 no-required: "Gereksinim Yok"

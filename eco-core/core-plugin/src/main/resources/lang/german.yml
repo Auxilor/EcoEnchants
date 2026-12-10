@@ -37,8 +37,6 @@ messages:
 
 
 all: "Alle"
-"yes": "&aJa"
-"no": "&cNein"
 no-conflicts: "Keine Konflikte"
 all-conflicts: "Alle anderen Verzauberungen"
 no-required: "Keine Voraussetzungen"

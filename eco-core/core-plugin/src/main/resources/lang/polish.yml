@@ -37,8 +37,6 @@ messages:
 
 
 all: "Wszystkie"
-"yes": "&aTak"
-"no": "&cNie"
 no-conflicts: "Brak konfliktów"
 all-conflicts: "Wszystkie inne zaklęcia"
 no-required: "Brak wymagań"

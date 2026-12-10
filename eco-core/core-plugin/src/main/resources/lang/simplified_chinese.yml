@@ -37,8 +37,6 @@ messages:
 
 
 all: "全部"
-"yes": "&a是"
-"no": "&c否"
 no-conflicts: "无冲突"
 all-conflicts: "所有其他附魔"
 no-required: "无前置要求"

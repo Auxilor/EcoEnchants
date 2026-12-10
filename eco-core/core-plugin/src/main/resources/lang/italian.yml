@@ -37,8 +37,6 @@ messages:
 
 
 all: "Tutti"
-"yes": "&aSì"
-"no": "&cNo"
 no-conflicts: "Nessun conflitto"
 all-conflicts: "Tutti gli altri incantesimi"
 no-required: "Nessun requisito"
