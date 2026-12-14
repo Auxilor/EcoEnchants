@@ -75,7 +75,7 @@ jobs:
           distribution: 'temurin'
           java-version: '25'
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v6
       - name: Download tools
         env:
           GH_TOKEN: ${{ secrets.JVM_LINT_TOKEN }}
@@ -150,7 +150,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
       - name: Upload SARIF
         if: always()
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@v4
         with:
           sarif_file: build/jvm-lint/jvm-lint.sarif
           category: jvm-lint
@@ -158,7 +158,7 @@ jobs:
           sha: ${{ steps.target.outputs.sha }}
       - name: Upload reports
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: jvm-lint-reports-${{ steps.target.outputs.sha }}
           path: |
