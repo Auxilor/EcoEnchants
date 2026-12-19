@@ -24,6 +24,6 @@ jobs:
         uses: gradle/actions/setup-gradle@v6
       - name: Publish package
         env:
-          ORG_GRADLE_PROJECT_ecohubUsername: ${{ secrets.MAVEN_USERNAME }}
-          ORG_GRADLE_PROJECT_ecohubKey: ${{ secrets.MAVEN_PASSWORD }}
+          ORG_GRADLE_PROJECT_ecohubUsername: ${{ secrets.ECOHUB_MAVEN_USERNAME }}
+          ORG_GRADLE_PROJECT_ecohubKey: ${{ secrets.ECOHUB_MAVEN_KEY }}
         run: ./gradlew publishToEcoHub
