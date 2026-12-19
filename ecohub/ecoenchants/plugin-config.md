@@ -31,6 +31,8 @@ villager:
   pass-through-chance: 25 # The chance to leave the book as-is with a vanilla/no enchantment applied.
   book-multiplier: 0.14 # Multiplier applied to the chance of getting an enchantment on a book (to balance enchant numbers)
   reduction: 5 # The chance to get each subsequent enchantment is divided by this number, e.g. 2nd enchant is 5x less likely than 1st, 3rd is 5x less likely again, etc
+  # Note: enchanted book trades always end up with exactly one enchantment. If a custom enchantment
+  # rolls, it replaces whatever enchantment the trade originally offered.
 
 # Options for obtaining custom enchants in natural loot
 loot:
@@ -58,7 +60,7 @@ display:
     enabled: true # If numerals should be used for the enchantment levels
     threshold: 10 # Above this, numbers will be used instead of numerals
 
-  # Options for not met lines: https://plugins.auxilor.io/effects/configuring-a-condition#example-condition-config
+  # Options for not met lines: https://hub.auxilor.io/wiki/libreforge/configuring-a-condition#example-condition-config
   not-met:
     format: "<strikethrough>" # Enchantments with any not-met-lines active will have this format added to them
 
@@ -113,7 +115,6 @@ display:
 
 # Options for the /enchantinfo GUI
 enchantinfo:
-  rows: 3 # How many rows for the GUI
   mask: # The background material
     items:
       - black_stained_glass_pane
@@ -144,13 +145,12 @@ enchantinfo:
       - "&fEnchantable: &a%enchantable%"
       - "&fDrag and Drop: &a%drag_and_drop%"
 
-  # Custom GUI slots; see here for a how-to: https://plugins.auxilor.io/all-plugins/custom-gui-slots
+  # Custom GUI slots; see here for a how-to: https://hub.auxilor.io/wiki/eco/pages#custom-gui-slots
   custom-slots: [ ]
 
 # Options for the enchant GUI.
 enchant-gui:
-  rows: 6 # How many rows to have in the GUI
-  title: "Enchant GUI" # The title of the GUI
+  title: "Enchant GUI &7(%page%/%max_page%)" # The title of the GUI
   show-vanilla: true # If vanilla enchantments are shown in the GUI and in /enchantinfo
 
   mask: # The background material
@@ -165,11 +165,14 @@ enchant-gui:
       - "111111111"
 
   # Empty item to show when there is no enchanted book
-  empty-item: gray_stained_glass_pane name:""
+  empty-item:
+    item: gray_stained_glass_pane
+    name: ""
 
   # Options for the info item
   info:
-    item: player_head name:"&aHow do I use this?" texture:eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjcwNWZkOTRhMGM0MzE5MjdmYjRlNjM5YjBmY2ZiNDk3MTdlNDEyMjg1YTAyYjQzOWUwMTEyZGEyMmIyZTJlYyJ9fX0=
+    item: player_head texture:eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjcwNWZkOTRhMGM0MzE5MjdmYjRlNjM5YjBmY2ZiNDk3MTdlNDEyMjg1YTAyYjQzOWUwMTEyZGEyMmIyZTJlYyJ9fX0=
+    name: "&aHow do I use this?"
     lore:
       - "&fPlace an item in the slot at the top,"
       - "&fand all the enchantments you can add"
@@ -184,13 +187,29 @@ enchant-gui:
 
   # Options for the page change buttons
   page-change:
+    # The sound played when the page is changed
+    sound:
+      enabled: true
+      sound: ui.button.click
+      pitch: 1.0
+      volume: 1.0
     forwards:
-      item: arrow name:"&fNext Page" # The item. Will not show if on the last page.
+      item:
+        active: arrow # The item
+        inactive: gray_dye # The item shown on the last page. Without it, the button is hidden on the last page.
+      name:
+        active: "&fNext Page"
+        inactive: "&7Next Page"
       row: 6
       column: 6
       locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
     backwards:
-      item: arrow name:"&fPrevious Page" # The item. Will not show if on the first page.
+      item:
+        active: arrow # The item
+        inactive: gray_dye # The item shown on the first page. Without it, the button is hidden on the first page.
+      name:
+        active: "&fPrevious Page"
+        inactive: "&7Previous Page"
       row: 6
       column: 4
       locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
@@ -212,7 +231,7 @@ enchant-gui:
     row: 3 # The row of the top-left corner of the area
     column: 2 # The column of the top-left corner of the area
 
-  # Custom GUI slots; see here for a how-to: https://plugins.auxilor.io/all-plugins/custom-gui-slots
+  # Custom GUI slots; see here for a how-to: https://hub.auxilor.io/wiki/eco/pages#custom-gui-slots
   custom-slots: [ ]
 
   # If enabled, /enchant opens a group selection menu first, grouping enchantments
@@ -227,7 +246,8 @@ enchant-gui:
   # Only shown when grouped is true.
   back-button:
     enabled: true
-    item: arrow name:"&fBack to Groups"
+    item: arrow
+    name: "&fBack to Groups"
     lore: []
     row: 6
     column: 1
@@ -235,7 +255,6 @@ enchant-gui:
 
 # Options for the group selection GUI (only used when enchant-gui.grouped is true)
 group-gui:
-  rows: 3
   title: "Enchantment Groups"
 
   mask:
@@ -254,31 +273,35 @@ group-gui:
   # Groups with unrecognized IDs are silently ignored.
   groups:
     - id: normal
-      item: enchanted_book name:"&7Normal Enchantments"
+      item: enchanted_book
+      name: "&7Normal Enchantments"
       lore:
         - "&fClick to browse normal enchantments"
       row: 2
       column: 2
     - id: spell
-      item: enchanted_book name:"<gradient:#0575E6:#1E3FBA>Spell Enchantments"
+      item: enchanted_book
+      name: "<gradient:#0575E6:#1E3FBA>Spell Enchantments"
       lore:
         - "&fClick to browse spell enchantments"
       row: 2
       column: 4
     - id: special
-      item: enchanted_book name:"<gradient:#FB57EC:#EF1DEC>Special Enchantments"
+      item: enchanted_book
+      name: "<gradient:#FB57EC:#EF1DEC>Special Enchantments"
       lore:
         - "&fClick to browse special enchantments"
       row: 2
       column: 6
     - id: curse
-      item: enchanted_book name:"&cCurse Enchantments"
+      item: enchanted_book
+      name: "&cCurse Enchantments"
       lore:
         - "&fClick to browse curse enchantments"
       row: 2
       column: 8
 
-  # Custom GUI slots; see here for a how-to: https://plugins.auxilor.io/all-plugins/custom-gui-slots
+  # Custom GUI slots; see here for a how-to: https://hub.auxilor.io/wiki/eco/pages#custom-gui-slots
   custom-slots: []
 
 # Options for converting lore-based enchants (from other plugins) with EcoEnchants enchantments
@@ -287,7 +310,6 @@ group-gui:
 lore-conversion:
   enabled: false # If lore conversion should be enabled
   aggressive: false # Will convert all items in all inventories when opened, likely to use a lot of performance
-
 ```
 
 <hr/>
