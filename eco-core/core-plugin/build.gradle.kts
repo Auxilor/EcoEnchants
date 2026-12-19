@@ -2,7 +2,7 @@ import wiki.ecohub.gradle.modules.EcoModulesExtension
 
 apply(plugin = "wiki.ecohub.eco-modules")
 
-group = "com.willfp"
+group = "wiki.ecohub"
 version = rootProject.version
 
 dependencies {

@@ -1,6 +1,6 @@
 name: ${pluginName}
 version: ${version}
-main: com.willfp.ecoenchants.EcoEnchantsPlugin
+main: wiki.ecohub.ecoenchants.EcoEnchantsPlugin
 api-version: "1.21"
 authors: [ Auxilor, Exanthiax, Callum ]
 website: willfp.com

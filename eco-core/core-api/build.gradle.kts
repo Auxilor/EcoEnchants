@@ -1,4 +1,4 @@
-group = "com.willfp"
+group = "wiki.ecohub"
 version = rootProject.version
 
 base {
