@@ -11,25 +11,27 @@ Cost exponent is a feature of anvils, which can increase or decrease cost based 
 
 The formula works as follows:
 
-```go
-cost = level^exponent + 1
+```
+cost = levels^exponent + repair cost
 ```
 
-So, working with an exponent of `1.02` and an original cost of `25`:
+`levels` is the enchantment levels the anvil adds, and `repair cost` is the cost of any repair material used, 0 if none. So, working with an exponent of `1.02`, 25 added levels and no repair:
 
-```go
-cost = 25^1.02 + 1
+```
+cost = 25^1.02 + 0
 ```
 
-This is then **rounded up** to the nearest whole number, so the cost in this example would become **28**. This formula ensures cost scaling stays fair, fun, and consistent across all levels.
-#### Configuration Tips
+This is then **rounded** to the nearest whole number, so the cost in this example would become **27**. This formula ensures cost scaling stays fair, fun, and consistent across all levels.
+
+### Configuration tips
 
 Set the `cost-exponent` in your config to control difficulty:
 
-- `0.8` → Easy
-- `0.9` → Balanced
-- `1.0` → Vanilla-like
-- `1.2` → Harder
+- `0.8`: easy
+- `0.9`: balanced
+- `1.0`: vanilla-like
+- `1.2`: harder
+
 ## Enchantment Type Bias
 
 You might design some enchantment types (e.g. special enchantments) to be extremely rare, and require a lot of work to balance out their power.
@@ -76,6 +78,58 @@ Enchanted books can look different per enchantment type or rarity. Add `book-ite
 ```
 
 The book is chosen by the first enchantment in display order. If its type and its rarity both set `book-item`, `display.book-item.priority` in `config.yml` decides which is used: `type` (the default) or `rarity`. The change is visual only: the item is still a normal enchanted book, so anvils and combining work as usual. Books that already have their own model, custom model data, glint or tooltip style are not changed.
+
+## Types, rarities and targets
+
+Types, rarities and targets are lists in their own files. Each entry needs an `id`, which enchantments use in `type`, `rarity` and `targets`.
+
+**`types.yml`**, under `types`:
+
+| Key | What it does |
+| --- | --- |
+| `id` | The type's ID |
+| `format` | The colour or format put before enchantment names of this type |
+| `limit` | The most enchantments of this type one item can have. `-1` is no limit |
+| `high-level-bias` | The level bias, described above. Capped at `0.999` |
+| `max-loot-level` | The highest level from loot. `-1` is no cap |
+| `no-grindstone` | If true, a grindstone does not remove enchantments of this type |
+| `book-item` | Optional. The look of books, described below |
+
+**`rarity.yml`**, under `rarities`:
+
+| Key | What it does |
+| --- | --- |
+| `id` | The rarity's ID |
+| `display-name` | The name shown for the rarity |
+| `table-chance` | The percentage chance to roll from an enchanting table |
+| `minimum-level` | The lowest XP level that can roll it from an enchanting table |
+| `villager-chance` | The percentage chance for a villager to offer it |
+| `loot-chance` | The percentage chance for a loot chest item to have it |
+| `book-item` | Optional. The look of books, described below |
+
+**`targets.yml`**, under `targets`:
+
+| Key | What it does |
+| --- | --- |
+| `id` | The target's ID |
+| `display-name` | The name shown for the target |
+| `items` | The items in the target, as item lookups |
+| `slot` | Where the item must be for the enchantment to work: `mainhand`, `offhand`, `hands`, `helmet`, `chestplate`, `leggings`, `boots`, `armor`, `any`, a slot number from 0 to 40, or a list such as `"9, 10, 11, mainhand"` |
+
+## Vanilla enchantments
+
+`vanillaenchants.yml` sets how vanilla enchantments show in EcoEnchants: `name`, `description`, `placeholder` and `placeholders`, `type`, `targets`, `rarity`, `tradeable`, `discoverable`, `enchantable` and `hide-from-enchantgui`. These keys only change the display, in lore, `/enchantinfo` and the enchant GUI. They do not change how a vanilla enchantment is obtained or what it can go on.
+
+Two keys do change the enchantment:
+
+- `max-level` raises the highest level. Lowering it may cause problems.
+- `conflicts` replaces its conflicts.
+
+`drag-and-drop` works the same way as on custom enchantments.
+
+## Old enchantment configs
+
+Enchantments from older versions that use `single-use`, `not-while-holding`, `frequency`, `consume-seeds` or `only-fully-grown` are migrated to the current format when they load.
 
 <hr/>
 
