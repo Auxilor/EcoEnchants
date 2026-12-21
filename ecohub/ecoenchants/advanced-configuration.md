@@ -15,7 +15,7 @@ The formula works as follows:
 cost = levels^exponent + repair cost
 ```
 
-`levels` is the enchantment levels the anvil adds, and `repair cost` is the cost of any repair material used, 0 if none. So, working with an exponent of `1.02`, 25 added levels and no repair:
+`levels` is the enchantment levels the anvil adds, each multiplied by the enchantment's `anvil-cost` (1 by default), and `repair cost` is the cost of any repair material used, 0 if none. So, working with an exponent of `1.02`, 25 added levels and no repair:
 
 ```
 cost = 25^1.02 + 0
@@ -31,6 +31,19 @@ Set the `cost-exponent` in your config to control difficulty:
 - `0.9`: balanced
 - `1.0`: vanilla-like
 - `1.2`: harder
+
+### Anvil cost per enchantment
+
+Set `anvil-cost` on an enchantment to make its levels cost more in an anvil. It goes in the enchantment's own file for custom enchantments, or in its section of `vanillaenchants.yml` for vanilla ones.
+
+```yaml
+mending:
+  anvil-cost: 4 # Each level of Mending counts as 4 levels in the anvil cost.
+```
+
+Use a whole number of 1 or higher. Without it, each level counts as 1. The multiplier is applied before the exponent, so with an exponent of `1.0`, a book with Mending I and Unbreaking III costs `1 x 4 + 3 = 7` levels on a new item.
+
+`max-repair-cost` still applies to the total cost.
 
 ## Enchantment Type Bias
 
@@ -120,10 +133,11 @@ Types, rarities and targets are lists in their own files. Each entry needs an `i
 
 `vanillaenchants.yml` sets how vanilla enchantments show in EcoEnchants: `name`, `description`, `placeholder` and `placeholders`, `type`, `targets`, `rarity`, `tradeable`, `discoverable`, `enchantable` and `hide-from-enchantgui`. These keys only change the display, in lore, `/enchantinfo` and the enchant GUI. They do not change how a vanilla enchantment is obtained or what it can go on.
 
-Two keys do change the enchantment:
+Three keys do change the enchantment:
 
 - `max-level` raises the highest level. Lowering it may cause problems.
 - `conflicts` replaces its conflicts.
+- `anvil-cost` sets how many levels each level counts as in the anvil cost.
 
 `drag-and-drop` works the same way as on custom enchantments.
 
