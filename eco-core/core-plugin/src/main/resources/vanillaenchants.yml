@@ -26,6 +26,7 @@ protection:
   enchantable: true
   #max-level: 6 # Custom max level to override for the enchantment. Raise it, but lowering it may cause bugs.
   #conflicts: [] # Custom conflicts to override for the enchantment. Add or remove conflicts as you please.
+  #anvil-cost: 1 # How many levels each level of the enchantment counts as in the anvil cost. Whole number, 1 or higher.
   drag-and-drop:
     enabled: false
 
