@@ -1,94 +1,110 @@
 package wiki.ecohub.ecoenchants.display
 
-import wiki.ecohub.config.Config
 import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.rules.holder.get
 
 /** The `display` options in config.yml, read on access so a reload takes effect at once. */
-@Suppress("TooManyFunctions")
 class DisplaySettings(private val plugin: EcoPlugin) {
-    private val config: Config
-        get() = plugin.configYml
+    val collapse = CollapseSettings(plugin)
+    val descriptions = DescriptionSettings(plugin)
+    val books = BookSettings(plugin)
+    val levels = LevelSettings(plugin)
+    val sorting = SortSettings(plugin)
 
     val enabled: Boolean
-        get() = config.getBool("display.enabled")
+        get() = plugin.configYml.getBool("display.enabled")
 
     val requireEnchantable: Boolean
-        get() = config.getBool("display.require-enchantable")
-
-    val collapseEnabled: Boolean
-        get() = config.getBool("display.collapse.enabled")
-
-    val collapseThreshold: Int
-        get() = config.getInt("display.collapse.threshold")
-
-    val collapsePerLine: Int
-        get() = config.getInt("display.collapse.per-line")
-
-    val collapseDelimiter: String
-        get() = config.getFormattedString("display.collapse.delimiter")
-
-    val descriptionsEnabled: Boolean
-        get() = config.getBool("display.descriptions.enabled")
-
-    val descriptionsThreshold: Int
-        get() = config.getInt("display.descriptions.threshold")
-
-    val descriptionFormat: String
-        get() = config.getString("display.descriptions.format")
-
-    val descriptionWordWrap: Int
-        get() = config.getInt("display.descriptions.word-wrap")
-
-    val bookTargetsEnabled: Boolean
-        get() = config.getBool("display.book-targets.enabled")
-
-    val bookTargetsFormat: String
-        get() = config.getFormattedString("display.book-targets.format")
-
-    val bookPriceEnabled: Boolean
-        get() = config.getBool("display.book-drag-and-drop-price.enabled")
-
-    val bookPriceFormat: String
-        get() = config.getFormattedString("display.book-drag-and-drop-price.format")
+        get() = plugin.configYml.getBool("display.require-enchantable")
 
     val enchantmentsBelowLore: Boolean
-        get() = config.getBool("display.enchantments-below-lore")
-
-    val numeralsEnabled: Boolean
-        get() = config.getBool("display.numerals.enabled")
-
-    val numeralsThreshold: Int
-        get() = config.getInt("display.numerals.threshold")
+        get() = plugin.configYml.getBool("display.enchantments-below-lore")
 
     val notMetFormat: String
-        get() = config.getString("display.not-met.format")
+        get() = plugin.configYml.getString("display.not-met.format")
+}
 
-    val aboveMaxLevelEnabled: Boolean
-        get() = config.getBool("display.above-max-level.enabled")
+/** How many enchantments share one lore line. */
+class CollapseSettings(private val plugin: EcoPlugin) {
+    val enabled: Boolean
+        get() = plugin.configYml.getBool("display.collapse.enabled")
 
-    val aboveMaxLevelFormat: String
-        get() = config.getString("display.above-max-level.format")
+    val threshold: Int
+        get() = plugin.configYml.getInt("display.collapse.threshold")
 
-    val aboveMaxLevelOnlyLevel: Boolean
-        get() = config.getBool("display.above-max-level.level-only")
+    val perLine: Int
+        get() = plugin.configYml.getInt("display.collapse.per-line")
 
-    val sortByRarity: Boolean
-        get() = config.getBool("display.sort.rarity")
+    val delimiter: String
+        get() = plugin.configYml.getFormattedString("display.collapse.delimiter")
+}
 
-    val sortByType: Boolean
-        get() = config.getBool("display.sort.type")
+/** The description under each enchantment. */
+class DescriptionSettings(private val plugin: EcoPlugin) {
+    val enabled: Boolean
+        get() = plugin.configYml.getBool("display.descriptions.enabled")
 
-    val sortByLength: Boolean
-        get() = config.getBool("display.sort.length")
+    val threshold: Int
+        get() = plugin.configYml.getInt("display.descriptions.threshold")
 
-    val typeOrder: List<String>
-        get() = config.getStrings("display.sort.type-order")
+    val format: String
+        get() = plugin.configYml.getString("display.descriptions.format")
 
-    val rarityOrder: List<String>
-        get() = config.getStrings("display.sort.rarity-order")
+    val wordWrap: Int
+        get() = plugin.configYml.getInt("display.descriptions.word-wrap")
+}
+
+/** What enchanted books show on top of their enchantments. */
+class BookSettings(private val plugin: EcoPlugin) {
+    val targetsEnabled: Boolean
+        get() = plugin.configYml.getBool("display.book-targets.enabled")
+
+    val targetsFormat: String
+        get() = plugin.configYml.getFormattedString("display.book-targets.format")
+
+    val priceEnabled: Boolean
+        get() = plugin.configYml.getBool("display.book-drag-and-drop-price.enabled")
+
+    val priceFormat: String
+        get() = plugin.configYml.getFormattedString("display.book-drag-and-drop-price.format")
 
     /** If an enchanted book takes its look from its rarity before its type. */
-    val bookItemPrefersRarity: Boolean
-        get() = config.getString("display.book-item.priority").equals("rarity", ignoreCase = true)
+    val prefersRarity: Boolean
+        get() = plugin.configYml.getString("display.book-item.priority").equals("rarity", ignoreCase = true)
+}
+
+/** How the level after an enchantment's name is written. */
+class LevelSettings(private val plugin: EcoPlugin) {
+    val numeralsEnabled: Boolean
+        get() = plugin.configYml.getBool("display.numerals.enabled")
+
+    val numeralsThreshold: Int
+        get() = plugin.configYml.getInt("display.numerals.threshold")
+
+    val aboveMaxEnabled: Boolean
+        get() = plugin.configYml.getBool("display.above-max-level.enabled")
+
+    val aboveMaxFormat: String
+        get() = plugin.configYml.getString("display.above-max-level.format")
+
+    val aboveMaxOnlyLevel: Boolean
+        get() = plugin.configYml.getBool("display.above-max-level.level-only")
+}
+
+/** The order enchantments are listed in. */
+class SortSettings(private val plugin: EcoPlugin) {
+    val byRarity: Boolean
+        get() = plugin.configYml.getBool("display.sort.rarity")
+
+    val byType: Boolean
+        get() = plugin.configYml.getBool("display.sort.type")
+
+    val byLength: Boolean
+        get() = plugin.configYml.getBool("display.sort.length")
+
+    val typeOrder: List<String>
+        get() = plugin.configYml.getStrings("display.sort.type-order")
+
+    val rarityOrder: List<String>
+        get() = plugin.configYml.getStrings("display.sort.rarity-order")
 }

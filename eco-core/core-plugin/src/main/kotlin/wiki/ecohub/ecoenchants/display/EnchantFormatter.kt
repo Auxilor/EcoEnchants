@@ -55,8 +55,8 @@ class EnchantFormatter(private val settings: DisplaySettings) {
 
     fun description(enchant: EcoEnchantLike, level: Int, player: Player? = null): List<String> =
         descriptionCache.get(DisplayableEnchant(enchant, level)) {
-            val descriptionFormat = settings.descriptionFormat
-            val wrap = settings.descriptionWordWrap
+            val descriptionFormat = settings.descriptions.format
+            val wrap = settings.descriptions.wordWrap
 
             enchant.getRawDescription(level, player).flatMap { line ->
                 val formattedLine = resetTags.fold(descriptionFormat + line) { formatted, tag ->
@@ -68,7 +68,7 @@ class EnchantFormatter(private val settings: DisplaySettings) {
         }
 
     private fun buildName(enchant: EcoEnchantLike, level: Int, showNotMet: Boolean): String {
-        val numerals = settings.numeralsEnabled && level <= settings.numeralsThreshold
+        val numerals = settings.levels.numeralsEnabled && level <= settings.levels.numeralsThreshold
 
         val typeFormat = enchant.type.format
         val name = enchant.rawDisplayName
@@ -78,11 +78,11 @@ class EnchantFormatter(private val settings: DisplaySettings) {
         val notMetFormat = if (showNotMet) settings.notMetFormat else ""
 
         val formatted = when {
-            settings.aboveMaxLevelEnabled && level > enchant.maximumLevel && settings.aboveMaxLevelOnlyLevel ->
-                "$typeFormat$notMetFormat$name ${settings.aboveMaxLevelFormat}$number"
+            settings.levels.aboveMaxEnabled && level > enchant.maximumLevel && settings.levels.aboveMaxOnlyLevel ->
+                "$typeFormat$notMetFormat$name ${settings.levels.aboveMaxFormat}$number"
 
-            settings.aboveMaxLevelEnabled && level > enchant.maximumLevel ->
-                "${settings.aboveMaxLevelFormat}$notMetFormat$name $number"
+            settings.levels.aboveMaxEnabled && level > enchant.maximumLevel ->
+                "${settings.levels.aboveMaxFormat}$notMetFormat$name $number"
 
             dontShowNumber -> "$typeFormat$notMetFormat$name"
 

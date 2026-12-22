@@ -39,9 +39,9 @@ class EnchantLoreBuilder(
             DisplayableEnchant(wrapped, level) to formatter.name(wrapped, level, showNotMet = notMet.showNotMet)
         }
 
-        val enchantLines = if (settings.collapseEnabled && sorted.size > settings.collapseThreshold) {
-            formattedNames.chunked(settings.collapsePerLine) { chunk ->
-                chunk.joinToString(settings.collapseDelimiter) { it.second }.toComponent()
+        val enchantLines = if (settings.collapse.enabled && sorted.size > settings.collapse.threshold) {
+            formattedNames.chunked(settings.collapse.perLine) { chunk ->
+                chunk.joinToString(settings.collapse.delimiter) { it.second }.toComponent()
             }
         } else {
             formattedNames.flatMap { (displayable, name) ->
@@ -66,8 +66,8 @@ class EnchantLoreBuilder(
     }
 
     private fun descriptionLines(displayable: DisplayableEnchant, player: Player?, count: Int): List<Component> {
-        val shouldDescribe = settings.descriptionsEnabled &&
-            count <= settings.descriptionsThreshold &&
+        val shouldDescribe = settings.descriptions.enabled &&
+            count <= settings.descriptions.threshold &&
             player?.let { descriptions.seesDescriptions(it) } != false
 
         return if (shouldDescribe) {
@@ -87,9 +87,9 @@ class EnchantLoreBuilder(
         }
 
         return buildList {
-            if (settings.bookTargetsEnabled && enchant.targets.isNotEmpty()) {
+            if (settings.books.targetsEnabled && enchant.targets.isNotEmpty()) {
                 add(
-                    settings.bookTargetsFormat
+                    settings.books.targetsFormat
                         .replace(
                             oldValue = "%targets%",
                             newValue = enchant.targets.joinToString(", ") { it.displayName }
@@ -98,9 +98,9 @@ class EnchantLoreBuilder(
                 )
             }
 
-            if (settings.bookPriceEnabled && player != null && dragAndDrop.isEnabled(enchant)) {
+            if (settings.books.priceEnabled && player != null && dragAndDrop.isEnabled(enchant)) {
                 add(
-                    settings.bookPriceFormat
+                    settings.books.priceFormat
                         .replace(oldValue = "%price%", newValue = dragAndDrop.priceDisplay(enchant, player, level))
                         .toComponent()
                 )

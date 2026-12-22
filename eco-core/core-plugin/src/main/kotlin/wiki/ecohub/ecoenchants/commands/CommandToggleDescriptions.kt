@@ -11,7 +11,7 @@ internal fun CommandBuilder<CommandSender>.toggleDescriptionsCommand(services: C
         toggle = services.descriptions.toggle,
         enabledKey = "enabled-descriptions",
         disabledKey = "disabled-descriptions",
-        available = { services.displaySettings.descriptionsEnabled },
+        available = { services.displaySettings.descriptions.enabled },
         unavailableKey = "descriptions-disabled"
     )
 }

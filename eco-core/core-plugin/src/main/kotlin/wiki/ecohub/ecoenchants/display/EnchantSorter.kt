@@ -21,15 +21,16 @@ class EnchantSorter(
 
     fun reload() {
         sorters = buildList {
-            if (settings.sortByRarity) {
-                add(groupedSorter(settings.rarityOrder.mapNotNull { rarities.get(it) }) { wrap(it).enchantmentRarity })
+            if (settings.sorting.byRarity) {
+                val order = settings.sorting.rarityOrder.mapNotNull { rarities.get(it) }
+                add(groupedSorter(order) { wrap(it).enchantmentRarity })
             }
 
-            if (settings.sortByType) {
-                add(groupedSorter(settings.typeOrder.mapNotNull { types.get(it) }) { wrap(it).type })
+            if (settings.sorting.byType) {
+                add(groupedSorter(settings.sorting.typeOrder.mapNotNull { types.get(it) }) { wrap(it).type })
             }
 
-            if (settings.sortByLength) {
+            if (settings.sorting.byLength) {
                 add(EnchantmentSorter { enchantments, _ -> enchantments.sortedBy { plainName(wrap(it))?.length ?: 0 } })
             }
         }

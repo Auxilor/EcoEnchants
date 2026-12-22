@@ -76,7 +76,7 @@ class BookItemDisplay(
         hasItemComponents && (hasItemModel() || hasTooltipStyle()) || hasAnyModelData() || hasEnchantmentGlintOverride()
 
     private fun bookItemFor(enchant: EcoEnchantLike): ItemStack? =
-        if (settings.bookItemPrefersRarity) {
+        if (settings.books.prefersRarity) {
             enchant.enchantmentRarity.bookItem ?: enchant.type.bookItem
         } else {
             enchant.type.bookItem ?: enchant.enchantmentRarity.bookItem
