@@ -4,6 +4,7 @@ import wiki.ecohub.ecoenchants.enchants.service.EcoEnchant
 import org.bukkit.Bukkit
 import org.bukkit.permissions.Permission
 import org.bukkit.permissions.PermissionDefault
+import wiki.ecohub.core.platform.registerPermission
 
 private const val WILDCARD = "ecoenchants.fromtable.*"
 
@@ -17,7 +18,7 @@ class EnchantPermissions {
                 WILDCARD,
                 "Allows getting all enchantments from an Enchanting Table",
                 PermissionDefault.TRUE
-            ).also { pluginManager.addPermission(it) }
+            ).also { pluginManager.registerPermission(it) }
 
             val permission = Permission(
                 "ecoenchants.fromtable.${enchant.id}",
@@ -25,8 +26,7 @@ class EnchantPermissions {
                 PermissionDefault.TRUE
             )
 
-            permission.addParent(wildcard, true)
-            pluginManager.addPermission(permission)
+            pluginManager.registerPermission(permission, wildcard)
         }
     }
 }
