@@ -1,0 +1,253 @@
+# Polish text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&a&lEcoEnchants &r&8» &r"
+  no-permission: "&cNie masz uprawnień, aby to zrobić!"
+  not-player: "&cTę komendę może wykonać tylko gracz"
+  invalid-command: "&cNieznana podkomenda!"
+  reloaded: "Przeładowano w %time%ms! Załadowano zaklęć: %count%. &cWyjdź i wejdź ponownie, jeśli dodano zaklęcia, inaczej zostaniesz wyrzucony. Niektóre zmiany mogą wymagać restartu serwera."
+  invalid-player: "&cNieprawidłowy gracz!"
+  requires-player: "&cWymaga gracza!"
+  enabled-descriptions: "&fOpisy zaklęć zostały &awłączone&f!"
+  disabled-descriptions: "&fOpisy zaklęć zostały &cwyłączone&f!"
+  descriptions-disabled: "&cOpisy zaklęć są wyłączone na tym serwerze."
+  not-found: "&cNie znaleziono zaklęcia o nazwie: &f%name%."
+  missing-enchant: "&cMusisz podać zaklęcie!"
+  gave-random-book: "&fDano graczowi &a%player%&f losową księgę (&r%enchantment%&f)!"
+  no-enchantments-found: "&cNie znaleziono żadnych zaklęć!"
+  invalid-levels: "&cMinimalny poziom nie może być wyższy niż maksymalny!"
+  invalid-enchantment: "&cNieprawidłowe zaklęcie!"
+  invalid-level: "&cNieprawidłowy poziom!"
+  invalid-amount: "&cNieprawidłowa ilość!"
+  gave-book: "&fDano graczowi &a%player%&f %amount%x księgę (&r%enchantments%&f)!"
+  added-enchant: "&fDodano &a%enchant%&f do przedmiotu w ręce gracza &a%player%&f!"
+  removed-enchant: "&fUsunięto &a%enchant%&f z przedmiotu w ręce gracza &a%player%&f!"
+
+
+all: "Wszystkie"
+no-conflicts: "Brak konfliktów"
+all-conflicts: "Wszystkie inne zaklęcia"
+no-required: "Brak wymagań"
+
+tradeable:
+  "true": "&aTak"
+  "false": "&cNie"
+
+enchantable:
+  "true": "&aTak"
+  "false": "&cNie"
+
+drag-and-drop:
+  "true": "&aTak"
+  "false": "&cNie"
+
+discoverable:
+  "true": "&aTak"
+  "false": "&cNie"
+  chests:
+    "true": "&aTak"
+    "false": "&cNie"
+  fishing:
+    "true": "&aTak"
+    "false": "&cNie"
+  mob-drops:
+    "true": "&aTak"
+    "false": "&cNie"
+  raids:
+    "true": "&aTak"
+    "false": "&cNie"
+
+configs:
+  config:
+    display:
+      book-targets:
+        format: "&7Dotyczy: &e%targets%"
+      book-drag-and-drop-price:
+        format: "&7Koszt przeciągnięcia: &e%price%"
+    enchantinfo:
+      item:
+        lore:
+          - ""
+          - "&fMaks. poziom: &a%max_level%"
+          - "&fRzadkość: &a%rarity%"
+          - "&fDotyczy: &a%targets%"
+          - "&fKoliduje z: &a%conflicts%"
+          - "&fWymaga: &a%required%"
+          - ""
+          - "&fDo wymiany: &a%tradeable%"
+          - "&fDo znalezienia: &a%discoverable%"
+          - "&fDo znalezienia (skrzynie): &a%discoverable_chests%"
+          - "&fDo znalezienia (łowienie): &a%discoverable_fishing%"
+          - "&fDo znalezienia (moby): &a%discoverable_mob_drops%"
+          - "&fDo znalezienia (najazdy): &a%discoverable_raids%"
+          - "&fDo zaklęcia: &a%enchantable%"
+          - "&fPrzeciągnij i upuść: &a%drag_and_drop%"
+    enchant-gui:
+      title: "Zaklęcia &7(%page%/%max_page%)"
+      info:
+        name: "&aJak tego używać?"
+        lore:
+          - "&fUmieść przedmiot w slocie na górze,"
+          - "&fa wszystkie zaklęcia, które możesz"
+          - "&fdodać do tego przedmiotu, pojawią się"
+          - "&fw obszarze poniżej!"
+      page-change:
+        forwards:
+          name:
+            active: "&fNastępna strona"
+            inactive: "&7Następna strona"
+        backwards:
+          name:
+            active: "&fPoprzednia strona"
+            inactive: "&7Poprzednia strona"
+      close-button:
+        name: "&cZamknij"
+      back-button:
+        name: "&fPowrót do grup"
+    group-gui:
+      title: "Grupy zaklęć"
+  vanillaenchants:
+    protection:
+      name: "Ochrona"
+      description: "Zmniejsza otrzymywane obrażenia o &a%placeholder%%"
+    fire_protection:
+      name: "Ochrona przed ogniem"
+      description: "Zmniejsza otrzymywane obrażenia od ognia o &a%damage%%&r i czas palenia się o &a%time%%"
+    feather_falling:
+      name: "Łagodny upadek"
+      description: "Zmniejsza obrażenia od upadku o &a%placeholder%%"
+    blast_protection:
+      name: "Ochrona przed wybuchem"
+      description: "Zmniejsza otrzymywane obrażenia od wybuchów o &a%damage%%&r i odrzut od wybuchów o &a%knockback%%"
+    projectile_protection:
+      name: "Ochrona przed pociskami"
+      description: "Zmniejsza otrzymywane obrażenia od pocisków o &a%placeholder%%"
+    respiration:
+      name: "Oddychanie"
+      description: "Wydłuża czas oddychania pod wodą o &a%seconds%&r s i daje &a%chance%%&r szansy na zignorowanie obrażeń od tonięcia"
+    aqua_affinity:
+      name: "Wydajność pod wodą"
+      description: "Usuwa spowolnienie kopania pod wodą"
+    thorns:
+      name: "Ciernie"
+      description: "Daje &a%placeholder%%&r szansy na odbicie części otrzymanych obrażeń w atakującego"
+    depth_strider:
+      name: "Głębinowy wędrowiec"
+      description: "Zmniejsza spowolnienie ruchu pod wodą o &a%placeholder%%"
+    frost_walker:
+      name: "Mroźny piechur"
+      description: "Zamienia wodę w promieniu &a%placeholder%&r bloków wokół gracza w lód"
+    binding_curse:
+      name: "Klątwa uwiązania"
+      description: "Przedmiotów nie można zdjąć ze slotów zbroi"
+    sharpness:
+      name: "Ostrość"
+      description: "Zadaje &a%placeholder%&r dodatkowych obrażeń w walce wręcz"
+    smite:
+      name: "Pogromca nieumarłych"
+      description: "Daje &a%placeholder%&r dodatkowych obrażeń w walce wręcz przeciw nieumarłym"
+    bane_of_arthropods:
+      name: "Zmora stawonogów"
+      description: "Daje &a%damage%&r dodatkowych obrażeń w walce wręcz przeciw stawonogom i do &a%seconds%&r s Spowolnienia IV"
+    knockback:
+      name: "Odrzut"
+      description: "Zwiększa odrzut ataków o &a%placeholder%%"
+    fire_aspect:
+      name: "Zaklęty ogień"
+      description: "Podpala przeciwników na &a4&r s, zadając &a%placeholder%&r obrażeń za każdy tik ognia"
+    looting:
+      name: "Grabież"
+      description: "Zwiększa maksymalną liczbę zwykłych łupów o &a%common%&r, a szansę na rzadkie łupy o &a%rare%%"
+    sweeping:
+      name: "Szerokie ostrze"
+      description: "Zwiększa obrażenia ataków zamaszystych o &a%placeholder%%"
+    sweeping_edge:
+      name: "Szerokie ostrze"
+      description: "Zwiększa obrażenia ataków zamaszystych o &a%placeholder%%"
+    efficiency:
+      name: "Wydajność"
+      description: "Zwiększa szybkość kopania o &a%placeholder%%"
+    silk_touch:
+      name: "Jedwabny dotyk"
+      description: "Wykopane bloki wypadają w niezmienionej postaci"
+    unbreaking:
+      name: "Niezniszczalność"
+      description: "Zwiększa wytrzymałość przedmiotu &a%placeholder%x"
+    fortune:
+      name: "Szczęście"
+      description: "Daje premię &a%placeholder%%&r do niektórych łupów z bloków"
+    power:
+      name: "Moc"
+      description: "Daje premię &a%placeholder%%&r do obrażeń strzał"
+    punch:
+      name: "Uderzenie"
+      description: "Zwiększa odrzut strzał o &a%placeholder%&r bloków"
+    flame:
+      name: "Płomień"
+      description: "Strzały podpalają cel, zadając &a5&r obrażeń od ognia"
+    infinity:
+      name: "Nieskończoność"
+      description: "Zwykłe strzały nie są zużywane przy strzale"
+    luck_of_the_sea:
+      name: "Morska fortuna"
+      description: "Zwiększa szansę na wyłowienie skarbów o &a%placeholder%%"
+    lure:
+      name: "Przynęta"
+      description: "Skraca czas oczekiwania przy łowieniu o &a%placeholder%&r s"
+    loyalty:
+      name: "Lojalność"
+      description: "Trójząb wraca po rzuceniu"
+    impaling:
+      name: "Przebicie"
+      description: "Zadaje &a%placeholder%&r dodatkowych obrażeń morskim mobom"
+    riptide:
+      name: "Torpeda"
+      description: "Trójząb wyrzuca gracza, gdy rzuci nim w wodzie lub w deszczu"
+    channeling:
+      name: "Porażenie"
+      description: "Przywołuje piorun w miejscu upadku trójzębu podczas burzy"
+    multishot:
+      name: "Wielostrzał"
+      description: "Wystrzeliwuje 3 strzały zamiast 1"
+    quick_charge:
+      name: "Szybkie ładowanie"
+      description: "Skraca czas napinania kuszy o &a%placeholder%&r s"
+    piercing:
+      name: "Przeszycie"
+      description: "Strzały przebijają &a%placeholder%&r istot"
+    mending:
+      name: "Naprawa"
+      description: "Naprawia przedmiot podczas zbierania kul doświadczenia"
+    vanishing_curse:
+      name: "Klątwa znikania"
+      description: "Przedmiot znika po śmierci"
+    soul_speed:
+      name: "Prędkość dusz"
+      description: "Zwiększa szybkość chodzenia po piasku i ziemi dusz o &a%placeholder%%"
+    swift_sneak:
+      name: "Przemykanie"
+      description: "Zmniejsza spowolnienie podczas skradania o &a%placeholder%%"
+    density:
+      name: "Masywność"
+      description: "Zadaje &a%placeholder%&r dodatkowych obrażeń za każdy blok spadania"
+    breach:
+      name: "Przedarcie"
+      description: "Zmniejsza skuteczność zbroi celu o &a%placeholder%%"
+    wind_burst:
+      name: "Wicher"
+      description: "Mnoży odrzut w górę przy atakach z wyskoku o &a%placeholder%"
+    lunge:
+      name: "Pchnięcie"
+      description: "Wyrzuca cię do przodu o &a%placeholder%&r bloków na sekundę przy pchnięciach"
