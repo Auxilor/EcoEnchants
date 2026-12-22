@@ -62,7 +62,7 @@ class EnchantingTableListener(
         if (!accepted) {
             event.isCancelled = true
         } else if (item.type == Material.ENCHANTED_BOOK) {
-            plugin.scheduler.on(event.enchanter).run {
+            plugin.scheduler.onEntity(event.enchanter).run {
                 if (!event.isCancelled) {
                     applyStoredEnchants(event)
                 }

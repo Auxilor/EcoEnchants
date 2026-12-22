@@ -30,7 +30,7 @@ class GrindstoneListener(
     fun preGrindstone(event: InventoryClickEvent) {
         val inventory = event.view.topInventory as? GrindstoneInventory ?: return
 
-        plugin.scheduler.on(event.whoClicked).run {
+        plugin.scheduler.onEntity(event.whoClicked).run {
             keepEnchants(inventory, event)
         }
     }
@@ -40,7 +40,7 @@ class GrindstoneListener(
         val inventory = event.clickedInventory as? GrindstoneInventory
         val location = inventory?.takeIf { event.slot == RESULT_SLOT && it.hasEnchantedResult() }?.location ?: return
 
-        plugin.scheduler.at(location).runLater(1) {
+        plugin.scheduler.atLocation(location).runLater(1) {
             removeGrindstoneOrbs(location)
         }
     }
@@ -55,7 +55,7 @@ class GrindstoneListener(
     }
 
     private fun removeOwned(entity: Entity) {
-        plugin.scheduler.on(entity).run {
+        plugin.scheduler.onEntity(entity).run {
             entity.remove()
         }
     }

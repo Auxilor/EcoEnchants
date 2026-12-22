@@ -41,7 +41,7 @@ class TargetService(allDisplayName: () -> String) {
     fun get(id: String?): EnchantmentTarget? = id?.let { registry[it] }
 
     /** If [item] is a book or any target matches it. */
-    fun isEnchantable(item: ItemStack): Boolean = enchantableCache.get(HashedItem.of(item)) {
+    fun isEnchantable(item: ItemStack): Boolean = enchantableCache.get(HashedItem.from(item)) {
         targetsFor(item).isNotEmpty() || item.type == Material.BOOK || item.type == Material.ENCHANTED_BOOK
     }
 

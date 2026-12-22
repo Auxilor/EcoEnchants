@@ -56,7 +56,7 @@ class ApplicabilityService(
     }
 
     /** Every custom enchantment that can be applied to [item] as it is. */
-    fun applicableEnchantments(item: ItemStack): List<EcoEnchant> = applicableCache.get(HashedItem.of(item)) {
+    fun applicableEnchantments(item: ItemStack): List<EcoEnchant> = applicableCache.get(HashedItem.from(item)) {
         enchants.all().filter { enchant -> enchant.canEnchantItem(item) }
     }
 

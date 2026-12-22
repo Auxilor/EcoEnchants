@@ -88,7 +88,7 @@ import wiki.ecohub.game.item.enchant.CustomEnchantments
 import wiki.ecohub.modules.menus.drag.DragAndDropHandlers
 import wiki.ecohub.provider.ExternalProviderLoader
 import wiki.ecohub.provider.metrics.EcoMetricsChart
-import wiki.ecohub.rules.holder.registerHolderPlaceholderProvider
+import wiki.ecohub.rules.holder.registerHolderPlaceholders
 import wiki.ecohub.rules.holder.registerHolderProvider
 import wiki.ecohub.ui.display.DisplayModule
 
@@ -197,7 +197,7 @@ class EcoEnchantsPlugin : EcoPlugin() {
 
         registerHolderProvider(holderProvider)
 
-        registerHolderPlaceholderProvider<EcoEnchantLevel> { enchantLevel, _ ->
+        registerHolderPlaceholders<EcoEnchantLevel> { enchantLevel, _ ->
             listOf(
                 NamedValue("level", enchantLevel.level),
             )

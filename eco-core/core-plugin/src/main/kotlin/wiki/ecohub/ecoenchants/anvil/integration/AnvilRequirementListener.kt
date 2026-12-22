@@ -34,7 +34,7 @@ class AnvilRequirementListener(
 
         val inventory = event.inventory
 
-        plugin.scheduler.on(player).run {
+        plugin.scheduler.onEntity(player).run {
             removeReplacedFromResult(inventory)
         }
     }

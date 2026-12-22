@@ -41,7 +41,7 @@ class TriggerEnchantType(
     fun handleLevelling(event: EnchantItemEvent) {
         val player = event.enchanter
 
-        plugin.scheduler.on(player).runLater({
+        plugin.scheduler.onEntity(player).runLater({
             if (
                 event.item.fast().getEnchants(true).keys
                     .map { enchants.wrap(it) }
