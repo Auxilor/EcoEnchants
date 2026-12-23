@@ -2,6 +2,7 @@ package wiki.ecohub.ecoenchants.enchants.ui
 
 import wiki.ecohub.ecoenchants.display.EnchantSorter
 import wiki.ecohub.ecoenchants.enchants.service.ApplicabilityService
+import wiki.ecohub.ecoenchants.enchants.service.EcoEnchantLike
 import wiki.ecohub.ecoenchants.enchants.service.EnchantService
 import wiki.ecohub.ecoenchants.enchants.service.GuiEnchantmentService
 import org.bukkit.Material
@@ -28,14 +29,18 @@ class EnchantListRender(
     private val guiEnchantments: GuiEnchantmentService,
     private val enchants: EnchantService,
     private val applicability: ApplicabilityService,
-    private val sorter: EnchantSorter
+    private val sorter: EnchantSorter,
+    private val filters: GuiItemFilters
 ) {
     fun render(player: Player, menu: Menu, captiveRow: Int, captiveColumn: Int) {
         val atCaptive = menu.getCaptiveItem(player, row = captiveRow, column = captiveColumn)
-        val item = atCaptive?.takeIf { !it.isEcoEmpty && it.type != Material.BOOK }
+            ?.takeUnless { it.isEcoEmpty }
+        val visible = visibleTo(player)
+        val picked = atCaptive?.let { filters.pick(it, visible) }
+        val item = atCaptive?.takeIf { picked != null || it.type != Material.BOOK }
 
         val groupId = menu.getState<String>(player, GROUP_STATE)
-        val listed = listedEnchants(player, item)
+        val listed = picked?.let(::sorted) ?: listedEnchants(visible, item)
         val filteredEnchants = if (groupId != null) inGroup(listed, groupId) else listed
 
         menu.setState(player, ENCHANTS_STATE, filteredEnchants.map { enchants.wrap(it) })
@@ -54,18 +59,23 @@ class EnchantListRender(
         }
     }
 
-    private fun listedEnchants(player: Player, item: ItemStack?): List<Enchantment> {
+    private fun visibleTo(player: Player): List<EcoEnchantLike> {
         val canSeeHidden = player.hasPermission("ecoenchants.seehidden")
-        val visible = guiEnchantments.values().filter { !it.isHiddenFromGui || canSeeHidden }
 
-        return if (item == null) {
-            sorter.sortForDisplay(visible.map { it.enchantment })
+        return guiEnchantments.values().filter { !it.isHiddenFromGui || canSeeHidden }
+    }
+
+    private fun listedEnchants(visible: List<EcoEnchantLike>, item: ItemStack?): List<Enchantment> =
+        if (item == null) {
+            sorted(visible)
         } else {
-            sorter.sortForDisplay(visible.filter { applicability.isApplicableTo(it, item) }.map { it.enchantment })
+            sorted(visible.filter { applicability.isApplicableTo(it, item) })
                 .subtract(item.fast().getEnchants().keys)
                 .toList()
         }
-    }
+
+    private fun sorted(enchants: List<EcoEnchantLike>): List<Enchantment> =
+        sorter.sortForDisplay(enchants.map { it.enchantment })
 
     private fun inGroup(enchantments: List<Enchantment>, groupId: String): List<Enchantment> {
         val groupBy = config.getString("enchant-gui.group-by")

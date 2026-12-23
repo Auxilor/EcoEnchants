@@ -1,17 +1,22 @@
 package wiki.ecohub.ecoenchants.core.api
 
+import wiki.ecohub.ecoenchants.api.menu.EnchantGuiFilter
 import wiki.ecohub.ecoenchants.display.DescriptionToggle
 import wiki.ecohub.ecoenchants.enchants.service.EcoEnchantLike
 import wiki.ecohub.ecoenchants.enchants.ui.EnchantMenus
+import wiki.ecohub.ecoenchants.enchants.ui.GuiItemFilters
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
 import org.bukkit.OfflinePlayer
 import org.bukkit.entity.Player
+import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import wiki.ecohub.game.entity.player.PlayerToggle
+import java.util.function.Predicate
 
 internal class PlayerApiTests {
     @Test
@@ -19,7 +24,7 @@ internal class PlayerApiTests {
         val menus = mockk<EnchantMenus>(relaxed = true)
         val player = mockk<Player>()
 
-        MenusApi(menus, mockk()).openEnchantGui(player)
+        MenusApi(menus, mockk(), mockk()).openEnchantGui(player)
 
         verify { menus.openGUI(player) }
     }
@@ -30,9 +35,21 @@ internal class PlayerApiTests {
         val player = mockk<Player>()
         val enchant = mockk<EcoEnchantLike>()
 
-        MenusApi(menus, mockk()).openInfoGui(player, EnchantInfoView(enchant), 3)
+        MenusApi(menus, mockk(), mockk()).openInfoGui(player, EnchantInfoView(enchant), 3)
 
         verify { menus.openInfoGUI(player, enchant, 3) }
+    }
+
+    @Test
+    fun addsAndRemovesGuiFilters() {
+        val filters = GuiItemFilters()
+        val api = MenusApi(mockk(), mockk(), filters)
+        val filter = EnchantGuiFilter { Predicate { true } }
+
+        api.addGuiFilter(filter)
+        assertEquals(emptyList<EcoEnchantLike>(), filters.pick(mockk(), emptyList()))
+        api.removeGuiFilter(filter)
+        assertNull(filters.pick(mockk(), emptyList()))
     }
 
     @Test
