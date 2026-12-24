@@ -49,6 +49,8 @@ object EcoEnchants : RegistrableCategory<EcoEnchant>("enchant", "enchants") {
         sendPrompts()
 
         CustomEnchantments.freezeRegistry()
+
+        registerTablePermissions(values().map { it.id })
     }
 
     override fun acceptPreloadConfig(plugin: LibreforgePlugin, id: String, config: Config) {

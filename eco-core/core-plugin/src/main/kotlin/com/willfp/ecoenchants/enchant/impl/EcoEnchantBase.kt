@@ -17,11 +17,8 @@ import com.willfp.ecoenchants.type.EnchantmentTypes
 import com.willfp.libreforge.SilentViolationContext
 import com.willfp.libreforge.ViolationContext
 import com.willfp.libreforge.conditions.Conditions
-import org.bukkit.Bukkit
 import org.bukkit.NamespacedKey
 import org.bukkit.enchantments.Enchantment
-import org.bukkit.permissions.Permission
-import org.bukkit.permissions.PermissionDefault
 import org.jetbrains.annotations.ApiStatus.Internal
 import java.util.concurrent.ConcurrentHashMap
 
@@ -116,32 +113,6 @@ abstract class EcoEnchantBase(
         PlayerlessPlaceholder(plugin, "${id}_name") {
             this.getFormattedName(0, false)
         }.register()
-
-        // Setup permissions
-        if (Bukkit.getPluginManager().getPermission("ecoenchants.fromtable.$id") == null) {
-            val permission = Permission(
-                "ecoenchants.fromtable.$id",
-                "Allows getting $id from an Enchanting Table",
-                PermissionDefault.TRUE
-            )
-
-            if (Bukkit.getPluginManager().getPermission("ecoenchants.fromtable.*") == null) {
-                Bukkit.getPluginManager().addPermission(
-                    Permission(
-                        "ecoenchants.fromtable.*",
-                        "Allows getting all enchantments from an Enchanting Table",
-                        PermissionDefault.TRUE
-                    )
-                )
-            }
-
-            permission.addParent(
-                Bukkit.getPluginManager().getPermission("ecoenchants.fromtable.*")!!,
-                true
-            )
-
-            Bukkit.getPluginManager().addPermission(permission)
-        }
     }
 
     /**
