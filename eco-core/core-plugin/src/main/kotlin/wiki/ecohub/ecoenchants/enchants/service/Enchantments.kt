@@ -8,6 +8,14 @@ import wiki.ecohub.rules.holder.get
 val Enchantment.ecoEnchant: EcoEnchant?
     get() = this.customEnchantment as? EcoEnchant
 
-/** Get if either enchantment conflicts with the other. */
+/**
+ * Get if either enchantment conflicts with the other.
+ *
+ * Custom enchantments are asked directly: Spigot doesn't know their conflicts, and says that every
+ * enchantment conflicts with itself.
+ */
 fun Enchantment.conflictsWithDeep(other: Enchantment): Boolean =
-    this.conflictsWith(other) || other.conflictsWith(this)
+    this.conflictsOneWayWith(other) || other.conflictsOneWayWith(this)
+
+private fun Enchantment.conflictsOneWayWith(other: Enchantment): Boolean =
+    ecoEnchant?.conflictsWith(other) ?: this.conflictsWith(other)
