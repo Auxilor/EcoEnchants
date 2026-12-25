@@ -43,6 +43,8 @@ class EcoEnchantsAnvilHandler(
 
     override fun maxLevel(enchant: Enchantment): Int = enchant.maxLevel
 
+    override fun anvilCost(enchant: Enchantment): Int = enchants.wrap(enchant).anvilCost
+
     override fun isBlocked(left: ItemStack?, right: ItemStack?): Boolean {
         val permanenceCurse = enchants.get("permanence_curse") ?: return false
         val enchantment = permanenceCurse.enchantment

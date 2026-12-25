@@ -60,6 +60,7 @@ required: # Enchantments that must be present first (optional), as id[:level] [r
   - unbreaking
 rarity: common # Rarity, from rarity.yml.
 max-level: 4 # Highest obtainable level.
+anvil-cost: 1 # Anvil cost per level (optional).
 
 # === Obtaining: how players can get it naturally ===
 tradeable: true # Buyable from villagers.
@@ -125,11 +126,14 @@ required: # Optional. IDs that must already be on the item before this can apply
   - unbreaking
 rarity: common # Rarity from rarity.yml. Affects coloring and how likely it rolls randomly.
 max-level: 4 # Highest level players can reach. Effects scale with %level% up to here.
+anvil-cost: 1 # Optional, defaults to 1. How many levels each level counts as in the anvil cost.
 dependencies: # Optional. Plugin names this enchantment needs. It does not load if any are missing.
   - WorldGuard
 ```
 
 Set `conflicts` to `all` or `everything` to conflict with every other enchantment. A `type` or `rarity` that does not exist falls back to the first one defined in `types.yml` or `rarity.yml`, without a warning.
+
+Raise `anvil-cost` to make an enchantment more expensive to apply in an anvil. See [Anvil cost per enchantment](advanced-configuration#anvil-cost-per-enchantment) for the formula.
 
 Each `required` entry is written as `id[:level] [remove]`. The level is the minimum level the item needs (1 if left out), and `remove` takes that enchantment off the item when this one is applied, which is useful for enchantments that upgrade or replace another:
 

@@ -96,6 +96,12 @@ interface EcoEnchantLike : EnchantObtainable {
     val targets: Set<EnchantmentTarget>
 
     /**
+     * How many levels each level counts as when pricing an anvil merge.
+     */
+    val anvilCost: Int
+        get() = config.getIntOrNull("anvil-cost")?.coerceAtLeast(1) ?: 1
+
+    /**
      * Get the raw description for the enchantment.
      */
     fun getRawDescription(level: Int, player: Player?): List<String> {
