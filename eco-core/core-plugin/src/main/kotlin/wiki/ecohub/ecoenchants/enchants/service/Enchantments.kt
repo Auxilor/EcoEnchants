@@ -9,13 +9,12 @@ val Enchantment.ecoEnchant: EcoEnchant?
     get() = this.customEnchantment as? EcoEnchant
 
 /**
- * Get if either enchantment conflicts with the other.
+ * Get if either enchantment conflicts with the other. An enchantment never conflicts with itself.
  *
- * Custom enchantments are asked directly: Spigot doesn't know their conflicts, and says that every
- * enchantment conflicts with itself.
+ * Custom enchantments are asked directly, as Spigot doesn't know their conflicts.
  */
 fun Enchantment.conflictsWithDeep(other: Enchantment): Boolean =
-    this.conflictsOneWayWith(other) || other.conflictsOneWayWith(this)
+    this != other && (this.conflictsOneWayWith(other) || other.conflictsOneWayWith(this))
 
 private fun Enchantment.conflictsOneWayWith(other: Enchantment): Boolean =
     ecoEnchant?.conflictsWith(other) ?: this.conflictsWith(other)
