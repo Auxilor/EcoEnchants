@@ -25,8 +25,10 @@ internal fun CommandBuilder<CommandSender>.giveRandomBookCommand(services: Comma
         executes {
             val player = player(0, "requires-player")
 
-            val filter = args.getOrNull(1)?.let { filterName ->
-                services.catalogue.types.get(filterName) ?: services.catalogue.rarities.get(filterName)
+            val filter = args.getOrNull(1)?.takeUnless { it == "all" }?.let { filterName ->
+                services.catalogue.types.get(filterName)
+                    ?: services.catalogue.rarities.get(filterName)
+                    ?: fail("no-enchantments-found")
             }
 
             val minLevel = intOrDefault(index = 2, default = 1)

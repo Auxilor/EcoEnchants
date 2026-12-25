@@ -29,6 +29,7 @@ messages:
   no-enchantments-found: "&cЗачарования не найдены!"
   invalid-levels: "&cМинимальный уровень не может быть выше максимального!"
   invalid-enchantment: "&cНеверное зачарование!"
+  must-hold-item: "&cДержи в руке предмет, который хочешь изменить!"
   invalid-level: "&cНеверный уровень!"
   invalid-amount: "&cНеверное количество!"
   gave-book: "&fИгроку &a%player%&f выдано книг: %amount%x (&r%enchantments%&f)!"

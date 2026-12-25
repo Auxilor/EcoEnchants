@@ -29,6 +29,7 @@ messages:
   no-enchantments-found: "&cNie znaleziono żadnych zaklęć!"
   invalid-levels: "&cMinimalny poziom nie może być wyższy niż maksymalny!"
   invalid-enchantment: "&cNieprawidłowe zaklęcie!"
+  must-hold-item: "&cTrzymaj przedmiot, który chcesz edytować!"
   invalid-level: "&cNieprawidłowy poziom!"
   invalid-amount: "&cNieprawidłowa ilość!"
   gave-book: "&fDano graczowi &a%player%&f %amount%x księgę (&r%enchantments%&f)!"

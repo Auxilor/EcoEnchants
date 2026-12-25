@@ -29,6 +29,7 @@ messages:
   no-enchantments-found: "&cKeine Verzauberungen gefunden!"
   invalid-levels: "&cDas minimale Level darf nicht höher als das maximale Level sein!"
   invalid-enchantment: "&cUngültige Verzauberung!"
+  must-hold-item: "&cHalte das Item, das du bearbeiten willst!"
   invalid-level: "&cUngültiges Level!"
   invalid-amount: "&cUngültige Menge!"
   gave-book: "&f&a%player%&f hat %amount%x Buch erhalten (&r%enchantments%&f)!"

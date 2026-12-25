@@ -29,6 +29,7 @@ messages:
   no-enchantments-found: "&cNessun incantesimo trovato!"
   invalid-levels: "&cIl livello minimo non può essere superiore al livello massimo!"
   invalid-enchantment: "&cIncantesimo non valido!"
+  must-hold-item: "&cTieni in mano l'oggetto che vuoi modificare!"
   invalid-level: "&cLivello non valido!"
   invalid-amount: "&cQuantità non valida!"
   gave-book: "&fHai dato a &a%player%&f %amount%x libro (&r%enchantments%&f)!"

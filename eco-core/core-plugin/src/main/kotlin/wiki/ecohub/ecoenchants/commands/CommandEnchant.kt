@@ -45,7 +45,7 @@ internal fun EcoPlugin.enchantCommand(services: CommandServices) =
 
 private fun setEnchantInHand(player: Player, enchant: Enchantment, level: Int): String {
     val item = player.inventory.itemInMainHand
-    val meta = item.itemMeta
+    val meta = item.itemMeta ?: return "must-hold-item"
 
     if (level > 0) {
         if (meta is EnchantmentStorageMeta) {

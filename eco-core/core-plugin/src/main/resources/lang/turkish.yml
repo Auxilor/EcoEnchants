@@ -29,6 +29,7 @@ messages:
   no-enchantments-found: "&cHiç büyü bulunamadı!"
   invalid-levels: "&cMinimum seviye maksimum seviyeden yüksek olamaz!"
   invalid-enchantment: "&cGeçersiz büyü!"
+  must-hold-item: "&cDüzenlemek istediğin eşyayı elinde tut!"
   invalid-level: "&cGeçersiz seviye!"
   invalid-amount: "&cGeçersiz miktar!"
   gave-book: "&f&a%player%&f oyuncusuna %amount%x kitap verildi (&r%enchantments%&f)!"

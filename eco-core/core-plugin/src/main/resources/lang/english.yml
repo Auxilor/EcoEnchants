@@ -29,6 +29,7 @@ messages:
   no-enchantments-found: "&cNo enchantments found!"
   invalid-levels: "&cMinimum level can't be higher than maximum level!"
   invalid-enchantment: "&cInvalid enchantment!"
+  must-hold-item: "&cHold the item you want to enchant!"
   invalid-level: "&cInvalid level!"
   invalid-amount: "&cInvalid amount!"
   gave-book: "&fGave &a%player%&f %amount%x book (&r%enchantments%&f)!"

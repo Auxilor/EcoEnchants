@@ -29,6 +29,7 @@ messages:
   no-enchantments-found: "&c未找到任何附魔！"
   invalid-levels: "&c最低等级不能高于最高等级！"
   invalid-enchantment: "&c无效的附魔！"
+  must-hold-item: "&c请手持你要编辑的物品！"
   invalid-level: "&c无效的等级！"
   invalid-amount: "&c无效的数量！"
   gave-book: "&f已给予 &a%player%&f %amount%x 附魔书（&r%enchantments%&f）！"

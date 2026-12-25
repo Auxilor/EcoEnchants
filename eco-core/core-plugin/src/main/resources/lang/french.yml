@@ -29,6 +29,7 @@ messages:
   no-enchantments-found: "&cAucun enchantement trouvé !"
   invalid-levels: "&cLe niveau minimum ne peut pas dépasser le niveau maximum !"
   invalid-enchantment: "&cEnchantement invalide !"
+  must-hold-item: "&cTiens l'objet que tu veux modifier !"
   invalid-level: "&cNiveau invalide !"
   invalid-amount: "&cQuantité invalide !"
   gave-book: "&fTu as donné %amount%x livre à &a%player%&f (&r%enchantments%&f) !"
