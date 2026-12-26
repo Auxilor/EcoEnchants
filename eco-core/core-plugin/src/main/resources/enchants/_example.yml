@@ -20,6 +20,7 @@ required: # The enchantments that must already be present to apply this enchantm
   # Adding "remove" removes that enchantment from the item when this one is applied
 rarity: common # The rarity of the enchantment, see rarity.yml
 max-level: 4 # The max level of the enchantment
+anvil-cost: 1 # How many levels each level of the enchantment counts as in the anvil cost (optional, defaults to 1)
 
 tradeable: true # If the enchantment can be obtained from villagers
 discoverable: true # If the enchantment can be obtained through discovery (chests, fishing, mob drops, raids)

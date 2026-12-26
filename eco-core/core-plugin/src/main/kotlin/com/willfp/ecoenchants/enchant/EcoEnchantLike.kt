@@ -64,6 +64,12 @@ interface EcoEnchantLike {
     val targets: Set<EnchantmentTarget>
 
     /**
+     * How many levels each level of the enchantment counts as when pricing an anvil merge.
+     */
+    val anvilCost: Int
+        get() = config.getIntOrNull("anvil-cost")?.coerceAtLeast(1) ?: 1
+
+    /**
      * If the enchantment is hidden from the enchant GUI.
      */
     val isHiddenFromGui: Boolean
