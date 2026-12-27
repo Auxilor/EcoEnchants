@@ -2,11 +2,15 @@ package wiki.ecohub.ecoenchants.targets.integration
 
 import wiki.ecohub.ecoenchants.targets.service.TargetDefinition
 import wiki.ecohub.config.Config
+import wiki.ecohub.core.plugin.startup.Prerequisite
 import wiki.ecohub.game.item.Items
 import wiki.ecohub.game.item.lookup.EmptyTestableItem
 import wiki.ecohub.game.item.lookup.TestableItem
 import wiki.ecohub.rules.holder.slot.SlotTypes
 import java.util.logging.Logger
+
+/** Item tags in the default targets.yml that older Minecraft versions do not have, with the version that added them. */
+private val newerTags = mapOf("#items_spears" to Prerequisite.hasVersion(major = 1, minor = 21, patch = 11))
 
 /** Reads the targets in targets.yml. */
 class TargetReader(
@@ -48,7 +52,7 @@ class TargetReader(
                 }"
             ),
             lookups.values.filterNot { it is EmptyTestableItem },
-            lookups.filterValues { it is EmptyTestableItem }.keys.toList()
+            lookups.filterValues { it is EmptyTestableItem }.keys.filter { newerTags[it]?.isMet != false }
         )
     }
 }
