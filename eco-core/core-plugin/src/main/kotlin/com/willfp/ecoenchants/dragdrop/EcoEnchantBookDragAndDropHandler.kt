@@ -36,7 +36,7 @@ object EcoEnchantBookDragAndDropHandler : DragAndDropHandler {
     ): Boolean {
         val ecoEnchant = enchant.wrap()
         val existingLevel = getExistingLevel(current, enchant)
-        val isUpgrade = existingLevel == null || level >= existingLevel
+        val isUpgrade = isDragAndDropUpgrade(existingLevel, level, enchant.maxLevel)
 
         return ecoEnchant.isDragAndDropEnabled() && ecoEnchant.canEnchantItem(current, eligible) && isUpgrade
     }
