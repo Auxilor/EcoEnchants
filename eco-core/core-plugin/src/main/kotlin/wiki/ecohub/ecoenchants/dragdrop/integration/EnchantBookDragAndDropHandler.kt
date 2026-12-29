@@ -4,6 +4,7 @@ import wiki.ecohub.ecoenchants.api.event.EnchantBookApplyEvent
 import wiki.ecohub.ecoenchants.core.config.DragAndDropSettings
 import wiki.ecohub.ecoenchants.core.event.BukkitEventDispatcher
 import wiki.ecohub.ecoenchants.core.event.EventDispatcher
+import wiki.ecohub.ecoenchants.dragdrop.model.isDragAndDropUpgrade
 import wiki.ecohub.ecoenchants.dragdrop.model.mergeDragAndDropLevel
 import wiki.ecohub.ecoenchants.enchants.service.ApplicabilityService
 import wiki.ecohub.ecoenchants.enchants.service.EnchantService
@@ -92,8 +93,11 @@ class EnchantBookDragAndDropHandler(
         eligible: Map<Enchantment, Int>
     ): Boolean {
         val wrapped = enchants.wrap(enchant)
-        val existingLevel = getExistingLevel(current, enchant)
-        val isUpgrade = existingLevel == null || level >= existingLevel
+        val isUpgrade = isDragAndDropUpgrade(
+            existing = getExistingLevel(current, enchant),
+            incoming = level,
+            maxLevel = enchant.maxLevel
+        )
 
         return settings.isEnabled(wrapped) && applicability.canEnchantItem(wrapped, current, eligible) && isUpgrade
     }
