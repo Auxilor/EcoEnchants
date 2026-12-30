@@ -1,11 +1,10 @@
 name: Publish Packages
 on:
   workflow_dispatch:
-  release:
-    types: [ created ]
   push:
     tags:
       - '*'
+      - '!*-dev.*'
 jobs:
   publish:
     runs-on: ubuntu-latest
@@ -13,6 +12,15 @@ jobs:
       contents: read
       packages: write
     steps:
+      - name: Check version
+        env:
+          NEW_VERSION: ${{ github.ref_name }}
+        run: |
+          # What is published to Maven can't be overwritten, so only a release tag may get that far.
+          if [[ ! "$NEW_VERSION" =~ ^20[0-9]{2}\.[0-9]{1,2}(\.[0-9]+)?$ ]]; then
+            echo "::error::'$NEW_VERSION' is not a release version, such as 2027.01 or 2027.01.1. Nothing was published."
+            exit 1
+          fi
       - name: Checkout latest code
         uses: actions/checkout@v7
       - name: Set up JDK 25
