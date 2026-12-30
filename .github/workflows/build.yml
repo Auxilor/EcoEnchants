@@ -5,12 +5,14 @@ on:
     paths:
       - '**/*.kt'
       - '**/*.kts'
+      - 'gradle.properties'
   push:
     branches:
       - master
     paths:
       - '**/*.kt'
       - '**/*.kts'
+      - 'gradle.properties'
   workflow_dispatch:
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
