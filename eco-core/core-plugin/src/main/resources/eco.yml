@@ -1,5 +1,5 @@
 options:
-  resource-id: 490
+  ecohub-id: ecoenchants
   bstats-id: 7666
   color: "&a"
   proxy-package: "wiki.ecohub.ecoenchants.proxy"
