@@ -65,7 +65,7 @@ display:
     enabled: true # If numerals should be used for the enchantment levels.
     threshold: 10 # Above this, numbers will be used instead of numerals.
 
-  # Options for not met lines: https://hub.auxilor.io/wiki/libreforge/configuring-a-condition#example-condition-config
+  # Options for not met lines: https://ecohub.wiki/wiki/eco/configuring-a-condition#example-condition-config
   not-met:
     format: "<strikethrough>" # Enchantments with any not-met-lines active will have this format added to them.
 
@@ -150,7 +150,7 @@ enchantinfo:
       - "&fEnchantable: &a%enchantable%"
       - "&fDrag and Drop: &a%drag_and_drop%"
 
-  # Custom GUI slots. See here for a how-to: https://hub.auxilor.io/wiki/eco/pages#custom-gui-slots
+  # Custom GUI slots. See here for a how-to: https://ecohub.wiki/wiki/eco/pages#custom-gui-slots
   custom-slots: [ ]
 
 # Options for the enchant GUI.
@@ -236,7 +236,7 @@ enchant-gui:
     row: 3 # The row of the top-left corner of the area.
     column: 2 # The column of the top-left corner of the area.
 
-  # Custom GUI slots. See here for a how-to: https://hub.auxilor.io/wiki/eco/pages#custom-gui-slots
+  # Custom GUI slots. See here for a how-to: https://ecohub.wiki/wiki/eco/pages#custom-gui-slots
   custom-slots: [ ]
 
   # If enabled, /enchant opens a group selection menu first, grouping enchantments
@@ -306,7 +306,7 @@ group-gui:
       row: 2
       column: 8
 
-  # Custom GUI slots. See here for a how-to: https://hub.auxilor.io/wiki/eco/pages#custom-gui-slots
+  # Custom GUI slots. See here for a how-to: https://ecohub.wiki/wiki/eco/pages#custom-gui-slots
   custom-slots: []
 
 # Options for converting lore-based enchants (from other plugins) with EcoEnchants enchantments

@@ -82,7 +82,7 @@ To cap loot levels for a type, set `max-loot-level` on the type in `types.yml`. 
 
 ## Book Items
 
-Enchanted books can look different per enchantment type or rarity. Add `book-item` to a type in `types.yml` or a rarity in `rarity.yml`, set to an [item lookup](https://hub.auxilor.io/wiki/eco/the-item-lookup-system-the-item-lookup-system). Books then show that item's model, custom model data, glint and tooltip style.
+Enchanted books can look different per enchantment type or rarity. Add `book-item` to a type in `types.yml` or a rarity in `rarity.yml`, set to an [item lookup](https://ecohub.wiki/wiki/eco/the-item-lookup-system-the-item-lookup-system). Books then show that item's model, custom model data, glint and tooltip style.
 
 ```yaml
   - id: legendary
