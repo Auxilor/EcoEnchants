@@ -87,6 +87,7 @@ import wiki.ecohub.core.stdlib.NamedValue
 import wiki.ecohub.game.item.enchant.CustomEnchantments
 import wiki.ecohub.modules.menus.drag.DragAndDropHandlers
 import wiki.ecohub.provider.ExternalProviderLoader
+import wiki.ecohub.provider.IntegrationInfo
 import wiki.ecohub.provider.metrics.EcoMetricsChart
 import wiki.ecohub.rules.holder.registerHolderPlaceholders
 import wiki.ecohub.rules.holder.registerHolderProvider
@@ -247,7 +248,9 @@ class EcoEnchantsPlugin : EcoPlugin() {
     )
 
     override fun getExternalProviderLoaders(): List<ExternalProviderLoader> = listOf(
+        @IntegrationInfo(description = "EcoEnchants enchantments in `/enchant`")
         ExternalProviderLoader("Essentials") { EssentialsIntegration(externals, enchants) },
+        @IntegrationInfo(description = "EcoEnchants enchantments in `/enchant`")
         ExternalProviderLoader("CMI") { CMIIntegration(externals) }
     )
 
