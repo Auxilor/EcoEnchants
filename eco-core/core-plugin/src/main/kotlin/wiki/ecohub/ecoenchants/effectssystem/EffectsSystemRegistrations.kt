@@ -1,15 +1,15 @@
-package wiki.ecohub.ecoenchants.libreforge
+package wiki.ecohub.ecoenchants.effectssystem
 
+import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.ecoenchants.enchants.service.ApplicabilityService
 import wiki.ecohub.ecoenchants.enchants.service.EnchantService
 import wiki.ecohub.ecoenchants.types.service.TypeService
-import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.rules.condition.Conditions
 import wiki.ecohub.rules.effect.Effects
 import wiki.ecohub.rules.trigger.Triggers
 
 /** Every effect, condition and trigger EcoEnchants adds to the effects system. */
-class LibreforgeRegistrations(
+class EffectsSystemRegistrations(
     private val plugin: EcoPlugin,
     private val types: TypeService,
     private val enchants: EnchantService,

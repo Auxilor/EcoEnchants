@@ -2,7 +2,7 @@ name: ${pluginName}
 version: ${version}
 main: wiki.ecohub.ecoenchants.EcoEnchantsPlugin
 api-version: "1.21"
-authors: [ Auxilor, Exanthiax, Callum ]
+authors: [ Exanthiax, Callum, Auxilor ]
 website: willfp.com
 load: STARTUP
 folia-supported: true

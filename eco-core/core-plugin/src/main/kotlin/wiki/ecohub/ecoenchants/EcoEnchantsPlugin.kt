@@ -1,5 +1,14 @@
 package wiki.ecohub.ecoenchants
 
+import net.kyori.adventure.text.Component
+import org.bukkit.NamespacedKey
+import org.bukkit.event.Listener
+import org.bukkit.inventory.ItemStack
+import org.bukkit.plugin.ServicePriority
+import wiki.ecohub.config.category.NativeConfigCategory
+import wiki.ecohub.core.command.EcoCommand
+import wiki.ecohub.core.plugin.EcoPlugin
+import wiki.ecohub.core.stdlib.NamedValue
 import wiki.ecohub.ecoenchants.anvil.integration.AnvilRegistration
 import wiki.ecohub.ecoenchants.anvil.integration.AnvilRequirementListener
 import wiki.ecohub.ecoenchants.anvil.integration.EcoEnchantsAnvilHandler
@@ -33,6 +42,7 @@ import wiki.ecohub.ecoenchants.display.EnchantFormatter
 import wiki.ecohub.ecoenchants.display.EnchantLoreBuilder
 import wiki.ecohub.ecoenchants.display.EnchantSorter
 import wiki.ecohub.ecoenchants.dragdrop.integration.EnchantBookDragAndDropHandler
+import wiki.ecohub.ecoenchants.effectssystem.EffectsSystemRegistrations
 import wiki.ecohub.ecoenchants.enchants.integration.CatalogueReloader
 import wiki.ecohub.ecoenchants.enchants.integration.DependencyPrompts
 import wiki.ecohub.ecoenchants.enchants.integration.EnchantCategory
@@ -61,7 +71,6 @@ import wiki.ecohub.ecoenchants.enchants.ui.EnchantInfoSlots
 import wiki.ecohub.ecoenchants.enchants.ui.EnchantListRender
 import wiki.ecohub.ecoenchants.enchants.ui.EnchantMenus
 import wiki.ecohub.ecoenchants.grindstone.integration.GrindstoneListener
-import wiki.ecohub.ecoenchants.libreforge.LibreforgeRegistrations
 import wiki.ecohub.ecoenchants.loot.integration.LootListener
 import wiki.ecohub.ecoenchants.loot.service.LootEnchanter
 import wiki.ecohub.ecoenchants.rarities.integration.RarityReader
@@ -75,15 +84,6 @@ import wiki.ecohub.ecoenchants.types.integration.TypeReader
 import wiki.ecohub.ecoenchants.types.service.TypeService
 import wiki.ecohub.ecoenchants.villagers.integration.VillagerListener
 import wiki.ecohub.ecoenchants.villagers.service.TradeEnchanter
-import net.kyori.adventure.text.Component
-import org.bukkit.NamespacedKey
-import org.bukkit.event.Listener
-import org.bukkit.inventory.ItemStack
-import org.bukkit.plugin.ServicePriority
-import wiki.ecohub.config.category.NativeConfigCategory
-import wiki.ecohub.core.command.EcoCommand
-import wiki.ecohub.core.plugin.EcoPlugin
-import wiki.ecohub.core.stdlib.NamedValue
 import wiki.ecohub.game.item.enchant.CustomEnchantments
 import wiki.ecohub.modules.menus.drag.DragAndDropHandlers
 import wiki.ecohub.provider.ExternalProviderLoader
@@ -135,7 +135,7 @@ class EcoEnchantsPlugin : EcoPlugin() {
         override fun levelKey(id: String, level: Int): NamespacedKey = createNamespacedKey("${id}_$level")
     }
 
-    private val libreforge = LibreforgeRegistrations(this, types, enchants, applicability)
+    private val effectsSystem = EffectsSystemRegistrations(this, types, enchants, applicability)
 
     private val enchantCategory = EnchantCategory(
         EnchantLoader(definitions, delegates, prompts, report),
@@ -150,7 +150,7 @@ class EcoEnchantsPlugin : EcoPlugin() {
                 typeReader,
                 catalogue,
                 report,
-                libreforge::registerTypeTriggers
+                effectsSystem::registerTypeTriggers
             ),
             formatter::plainName
         ),
@@ -194,7 +194,7 @@ class EcoEnchantsPlugin : EcoPlugin() {
     override fun handleEnable() {
         server.servicesManager.register(EcoEnchantsApi::class.java, api, this, ServicePriority.Normal)
 
-        libreforge.register()
+        effectsSystem.register()
 
         registerHolderProvider(holderProvider)
 

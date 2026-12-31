@@ -11,7 +11,7 @@ import wiki.ecohub.rules.holder.get
 /**
  * Provides enchantment holders, except in worlds EcoEnchants is disabled in.
  *
- * Registered in place of a generic lambda so that libreforge stores its answers and asks it with
+ * Registered in place of a generic lambda so that eco stores its answers and asks it with
  * signal scopes, letting the finder re-check only the items that changed.
  */
 class EnchantHolderProvider(

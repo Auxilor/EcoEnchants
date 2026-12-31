@@ -1,10 +1,10 @@
-package wiki.ecohub.ecoenchants.libreforge
+package wiki.ecohub.ecoenchants.effectssystem
 
-import wiki.ecohub.ecoenchants.enchants.service.EcoEnchantLevel
 import org.bukkit.inventory.ItemStack
 import org.bukkit.inventory.meta.EnchantmentStorageMeta
 import wiki.ecohub.config.Config
 import wiki.ecohub.core.registry.NoCompileData
+import wiki.ecohub.ecoenchants.enchants.service.EcoEnchantLevel
 import wiki.ecohub.rules.effect.Effect
 import wiki.ecohub.rules.holder.getProvider
 import wiki.ecohub.rules.trigger.TriggerData
