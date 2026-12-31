@@ -9,7 +9,7 @@ import wiki.ecohub.config.ViolationContext
  */
 class LoadContext(
     /**
-     * Exposed so loaders can hand it to libreforge's own compilers.
+     * Exposed so loaders can hand it to eco's own compilers.
      *
      * Constructing a fresh one instead would report violations against the wrong
      * file, which is worse than not reporting them at all.

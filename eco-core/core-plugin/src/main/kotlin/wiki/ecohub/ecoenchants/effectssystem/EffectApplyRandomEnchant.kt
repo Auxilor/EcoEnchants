@@ -1,9 +1,5 @@
-package wiki.ecohub.ecoenchants.libreforge
+package wiki.ecohub.ecoenchants.effectssystem
 
-import wiki.ecohub.ecoenchants.enchants.service.ApplicabilityService
-import wiki.ecohub.ecoenchants.enchants.service.EcoEnchantLike
-import wiki.ecohub.ecoenchants.enchants.service.EnchantService
-import wiki.ecohub.ecoenchants.enchants.service.removeEnchantsReplacedBy
 import org.bukkit.Material
 import org.bukkit.Registry
 import org.bukkit.inventory.ItemStack
@@ -13,6 +9,10 @@ import wiki.ecohub.config.ArgType
 import wiki.ecohub.config.Config
 import wiki.ecohub.config.arguments
 import wiki.ecohub.core.registry.NoCompileData
+import wiki.ecohub.ecoenchants.enchants.service.ApplicabilityService
+import wiki.ecohub.ecoenchants.enchants.service.EcoEnchantLike
+import wiki.ecohub.ecoenchants.enchants.service.EnchantService
+import wiki.ecohub.ecoenchants.enchants.service.removeEnchantsReplacedBy
 import wiki.ecohub.math.NumberUtils
 import wiki.ecohub.rules.effect.Effect
 import wiki.ecohub.rules.trigger.TriggerData

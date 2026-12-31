@@ -1,11 +1,11 @@
-package wiki.ecohub.ecoenchants.libreforge
+package wiki.ecohub.ecoenchants.effectssystem
 
-import wiki.ecohub.ecoenchants.enchants.service.EnchantService
-import wiki.ecohub.ecoenchants.types.service.EnchantmentType
 import org.bukkit.event.EventHandler
 import org.bukkit.event.EventPriority
 import org.bukkit.event.enchantment.EnchantItemEvent
 import wiki.ecohub.core.plugin.EcoPlugin
+import wiki.ecohub.ecoenchants.enchants.service.EnchantService
+import wiki.ecohub.ecoenchants.types.service.EnchantmentType
 import wiki.ecohub.game.entity.toDispatcher
 import wiki.ecohub.game.item.fast
 import wiki.ecohub.rules.trigger.Trigger

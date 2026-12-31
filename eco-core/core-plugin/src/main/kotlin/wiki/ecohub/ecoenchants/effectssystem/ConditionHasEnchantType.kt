@@ -1,13 +1,13 @@
-package wiki.ecohub.ecoenchants.libreforge
+package wiki.ecohub.ecoenchants.effectssystem
 
-import wiki.ecohub.ecoenchants.enchants.service.EnchantService
-import wiki.ecohub.ecoenchants.types.service.TypeService
 import org.bukkit.entity.LivingEntity
 import wiki.ecohub.config.ArgType
 import wiki.ecohub.config.Config
 import wiki.ecohub.config.arguments
 import wiki.ecohub.config.section.getStrings
 import wiki.ecohub.core.registry.NoCompileData
+import wiki.ecohub.ecoenchants.enchants.service.EnchantService
+import wiki.ecohub.ecoenchants.types.service.TypeService
 import wiki.ecohub.rules.condition.Condition
 import wiki.ecohub.rules.holder.Dispatcher
 import wiki.ecohub.rules.holder.ProvidedHolder
