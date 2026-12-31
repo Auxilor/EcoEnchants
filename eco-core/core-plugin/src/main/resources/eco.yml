@@ -1,10 +1,6 @@
 options:
-  resource-id: 490
+  ecohub-id: ecoenchants
   bstats-id: 7666
   color: "&a"
-  proxy-package: "com.willfp.ecoenchants.proxy"
+  proxy-package: "wiki.ecohub.ecoenchants.proxy"
   eco-api-version: ${ecoApiVersion}
-
-environment:
-  - name: libreforge version
-    value: ${libreforgeVersion}
