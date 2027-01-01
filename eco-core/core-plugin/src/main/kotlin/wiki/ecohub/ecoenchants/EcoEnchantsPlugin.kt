@@ -70,6 +70,7 @@ import wiki.ecohub.ecoenchants.enchants.service.GuiEnchantmentService
 import wiki.ecohub.ecoenchants.enchants.ui.EnchantInfoSlots
 import wiki.ecohub.ecoenchants.enchants.ui.EnchantListRender
 import wiki.ecohub.ecoenchants.enchants.ui.EnchantMenus
+import wiki.ecohub.ecoenchants.enchants.ui.GuiItemFilters
 import wiki.ecohub.ecoenchants.grindstone.integration.GrindstoneListener
 import wiki.ecohub.ecoenchants.loot.integration.LootListener
 import wiki.ecohub.ecoenchants.loot.service.LootEnchanter
@@ -165,11 +166,12 @@ class EcoEnchantsPlugin : EcoPlugin() {
     private val anvil = AnvilRegistration(EcoEnchantsAnvilHandler(enchants, applicability), settings)
     private val dragAndDropHandler = EnchantBookDragAndDropHandler(enchants, applicability, dragAndDrop)
     private val holderProvider = EnchantHolderProvider(this, EnchantFinder())
+    private val guiFilters = GuiItemFilters()
     private val menus = EnchantMenus(
         this,
         catalogue,
         settings,
-        EnchantListRender(configYml, guiEnchantments, enchants, applicability, sorter),
+        EnchantListRender(configYml, guiEnchantments, enchants, applicability, sorter, guiFilters),
         EnchantInfoSlots(this, formatter, enchants, settings, dragAndDrop, vanillaEnchantsYml),
         formatter::name
     )
@@ -180,7 +182,7 @@ class EcoEnchantsPlugin : EcoPlugin() {
         RaritiesApi(rarities),
         TypesApi(types),
         TargetsApi(targets),
-        MenusApi(menus, enchants),
+        MenusApi(menus, enchants, guiFilters),
         DescriptionsApi(descriptions)
     )
 
